@@ -11,6 +11,7 @@ import {
   ActivityIndicator,
   useWindowDimensions,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
 import { loginApi, registerApi } from '../../api/auth.api';
 import { useAuthStore } from '../../store/authStore';
@@ -195,28 +196,35 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
   const handleQuickDemo = () => {
     const demoUser = {
       _id: 'demo-student-id-101',
-      name: 'Michael Aguero',
-      email: 'michael.aguero@campus.edu',
+      name: 'Dharmi Patel',
+      email: 'dharmi.patel@campus.edu',
       rollNumber: '17081010086',
       branch: 'Computer Science & Engineering',
       semester: 6,
-      gpa: 3.67,
-      sks: 89,
+      gpa: 8.92,
+      sks: 24,
       role: 'student',
     };
     setAuth(demoUser, 'demo_jwt_token_campusone_2026');
   };
 
   return (
-    <View style={styles.container}>
+    <SafeAreaView style={[styles.container, isDesktop && styles.desktopContainer]}>
       <ScrollView
-        contentContainerStyle={[styles.scrollContent, isDesktop && styles.desktopContainer]}
+        contentContainerStyle={[styles.scrollContent, isDesktop && styles.desktopScrollContent]}
         showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
       >
         <View style={[styles.card, isDesktop && styles.desktopCard]}>
           {/* =================================================== */}
-          {/* SCREEN 1: WELCOME SCREEN (Screenshot 3 Left)        */}
+          {/* SCREEN 1: WELCOME SCREEN                           */}
           {/* =================================================== */}
+
+
+
+
+
+         
           {mode === 'welcome' && (
             <View style={styles.contentColumn}>
               <CampusOneLogo size={68} />
@@ -395,7 +403,7 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   <Text style={styles.inputLabel}>Name</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="Michael Aguero"
+                    placeholder="Dharmi Patel"
                     placeholderTextColor="#94A3B8"
                     value={name}
                     onChangeText={setName}
@@ -488,75 +496,82 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
           )}
         </View>
       </ScrollView>
-    </View>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#FFFFFF',
+  },
+  desktopContainer: {
     backgroundColor: '#F8FAFC',
-    justifyContent: 'center',
-    alignItems: 'center',
   },
   scrollContent: {
     flexGrow: 1,
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 24,
-    paddingHorizontal: 16,
+    paddingHorizontal: 24,
     width: '100%',
   },
-  desktopContainer: {
-    paddingVertical: 40,
+  desktopScrollContent: {
+    paddingVertical: 48,
+    paddingHorizontal: 16,
   },
   card: {
     width: '100%',
-    maxWidth: 420,
+    alignSelf: 'stretch',
     backgroundColor: '#FFFFFF',
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#E2E8F0',
-    paddingHorizontal: 28,
-    paddingVertical: 32,
-    shadowColor: '#172B4D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 16,
-    elevation: 3,
-    position: 'relative',
+    borderRadius: 0,
+    borderWidth: 0,
+    borderColor: 'transparent',
+    paddingHorizontal: 0,
+    paddingVertical: 8,
   },
   desktopCard: {
+    maxWidth: 440,
+    alignSelf: 'center',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     paddingHorizontal: 36,
     paddingVertical: 40,
+    shadowColor: '#172B4D',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.06,
+    shadowRadius: 16,
+    elevation: 3,
   },
   contentColumn: {
-    alignItems: 'center',
     width: '100%',
+    alignSelf: 'stretch',
+    alignItems: 'center',
   },
   backButton: {
     alignSelf: 'flex-start',
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: '#F1F5F9',
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   logoContainer: {
     alignItems: 'center',
     marginBottom: 16,
   },
   brandTitle: {
-    fontSize: 24,
+    fontSize: 26,
     fontWeight: '800',
     color: '#172B4D',
     marginTop: 6,
     letterSpacing: -0.5,
   },
   brandTagline: {
-    fontSize: 10,
+    fontSize: 10.5,
     fontWeight: '700',
     color: '#64748B',
     letterSpacing: 1.2,
@@ -568,45 +583,49 @@ const styles = StyleSheet.create({
     backgroundColor: '#FEE2E2',
     borderWidth: 1,
     borderColor: '#FECACA',
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 9,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
     width: '100%',
-    marginBottom: 12,
+    alignSelf: 'stretch',
+    marginBottom: 14,
   },
   errorBannerText: {
     color: '#DC2626',
-    fontSize: 12.5,
+    fontSize: 13,
     fontWeight: '600',
     flex: 1,
   },
   illustrationWrapper: {
-    marginVertical: 12,
+    marginVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },
   welcomeHeading: {
-    fontSize: 22,
+    fontSize: 24,
     fontWeight: '700',
     color: '#172B4D',
     marginTop: 8,
     marginBottom: 6,
   },
   welcomeSubtitle: {
-    fontSize: 13,
+    fontSize: 13.5,
     color: '#64748B',
     textAlign: 'center',
-    lineHeight: 19,
+    lineHeight: 20,
     marginBottom: 24,
-    paddingHorizontal: 12,
+    paddingHorizontal: 8,
   },
   buttonStack: {
     width: '100%',
+    alignSelf: 'stretch',
     gap: 12,
   },
   whiteBtn: {
     width: '100%',
-    height: 48,
+    alignSelf: 'stretch',
+    height: 50,
+    minHeight: 50,
     backgroundColor: '#FFFFFF',
     borderRadius: 14,
     borderWidth: 1.5,
@@ -616,12 +635,15 @@ const styles = StyleSheet.create({
   },
   whiteBtnText: {
     color: '#172B4D',
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '700',
+    textAlign: 'center',
   },
   greenBtn: {
     width: '100%',
-    height: 48,
+    alignSelf: 'stretch',
+    height: 50,
+    minHeight: 50,
     backgroundColor: '#16A36A',
     borderRadius: 14,
     alignItems: 'center',
@@ -631,43 +653,50 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     shadowRadius: 8,
     elevation: 3,
+    marginTop: 6,
   },
   greenBtnText: {
     color: '#FFFFFF',
-    fontSize: 15,
+    fontSize: 16,
     fontWeight: '700',
+    textAlign: 'center',
   },
   demoLinkBtn: {
     alignItems: 'center',
-    paddingVertical: 8,
-    marginTop: 4,
+    paddingVertical: 12,
+    marginTop: 8,
+    alignSelf: 'center',
   },
   demoLinkText: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
     color: '#16A36A',
   },
   formContainer: {
     width: '100%',
-    marginTop: 8,
+    alignSelf: 'stretch',
+    marginTop: 10,
   },
   inputWrapper: {
-    marginBottom: 14,
+    width: '100%',
+    alignSelf: 'stretch',
+    marginBottom: 16,
   },
   inputLabel: {
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '600',
     color: '#172B4D',
     marginBottom: 6,
   },
   input: {
     width: '100%',
-    height: 46,
+    alignSelf: 'stretch',
+    height: 50,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     borderRadius: 12,
-    paddingHorizontal: 14,
-    fontSize: 14,
+    paddingHorizontal: 16,
+    fontSize: 15,
     color: '#172B4D',
     backgroundColor: '#FAFAFA',
   },
@@ -675,26 +704,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     width: '100%',
-    height: 46,
+    alignSelf: 'stretch',
+    height: 50,
     borderWidth: 1,
     borderColor: '#E2E8F0',
     borderRadius: 12,
-    paddingHorizontal: 14,
+    paddingHorizontal: 16,
     backgroundColor: '#FAFAFA',
   },
   passwordInput: {
     flex: 1,
     height: '100%',
-    fontSize: 14,
+    fontSize: 15,
     color: '#172B4D',
   },
   forgotPassBtn: {
     alignSelf: 'flex-end',
-    marginBottom: 16,
+    marginBottom: 18,
     marginTop: -4,
+    paddingVertical: 4,
   },
   forgotPassText: {
-    fontSize: 12,
+    fontSize: 12.5,
     color: '#64748B',
     fontWeight: '500',
   },
@@ -702,14 +733,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
-    marginTop: 18,
+    marginTop: 22,
+    paddingVertical: 4,
   },
   switchModeText: {
-    fontSize: 13,
+    fontSize: 13.5,
     color: '#64748B',
   },
   switchModeLink: {
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '700',
     color: '#16A36A',
   },
