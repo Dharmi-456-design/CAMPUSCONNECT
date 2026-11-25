@@ -686,12 +686,22 @@ export default function AppNavigator() {
       {/* 🤖 FLOATING AI ASSISTANT BUTTON & CHAT WINDOW            */}
       {/* ======================================================== */}
       <TouchableOpacity
-        style={[styles.floatingBotBtn, { bottom: isDesktop ? 24 : 76 }]}
+        style={[
+          styles.floatingBotBtn,
+          !isDesktop && styles.floatingBotBtnMobile,
+          {
+            bottom: isDesktop
+              ? 24
+              : activeTab === 'events'
+              ? 140
+              : 76,
+          },
+        ]}
         onPress={() => setBotVisible(!botVisible)}
         activeOpacity={0.85}
       >
-        <Icon name="bot" size={18} color="#FFF" style={{ marginRight: 6 }} />
-        <Text style={styles.floatingBotText}>Ask CampusBot 🤖</Text>
+        <Icon name="bot" size={isDesktop ? 18 : 22} color="#FFF" style={isDesktop ? { marginRight: 6 } : {}} />
+        {isDesktop && <Text style={styles.floatingBotText}>Ask CampusBot 🤖</Text>}
       </TouchableOpacity>
 
       {botVisible && (
@@ -1127,6 +1137,16 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 6,
     zIndex: 90,
+  },
+  floatingBotBtnMobile: {
+    width: 46,
+    height: 46,
+    borderRadius: 23,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    justifyContent: 'center',
+    alignItems: 'center',
+    right: 16,
   },
   floatingBotText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
 

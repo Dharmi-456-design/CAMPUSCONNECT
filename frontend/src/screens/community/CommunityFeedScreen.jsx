@@ -213,14 +213,17 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
     setPosts((prev) => prev.filter((p) => p._id !== deletedId));
   };
 
-  return (
-    <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
+  const renderHeader = () => (
+    <View>
       {/* Header Bar */}
       <View style={[styles.header, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
         <View style={styles.headerTitleRow}>
-          <View>
+          <View style={{ flex: 1, marginRight: 8 }}>
             <Text style={styles.subTitle}>Student Forum</Text>
-            <Text style={[styles.title, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
+            <Text
+              style={[styles.title, { color: isDark ? '#F8FAFC' : '#0F172A' }]}
+              numberOfLines={1}
+            >
               Community & Doubts
             </Text>
           </View>
@@ -229,7 +232,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
             onPress={() => setCreateModalVisible(true)}
             activeOpacity={0.85}
           >
-            <Icon name="plus" size={16} color="#FFFFFF" />
+            <Icon name="plus" size={15} color="#FFFFFF" />
             <Text style={styles.askBtnText}>Ask Question</Text>
           </TouchableOpacity>
         </View>
@@ -319,64 +322,69 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
           </TouchableOpacity>
         </View>
       </View>
+    </View>
+  );
 
-      {/* Feed Content */}
-      <View style={styles.feedBody}>
-        {loading && !refreshing ? (
-          <View style={styles.centerLoading}>
-            <ActivityIndicator size="large" color="#16A36A" />
-            <Text style={[styles.loadingText, { color: theme.textMuted }]}>
-              Loading discussions...
-            </Text>
+  return (
+    <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
+      {/* Whole Screen Fully Scrollable & Responsive via FlatList */}
+      <FlatList
+        data={posts}
+        keyExtractor={(item) => item._id}
+        ListHeaderComponent={renderHeader}
+        renderItem={({ item }) => (
+          <View style={{ paddingHorizontal: 16 }}>
+            <CommunityPostCard
+              post={item}
+              currentUserId={user?._id}
+              isAdmin={user?.role === 'admin'}
+              isDark={isDark}
+              theme={theme}
+              onPress={() => setSelectedPostId(item._id)}
+              onDelete={handlePostDeleted}
+            />
           </View>
-        ) : (
-          <FlatList
-            data={posts}
-            keyExtractor={(item) => item._id}
-            renderItem={({ item }) => (
-              <CommunityPostCard
-                post={item}
-                currentUserId={user?._id}
-                isAdmin={user?.role === 'admin'}
-                isDark={isDark}
-                theme={theme}
-                onPress={() => setSelectedPostId(item._id)}
-                onDelete={handlePostDeleted}
-              />
-            )}
-            contentContainerStyle={styles.listContent}
-            showsVerticalScrollIndicator={false}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                onRefresh={onRefresh}
-                colors={['#16A36A']}
-                tintColor="#16A36A"
-              />
-            }
-            ListEmptyComponent={
-              <View style={styles.emptyBox}>
-                <Icon name="message-square" size={36} color="#94A3B8" />
-                <Text style={[styles.emptyTitle, { color: theme.textPrimary }]}>
-                  No Discussions Found
-                </Text>
-                <Text style={[styles.emptySub, { color: theme.textMuted }]}>
-                  {tabFilter === 'MY'
-                    ? "You haven't posted any questions yet."
-                    : 'Be the first to ask a question or start a discussion!'}
-                </Text>
-                <TouchableOpacity
-                  style={styles.emptyAskBtn}
-                  onPress={() => setCreateModalVisible(true)}
-                >
-                  <Icon name="plus" size={16} color="#FFFFFF" />
-                  <Text style={styles.emptyAskBtnText}>Ask Question</Text>
-                </TouchableOpacity>
-              </View>
-            }
-          />
         )}
-      </View>
+        contentContainerStyle={styles.listContent}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={['#16A36A']}
+            tintColor="#16A36A"
+          />
+        }
+        ListEmptyComponent={
+          loading && !refreshing ? (
+            <View style={styles.centerLoading}>
+              <ActivityIndicator size="large" color="#16A36A" />
+              <Text style={[styles.loadingText, { color: theme.textMuted }]}>
+                Loading discussions...
+              </Text>
+            </View>
+          ) : (
+            <View style={styles.emptyBox}>
+              <Icon name="message-square" size={36} color="#94A3B8" />
+              <Text style={[styles.emptyTitle, { color: theme.textPrimary }]}>
+                No Discussions Found
+              </Text>
+              <Text style={[styles.emptySub, { color: theme.textMuted }]}>
+                {tabFilter === 'MY'
+                  ? "You haven't posted any questions yet."
+                  : `No discussions found in ${categoryFilter} yet.`}
+              </Text>
+              <TouchableOpacity
+                style={styles.emptyAskBtn}
+                onPress={() => setCreateModalVisible(true)}
+              >
+                <Icon name="plus" size={16} color="#FFFFFF" />
+                <Text style={styles.emptyAskBtnText}>Ask Question</Text>
+              </TouchableOpacity>
+            </View>
+          )
+        }
+      />
 
       {/* Create Post Modal */}
       <CreatePostModal
@@ -423,23 +431,25 @@ const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
   title: {
-    fontSize: 22,
+    fontSize: 20,
     fontWeight: '800',
     marginTop: 2,
+    flexShrink: 1,
   },
   askBtn: {
     backgroundColor: '#16A36A',
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 14,
-    paddingVertical: 8,
+    paddingHorizontal: 11,
+    paddingVertical: 7,
     borderRadius: 20,
-    gap: 6,
+    gap: 5,
+    flexShrink: 0,
   },
   askBtnText: {
     color: '#FFFFFF',
     fontWeight: '700',
-    fontSize: 13,
+    fontSize: 12.5,
   },
   searchBar: {
     flexDirection: 'row',

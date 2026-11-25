@@ -94,6 +94,37 @@ export default function LostFoundScreen({ onBack }) {
   const [selectedItem, setSelectedItem] = useState(null);
   const [addModalVisible, setAddModalVisible] = useState(false);
 
+  // Filtered list strictly respecting Type (LOST / FOUND), Category, and Search
+  const displayedItems = React.useMemo(() => {
+    let list = Array.isArray(items) ? [...items] : [];
+
+    // Filter by type: LOST or FOUND
+    if (typeFilter !== 'ALL') {
+      list = list.filter(
+        (i) => (i.type || '').toUpperCase() === typeFilter.toUpperCase()
+      );
+    }
+
+    // Filter by category
+    if (categoryFilter !== 'All') {
+      list = list.filter((i) => i.category === categoryFilter);
+    }
+
+    // Filter by search
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      list = list.filter(
+        (i) =>
+          (i.title || '').toLowerCase().includes(q) ||
+          (i.description || '').toLowerCase().includes(q) ||
+          (i.location || '').toLowerCase().includes(q) ||
+          (i.category || '').toLowerCase().includes(q)
+      );
+    }
+
+    return list;
+  }, [items, typeFilter, categoryFilter, search]);
+
   const fetchItems = useCallback(async () => {
     try {
       const params = {};
@@ -102,8 +133,10 @@ export default function LostFoundScreen({ onBack }) {
       if (search.trim()) params.search = search.trim();
 
       const res = await getLostFoundItemsApi(params);
-      const fetched = res.data?.items || [];
-      if (fetched.length > 0) setItems(fetched);
+      const fetched = res.data?.items;
+      if (Array.isArray(fetched) && fetched.length > 0) {
+        setItems(fetched);
+      }
     } catch (err) {
       // Keep starter data on error
     } finally {
@@ -306,7 +339,7 @@ export default function LostFoundScreen({ onBack }) {
           <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
             Recent posts
           </Text>
-          <Text style={styles.countBadge}>{items.length} items</Text>
+          <Text style={styles.countBadge}>{displayedItems.length} items</Text>
         </View>
 
         {/* 2-Column Grid Layout matching Image 3 */}
@@ -317,7 +350,7 @@ export default function LostFoundScreen({ onBack }) {
               Finding campus items...
             </Text>
           </View>
-        ) : items.length === 0 ? (
+        ) : displayedItems.length === 0 ? (
           <View style={styles.emptyContainer}>
             <View style={styles.emptyIconCircle}>
               <Icon name="search" size={32} color="#16A36A" />
@@ -342,7 +375,7 @@ export default function LostFoundScreen({ onBack }) {
           </View>
         ) : (
           <View style={styles.gridContainer}>
-            {items.map((item) => (
+            {displayedItems.map((item) => (
               <LostFoundCard
                 key={item._id}
                 item={item}
