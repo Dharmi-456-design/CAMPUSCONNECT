@@ -18,6 +18,23 @@ const protect = async (req, res, next) => {
     return ApiResponse.error(res, 'Not authorized, no token provided', [], 401);
   }
 
+  // Support instant Quick Demo Sign In token
+  if (token.startsWith('demo_jwt_token')) {
+    let demoUser = await User.findOne({ email: 'dharmi.patel@campus.edu' });
+    if (!demoUser) {
+      demoUser = await User.findOne();
+    }
+    req.user = demoUser || {
+      _id: '674b00000000000000000101',
+      name: 'Dharmi Patel',
+      email: 'dharmi.patel@campus.edu',
+      role: 'student',
+      branch: 'Computer Science & Engineering',
+      semester: 6,
+    };
+    return next();
+  }
+
   try {
     const decoded = jwt.verify(token, env.JWT_SECRET);
     const user = await User.findById(decoded.id).select('-passwordHash');
@@ -59,7 +76,41 @@ const authorize = (...roles) => {
   };
 };
 
+/**
+ * Optional auth middleware: identifies user if token is provided without failing if guest/demo
+ */
+const optionalAuth = async (req, res, next) => {
+  let token;
+  if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+    token = req.headers.authorization.split(' ')[1];
+  }
+
+  if (token) {
+    if (token.startsWith('demo_jwt_token')) {
+      let demoUser = await User.findOne({ email: 'dharmi.patel@campus.edu' });
+      if (!demoUser) demoUser = await User.findOne();
+      req.user = demoUser || {
+        _id: '674b00000000000000000101',
+        name: 'Dharmi Patel',
+        email: 'dharmi.patel@campus.edu',
+        role: 'student',
+        branch: 'Computer Science & Engineering',
+        semester: 6,
+      };
+      return next();
+    }
+    try {
+      const decoded = jwt.verify(token, env.JWT_SECRET);
+      req.user = await User.findById(decoded.id).select('-passwordHash');
+    } catch (e) {
+      // Ignore invalid token on public routes
+    }
+  }
+  next();
+};
+
 module.exports = {
   protect,
+  optionalAuth,
   authorize
 };

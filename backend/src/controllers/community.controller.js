@@ -48,6 +48,45 @@ const seedStarterCommunityData = async (userId) => {
       status: 'open',
       author: userId,
     },
+    {
+      title: 'Discussion: Will AI code assistants change engineering hiring in 2026?',
+      content:
+        'What are professors and senior campus recruiters advising regarding LeetCode vs System Design and AI fundamentals for 2026 placements? Let us share perspectives.',
+      category: 'Discussion',
+      subject: 'Software Engineering',
+      helpType: 'community',
+      tags: ['Discussion', 'AI', 'Placements', 'Careers'],
+      upvoteCount: 29,
+      commentCount: 8,
+      status: 'open',
+      author: userId,
+    },
+    {
+      title: 'Study group for DevOps & Cloud Native Architecture final exam',
+      content:
+        'Meeting daily at Library Block C, 4 PM to solve previous year question papers on Kubernetes, Docker and CI/CD pipelines. All semester 6 students welcome!',
+      category: 'Study Group',
+      subject: 'Cloud Computing & DevOps',
+      helpType: 'community',
+      tags: ['StudyGroup', 'DevOps', 'Cloud', 'Exams'],
+      upvoteCount: 16,
+      commentCount: 4,
+      status: 'open',
+      author: userId,
+    },
+    {
+      title: 'General: Central Campus Library & Labs extended timings till 10 PM',
+      content:
+        'Official notice: Due to upcoming mid-sem & end-sem evaluations, SSIT central library reading halls and computing facilities will remain operational till 10:00 PM on weekdays.',
+      category: 'General',
+      subject: 'Campus Facility',
+      helpType: 'community',
+      tags: ['General', 'Notice', 'Library', 'CampusLife'],
+      upvoteCount: 42,
+      commentCount: 3,
+      status: 'open',
+      author: userId,
+    },
   ];
 
   try {

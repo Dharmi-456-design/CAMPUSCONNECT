@@ -216,10 +216,7 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
         keyboardShouldPersistTaps="handled"
       >
         <View style={[styles.card, isDesktop && styles.desktopCard]}>
-          {/* =================================================== */}
-          {/* SCREEN 1: WELCOME SCREEN                           */}
-          {/* =================================================== */}
-
+          
 
 
 

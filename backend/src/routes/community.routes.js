@@ -9,7 +9,7 @@ const {
   addComment,
   getComments,
 } = require('../controllers/community.controller');
-const { protect } = require('../middleware/auth.middleware');
+const { protect, optionalAuth } = require('../middleware/auth.middleware');
 const validate = require('../middleware/validate.middleware');
 const {
   createPostSchema,
@@ -21,11 +21,11 @@ const {
 router
   .route('/posts')
   .post(protect, validate(createPostSchema), createPost)
-  .get(protect, getPosts);
+  .get(optionalAuth, getPosts);
 
 router
   .route('/posts/:id')
-  .get(protect, getPostById)
+  .get(optionalAuth, getPostById)
   .put(protect, validate(updatePostSchema), updatePost)
   .delete(protect, deletePost);
 
@@ -33,6 +33,6 @@ router
 router
   .route('/posts/:id/comments')
   .post(protect, validate(createCommentSchema), addComment)
-  .get(protect, getComments);
+  .get(optionalAuth, getComments);
 
 module.exports = router;

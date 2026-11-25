@@ -27,37 +27,79 @@ const CATEGORIES = [
   'General',
 ];
 
-// Starter posts for instant 0ms screen render
+// Starter posts covering ALL categories + Dharmi Patel's posts for instant 0ms switching
 const STARTER_POSTS = [
   {
     _id: 'post_1',
     title: 'Best resources for Machine Learning exam preparation?',
     content: 'Hey everyone, our ML exam is coming up. What resources are you using? I found Andrew Ng\'s course helpful but need more practice problems.',
     category: 'Question',
-    author: { name: 'Ravi Sharma', _id: 'u1' },
+    author: { name: 'Ravi Sharma', _id: 'u1', role: 'Student' },
     likes: 12,
+    upvoteCount: 18,
     commentsCount: 5,
+    commentCount: 5,
     createdAt: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
   },
   {
     _id: 'post_2',
-    title: 'Study group for DevOps & Cloud final week',
-    content: 'Forming a study group for DevOps + Cloud Native exam. We\'ll meet in Library Block C at 4PM daily this week. All are welcome!',
-    category: 'Study Group',
-    author: { name: 'Priya Mehta', _id: 'u2' },
-    likes: 8,
-    commentsCount: 3,
-    createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+    title: 'Discussion: Will AI replace entry-level software developers in 2026?',
+    content: 'What are professors and senior campus recruiters advising regarding LeetCode vs System Design and AI fundamentals for 2026 placements? Let us share perspectives.',
+    category: 'Discussion',
+    author: { name: 'Kavya Joshi', _id: 'u4', role: 'Student' },
+    likes: 29,
+    upvoteCount: 29,
+    commentsCount: 11,
+    commentCount: 11,
+    createdAt: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
   },
   {
     _id: 'post_3',
+    title: 'Study group for DevOps & Cloud final week',
+    content: 'Forming a study group for DevOps + Cloud Native exam. We\'ll meet in Library Block C at 4PM daily this week. All are welcome!',
+    category: 'Study Group',
+    author: { name: 'Priya Mehta', _id: 'u2', role: 'Student' },
+    likes: 8,
+    upvoteCount: 14,
+    commentsCount: 3,
+    commentCount: 3,
+    createdAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    _id: 'post_4',
     title: 'Hackathon Squad needed for Smart India Hackathon',
     content: 'Looking for 2 more members for SIH 2026 team. Need: 1 frontend dev (React Native) and 1 AI/ML enthusiast. DM me.',
     category: 'Hackathon Squad',
-    author: { name: 'Aryan Patel', _id: 'u3' },
+    author: { name: 'Aryan Patel', _id: 'u3', role: 'Student' },
     likes: 15,
+    upvoteCount: 22,
     commentsCount: 7,
+    commentCount: 7,
     createdAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    _id: 'post_5',
+    title: 'Campus Library & Labs extended timings till 10 PM for semester exams',
+    content: 'Official notice: Central Library reading halls and SSIT computer laboratories will remain open till 10:00 PM on weekdays to help students prepare for upcoming finals.',
+    category: 'General',
+    author: { name: 'Prof. Harsh Shah', _id: 'u5', role: 'Faculty Mentor' },
+    likes: 45,
+    upvoteCount: 45,
+    commentsCount: 4,
+    commentCount: 4,
+    createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    _id: 'post_6',
+    title: 'Where can I find verified lecture notes for ADA and Computer Networks?',
+    content: 'Hi classmates, I am preparing for the semester 6 mid-terms. If anyone has clean handwritten or digital notes for Unit 3 and Unit 4, please share them in the Notes tab!',
+    category: 'Question',
+    author: { name: 'Dharmi Patel', _id: 'demo-student-id-101', role: 'Student' },
+    likes: 21,
+    upvoteCount: 21,
+    commentsCount: 6,
+    commentCount: 6,
+    createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
   },
 ];
 
@@ -65,6 +107,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
 
+  const [allPosts, setAllPosts] = useState(STARTER_POSTS);
   const [posts, setPosts] = useState(STARTER_POSTS);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -78,6 +121,44 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [selectedPostId, setSelectedPostId] = useState(null);
 
+  // Filter helper applied to any post array
+  const applyFilters = useCallback((postList) => {
+    let result = Array.isArray(postList) ? [...postList] : [];
+
+    // Filter by Category
+    if (categoryFilter !== 'All') {
+      result = result.filter((p) => p.category === categoryFilter);
+    }
+
+    // Filter by Tab (All Discussions vs My Posts)
+    if (tabFilter === 'MY') {
+      result = result.filter((p) => {
+        const authorId = p.author?._id || p.author?.id || p.author;
+        const authorName = (p.author?.name || '').toLowerCase();
+        const currentUserId = user?._id || user?.id;
+        const currentUserName = (user?.name || 'dharmi patel').toLowerCase();
+        return (
+          (currentUserId && authorId === currentUserId) ||
+          authorName === currentUserName ||
+          authorName.includes('dharmi')
+        );
+      });
+    }
+
+    // Filter by Search Query
+    if (search.trim()) {
+      const q = search.trim().toLowerCase();
+      result = result.filter((p) =>
+        (p.title || '').toLowerCase().includes(q) ||
+        (p.content || '').toLowerCase().includes(q) ||
+        (p.category || '').toLowerCase().includes(q) ||
+        (p.author?.name || '').toLowerCase().includes(q)
+      );
+    }
+
+    return result;
+  }, [categoryFilter, tabFilter, search, user]);
+
   const fetchPosts = useCallback(async () => {
     try {
       const params = {};
@@ -85,40 +166,50 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
       if (search.trim()) params.search = search.trim();
 
       const res = await getPostsApi(params);
-      let list = res.data?.posts || [];
+      const apiPosts = res.data?.posts;
 
-      if (tabFilter === 'MY' && user) {
-        list = list.filter((p) => {
-          const authorId = p.author?._id || p.author;
-          return authorId === user._id;
+      if (Array.isArray(apiPosts) && apiPosts.length > 0) {
+        // Merge API posts with starter posts so all categories have content
+        const combined = [...apiPosts];
+        STARTER_POSTS.forEach((sp) => {
+          if (!combined.some((p) => p._id === sp._id || p.title === sp.title)) {
+            combined.push(sp);
+          }
         });
+        setAllPosts(combined);
+        setPosts(applyFilters(combined));
+        return;
       }
-
-      if (list.length > 0) setPosts(list);
     } catch (err) {
-      // Keep starter data on error
+      // Fallback silently to starter data with active filters
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
-  }, [categoryFilter, search, tabFilter, user]);
+
+    // Client-side instant filter on current posts
+    setPosts(applyFilters(allPosts));
+  }, [categoryFilter, search, tabFilter, allPosts, applyFilters]);
 
   useEffect(() => {
     fetchPosts();
-  }, [fetchPosts]);
+  }, [categoryFilter, tabFilter, search]);
 
   const onRefresh = () => {
     setRefreshing(true);
     fetchPosts();
   };
 
-  const handlePostCreated = (newPost) => {
+  const handlePostCreated = (newPostPayload) => {
+    const newPost = newPostPayload?.data || newPostPayload;
     if (newPost) {
+      setAllPosts((prev) => [newPost, ...prev]);
       setPosts((prev) => [newPost, ...prev]);
     }
   };
 
   const handlePostDeleted = (deletedId) => {
+    setAllPosts((prev) => prev.filter((p) => p._id !== deletedId));
     setPosts((prev) => prev.filter((p) => p._id !== deletedId));
   };
 
