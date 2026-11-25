@@ -243,7 +243,7 @@ const styles = StyleSheet.create({
   },
   khsContent: {
     padding: 16,
-    paddingBottom: 40,
+    paddingBottom: 90,
   },
   desktopContainer: {
     maxWidth: 800,

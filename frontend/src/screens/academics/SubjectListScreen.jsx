@@ -190,6 +190,30 @@ export default function SubjectListScreen({
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#F3F4F6' }]}>
+      {/* Content List */}
+      {loading ? (
+        <View style={styles.centerContainer}>
+          <ActivityIndicator size="large" color="#16A36A" />
+          <Text style={[styles.loadingText, { color: isDark ? '#94A3B8' : '#64748B' }]}>
+            Loading enrolled subjects...
+          </Text>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={[
+            styles.contentContainer,
+            isDesktop && styles.desktopContainer,
+          ]}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              colors={['#16A36A']}
+            />
+          }
+        >
       {/* Top Header matching reference (media_1794714940209_282a55f9.png) */}
       <View
         style={[
@@ -276,30 +300,7 @@ export default function SubjectListScreen({
         </View>
       </View>
 
-      {/* Content List */}
-      {loading ? (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#16A36A" />
-          <Text style={[styles.loadingText, { color: isDark ? '#94A3B8' : '#64748B' }]}>
-            Loading enrolled subjects...
-          </Text>
-        </View>
-      ) : (
-        <ScrollView
-          style={styles.scrollView}
-          contentContainerStyle={[
-            styles.contentContainer,
-            isDesktop && styles.desktopContainer,
-          ]}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              colors={['#16A36A']}
-            />
-          }
-        >
+
           {/* SECTION 1: MY SUBJECTS */}
           <View style={styles.sectionContainer}>
             <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
@@ -615,7 +616,7 @@ const styles = StyleSheet.create({
   contentContainer: {
     paddingHorizontal: 16,
     paddingTop: 16,
-    paddingBottom: 32,
+    paddingBottom: 90,
   },
   desktopContainer: {
     maxWidth: 640,

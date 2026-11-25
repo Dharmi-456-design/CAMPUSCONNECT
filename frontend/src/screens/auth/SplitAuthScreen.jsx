@@ -672,6 +672,7 @@ const styles = StyleSheet.create({
   formContainer: {
     width: '100%',
     alignSelf: 'stretch',
+    alignItems: 'stretch',
     marginTop: 10,
   },
   inputWrapper: {

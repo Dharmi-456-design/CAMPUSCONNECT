@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import Icon from '../../components/common/Icon';
 import { deleteNoteApi, toggleBookmarkApi } from '../../api/notes.api';
+import { useTheme } from '../../context/ThemeContext';
 
 export default function NoteDetailsScreen({
   note,
@@ -21,6 +22,7 @@ export default function NoteDetailsScreen({
 }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
+  const { isDark } = useTheme();
 
   const [deleting, setDeleting] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -84,9 +86,9 @@ export default function NoteDetailsScreen({
   });
 
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF' }]}>
       {/* Top Header */}
-      <View style={styles.topBar}>
+      <View style={[styles.topBar, { borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <TouchableOpacity style={styles.topBackBtn} onPress={onBack} activeOpacity={0.7}>
           <Icon name="arrow-left" size={20} color="#2563EB" />
           <Text style={styles.topBackText}>Notes</Text>
@@ -94,7 +96,7 @@ export default function NoteDetailsScreen({
 
         <View style={styles.topActions}>
           <TouchableOpacity
-            style={styles.actionIconBtn}
+            style={[styles.actionIconBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC' }]}
             onPress={handleToggleBookmark}
             activeOpacity={0.7}
           >
@@ -147,20 +149,20 @@ export default function NoteDetailsScreen({
           ) : null}
 
           {note.isLocked ? (
-            <View style={styles.lockedBadge}>
+            <View style={[styles.lockedBadge, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
               <Icon name="lock" size={14} color="#64748B" />
               <Text style={styles.lockedText}>Private</Text>
             </View>
           ) : null}
         </View>
 
-        <Text style={styles.noteTitle}>{note.title}</Text>
+        <Text style={[styles.noteTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>{note.title}</Text>
 
         {/* Metadata Badges */}
         <View style={styles.metaRow}>
-          <View style={styles.subjectPill}>
+          <View style={[styles.subjectPill, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
             <View style={styles.subjectDot} />
-            <Text style={styles.subjectPillText}>
+            <Text style={[styles.subjectPillText, { color: isDark ? '#CBD5E1' : '#334155' }]}>
               {note.subject?.name || note.subjectName || 'General'}
             </Text>
           </View>
@@ -172,23 +174,23 @@ export default function NoteDetailsScreen({
         {note.tags && note.tags.length > 0 ? (
           <View style={styles.tagsRow}>
             {note.tags.map((tag, idx) => (
-              <View key={idx} style={styles.tagBadge}>
+              <View key={idx} style={[styles.tagBadge, { backgroundColor: isDark ? '#292524' : '#FEE2E2' }]}>
                 <Icon name="tag" size={11} color="#64748B" style={{ marginRight: 4 }} />
-                <Text style={styles.tagBadgeText}>{tag}</Text>
+                <Text style={[styles.tagBadgeText, { color: isDark ? '#FCA5A5' : '#374151' }]}>{tag}</Text>
               </View>
             ))}
           </View>
         ) : null}
 
-        <View style={styles.divider} />
+        <View style={[styles.divider, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]} />
 
         {/* Content Body */}
-        <Text style={styles.contentBody}>
+        <Text style={[styles.contentBody, { color: isDark ? '#E2E8F0' : '#1E293B' }]}>
           {note.content || note.description || 'No additional text in this note.'}
         </Text>
 
         {/* Character count footer */}
-        <View style={styles.contentFooter}>
+        <View style={[styles.contentFooter, { borderTopColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
           <Text style={styles.charCountText}>
             {(note.content || '').length.toLocaleString()} characters
           </Text>

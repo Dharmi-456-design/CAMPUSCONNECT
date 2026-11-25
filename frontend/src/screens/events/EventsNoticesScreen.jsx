@@ -322,6 +322,28 @@ export default function EventsNoticesScreen({ onBack }) {
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#FFFFFF' }]}>
+      {/* Main Content Render */}
+      {loading ? (
+        <View style={styles.centerContainer}>
+          <ActivityIndicator size="large" color="#16A36A" />
+          <Text style={[styles.loadingText, { color: isDark ? '#94A3B8' : '#64748B' }]}>Loading campus updates...</Text>
+        </View>
+      ) : (
+        <ScrollView
+          style={styles.scrollList}
+          contentContainerStyle={[
+            styles.scrollContent,
+            isDesktop && styles.desktopContainer,
+          ]}
+          showsVerticalScrollIndicator={false}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              colors={['#16A36A']}
+            />
+          }
+        >
       {/* Top Header matching reference (media_1794716870205_ba96cb1c.jpg) */}
       <View style={[styles.header, { backgroundColor: isDark ? '#121927' : '#FFFFFF', borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         {onBack ? (
@@ -432,28 +454,7 @@ export default function EventsNoticesScreen({ onBack }) {
         </View>
       </View>
 
-      {/* Main Content Render */}
-      {loading ? (
-        <View style={styles.centerContainer}>
-          <ActivityIndicator size="large" color="#16A36A" />
-          <Text style={[styles.loadingText, { color: isDark ? '#94A3B8' : '#64748B' }]}>Loading campus updates...</Text>
-        </View>
-      ) : (
-        <ScrollView
-          style={styles.scrollList}
-          contentContainerStyle={[
-            styles.scrollContent,
-            isDesktop && styles.desktopContainer,
-          ]}
-          showsVerticalScrollIndicator={false}
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              colors={['#16A36A']}
-            />
-          }
-        >
+
           {/* TAB 1: ALL CAMPUS EVENTS */}
           {activeTab === 'events' ? (
             <>
@@ -959,7 +960,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingBottom: 40,
+    paddingBottom: 100,
   },
   desktopContainer: {
     maxWidth: 720,

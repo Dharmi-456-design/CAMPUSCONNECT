@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import Icon from '../../components/common/Icon';
 import { createNoteApi, updateNoteApi } from '../../api/notes.api';
+import { useTheme } from '../../context/ThemeContext';
 import { getSubjectsApi } from '../../api/subjects.api';
 
 export default function NoteEditorScreen({
@@ -24,6 +25,7 @@ export default function NoteEditorScreen({
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const isEditing = Boolean(initialNote && initialNote._id);
+  const { theme, isDark } = useTheme();
 
   const [title, setTitle] = useState(initialNote?.title || '');
   const [content, setContent] = useState(initialNote?.content || '');
@@ -124,9 +126,9 @@ export default function NoteEditorScreen({
   const characterCount = content.length;
 
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF' }]}>
       {/* Top Header matching reference (media_1794714944972_d73102ce.jpg) */}
-      <View style={styles.topBar}>
+      <View style={[styles.topBar, { borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <TouchableOpacity style={styles.backBtn} onPress={onBack} activeOpacity={0.7}>
           <Text style={styles.backText}>Back</Text>
         </TouchableOpacity>
@@ -160,9 +162,9 @@ export default function NoteEditorScreen({
       >
         {/* Title Input */}
         <TextInput
-          style={styles.titleInput}
+          style={[styles.titleInput, { color: isDark ? '#F8FAFC' : '#0F172A' }]}
           placeholder="Title"
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={isDark ? '#475569' : '#94A3B8'}
           value={title}
           onChangeText={setTitle}
           autoFocus={!isEditing}
@@ -172,18 +174,18 @@ export default function NoteEditorScreen({
         <View style={styles.metadataRow}>
           {/* Subject / Category Pill */}
           <TouchableOpacity
-            style={styles.categoryPill}
+            style={[styles.categoryPill, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}
             onPress={() => setShowSubjectPicker(!showSubjectPicker)}
             activeOpacity={0.7}
           >
             <View style={styles.blueDot} />
-            <Text style={styles.categoryPillText}>{selectedSubjectName}</Text>
+            <Text style={[styles.categoryPillText, { color: isDark ? '#CBD5E1' : '#334155' }]}>{selectedSubjectName}</Text>
             <Icon name="chevron-down" size={12} color="#64748B" style={{ marginLeft: 4 }} />
           </TouchableOpacity>
 
           {/* Star / Pin Button */}
           <TouchableOpacity
-            style={[styles.metaIconBtn, isPinned && styles.metaIconBtnActive]}
+            style={[styles.metaIconBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC', borderColor: isDark ? '#334155' : '#E2E8F0' }, isPinned && styles.metaIconBtnActive]}
             onPress={() => setIsPinned(!isPinned)}
             activeOpacity={0.7}
           >
@@ -196,7 +198,7 @@ export default function NoteEditorScreen({
 
           {/* Lock Button */}
           <TouchableOpacity
-            style={[styles.metaIconBtn, isLocked && styles.metaIconBtnActive]}
+            style={[styles.metaIconBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC', borderColor: isDark ? '#334155' : '#E2E8F0' }, isLocked && styles.metaIconBtnActive]}
             onPress={() => setIsLocked(!isLocked)}
             activeOpacity={0.7}
           >
@@ -210,7 +212,7 @@ export default function NoteEditorScreen({
 
         {/* Subject Picker Dropdown */}
         {showSubjectPicker ? (
-          <View style={styles.subjectPickerDropdown}>
+          <View style={[styles.subjectPickerDropdown, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
             <Text style={styles.pickerHeading}>Select Subject</Text>
             <TouchableOpacity
               style={styles.pickerItem}
@@ -220,7 +222,7 @@ export default function NoteEditorScreen({
                 setShowSubjectPicker(false);
               }}
             >
-              <Text style={styles.pickerItemText}>• General</Text>
+              <Text style={[styles.pickerItemText, { color: isDark ? '#E2E8F0' : '#0F172A' }]}>• General</Text>
             </TouchableOpacity>
 
             {availableSubjects.map((sub) => (
@@ -234,7 +236,7 @@ export default function NoteEditorScreen({
                 }}
               >
                 <View style={[styles.subColorDot, { backgroundColor: sub.color || '#10B981' }]} />
-                <Text style={styles.pickerItemText}>
+                <Text style={[styles.pickerItemText, { color: isDark ? '#E2E8F0' : '#0F172A' }]}>
                   {sub.code} - {sub.name}
                 </Text>
               </TouchableOpacity>
@@ -260,7 +262,7 @@ export default function NoteEditorScreen({
           {showTagInput ? (
             <View style={styles.newTagInputRow}>
               <TextInput
-                style={styles.tagTextInput}
+                style={[styles.tagTextInput, { color: isDark ? '#E2E8F0' : '#0F172A' }]}
                 placeholder="tag name"
                 placeholderTextColor="#94A3B8"
                 value={newTagInput}
@@ -285,9 +287,9 @@ export default function NoteEditorScreen({
 
         {/* Main Note Body Text Area */}
         <TextInput
-          style={styles.bodyInput}
+          style={[styles.bodyInput, { color: isDark ? '#E2E8F0' : '#1E293B' }]}
           placeholder="Start typing your private notes, formulas, lecture summaries..."
-          placeholderTextColor="#94A3B8"
+          placeholderTextColor={isDark ? '#475569' : '#94A3B8'}
           value={content}
           onChangeText={setContent}
           multiline
@@ -296,14 +298,14 @@ export default function NoteEditorScreen({
       </ScrollView>
 
       {/* Bottom Toolbar & Character Counter matching reference */}
-      <View style={styles.bottomBar}>
+      <View style={[styles.bottomBar, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF', borderTopColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <View style={styles.toolbarLeft}>
           <TouchableOpacity
             style={styles.toolIconBtn}
             onPress={handleInsertBullet}
             activeOpacity={0.7}
           >
-            <Icon name="list" size={18} color="#475569" />
+            <Icon name="list" size={18} color={isDark ? '#94A3B8' : '#475569'} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -314,7 +316,7 @@ export default function NoteEditorScreen({
             }}
             activeOpacity={0.7}
           >
-            <Icon name="image" size={18} color="#475569" />
+            <Icon name="image" size={18} color={isDark ? '#94A3B8' : '#475569'} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -322,7 +324,7 @@ export default function NoteEditorScreen({
             onPress={() => setShowTagInput(true)}
             activeOpacity={0.7}
           >
-            <Icon name="tag" size={18} color="#475569" />
+            <Icon name="tag" size={18} color={isDark ? '#94A3B8' : '#475569'} />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -333,7 +335,7 @@ export default function NoteEditorScreen({
             }}
             activeOpacity={0.7}
           >
-            <Icon name="mic" size={18} color="#475569" />
+            <Icon name="mic" size={18} color={isDark ? '#94A3B8' : '#475569'} />
           </TouchableOpacity>
         </View>
 
@@ -348,7 +350,6 @@ export default function NoteEditorScreen({
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
   },
   topBar: {
     flexDirection: 'row',
@@ -358,7 +359,6 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
   },
   backBtn: {
     paddingVertical: 6,
@@ -438,15 +438,12 @@ const styles = StyleSheet.create({
   categoryPillText: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#334155',
   },
   metaIconBtn: {
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#F8FAFC',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -570,8 +567,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
-    backgroundColor: '#FFFFFF',
   },
   toolbarLeft: {
     flexDirection: 'row',
