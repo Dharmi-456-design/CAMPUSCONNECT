@@ -34,7 +34,6 @@ import EventsNoticesScreen from '../screens/events/EventsNoticesScreen';
 import UniversitySubscriptionScreen from '../screens/admin/UniversitySubscriptionScreen';
 import CameraScreen from '../screens/hardware/CameraScreen';
 import LocationScreen from '../screens/hardware/LocationScreen';
-import ContactsScreen from '../screens/hardware/ContactsScreen';
 import CommunityHubScreen from '../screens/CommunityHubScreen';
 import LostFoundScreen from '../screens/LostFoundScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
@@ -248,8 +247,6 @@ const AppNavigator = () => {
         return <CameraScreen onBack={() => setActiveTab('explore')} />;
       case 'location':
         return <LocationScreen onBack={() => setActiveTab('explore')} />;
-      case 'contacts':
-        return <ContactsScreen onBack={() => setActiveTab('explore')} />;
       default:
         return <HomeScreen onNavigateTab={setActiveTab} />;
     }
