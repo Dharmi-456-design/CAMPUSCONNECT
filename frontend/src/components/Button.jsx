@@ -2,7 +2,7 @@ import React from 'react';
 import { TouchableOpacity, Text, ActivityIndicator, StyleSheet, View } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
-export default function Button({
+const Button = ({
   title,
   onPress,
   loading,
@@ -12,7 +12,7 @@ export default function Button({
   style,
   textStyle,
   icon
-}) {
+}) => {
   const { theme } = useTheme();
 
   const getBg = () => {
@@ -87,7 +87,7 @@ export default function Button({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   btn: {
     borderRadius: 10,
     alignItems: 'center',
@@ -103,3 +103,5 @@ const styles = StyleSheet.create({
     letterSpacing: 0.1,
   }
 });
+
+export default Button;

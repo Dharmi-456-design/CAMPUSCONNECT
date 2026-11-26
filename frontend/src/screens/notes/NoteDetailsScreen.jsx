@@ -14,12 +14,12 @@ import Icon from '../../components/common/Icon';
 import { deleteNoteApi, toggleBookmarkApi } from '../../api/notes.api';
 import { useTheme } from '../../context/ThemeContext';
 
-export default function NoteDetailsScreen({
+const NoteDetailsScreen = ({
   note,
   onBack,
   onEdit,
   onNoteDeleted,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
@@ -411,3 +411,5 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
 });
+
+export default NoteDetailsScreen;

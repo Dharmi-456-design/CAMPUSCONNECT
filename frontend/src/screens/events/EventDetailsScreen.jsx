@@ -19,12 +19,12 @@ import {
 } from '../../api/events.api';
 import { useAuthStore } from '../../store/authStore';
 
-export default function EventDetailsScreen({
+const EventDetailsScreen = ({
   event,
   onBack,
   onEdit,
   onEventUpdated,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { user } = useAuthStore();
@@ -704,3 +704,5 @@ export const styles = StyleSheet.create({
     color: '#94A3B8',
   },
 });
+
+export default EventDetailsScreen;

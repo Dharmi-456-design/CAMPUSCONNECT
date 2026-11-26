@@ -13,13 +13,13 @@ import {
 import Icon from '../../components/common/Icon';
 import { updateLostFoundItemApi, deleteLostFoundItemApi } from '../../api/lostFound.api';
 
-export default function LostFoundDetailsModal({
+const LostFoundDetailsModal = ({
   visible,
   item,
   currentUser,
   onClose,
   onItemUpdated,
-}) {
+}) => {
   const [loading, setLoading] = useState(false);
   const [claimSuccess, setClaimSuccess] = useState(false);
 
@@ -523,3 +523,5 @@ export const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+export default LostFoundDetailsModal;

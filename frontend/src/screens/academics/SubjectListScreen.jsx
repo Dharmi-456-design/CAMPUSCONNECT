@@ -116,10 +116,10 @@ const DEFAULT_SWAMINARAYAN_SUBJECTS = [
   },
 ];
 
-export default function SubjectListScreen({
+const SubjectListScreen = ({
   onSelectSubject,
   onNavigateToProfile,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
@@ -742,3 +742,5 @@ export const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
 });
+
+export default SubjectListScreen;

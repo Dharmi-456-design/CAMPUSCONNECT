@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { View, Text, TextInput, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
-export default function Input({
+const Input = ({
   label,
   value,
   onChangeText,
@@ -19,7 +19,7 @@ export default function Input({
   error,
   hint,
   editable = true,
-}) {
+}) => {
   const { theme } = useTheme();
   const [focused, setFocused] = useState(false);
 
@@ -82,7 +82,7 @@ export default function Input({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   wrapper: { marginBottom: 14 },
   label: {
     fontSize: 12,
@@ -118,3 +118,5 @@ const styles = StyleSheet.create({
   error: { fontSize: 11, marginTop: 4, fontWeight: '500' },
   hint: { fontSize: 11, marginTop: 4 },
 });
+
+export default Input;

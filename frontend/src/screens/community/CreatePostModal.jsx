@@ -34,12 +34,12 @@ const POST_CATEGORIES = [
   'General',
 ];
 
-export default function CreatePostModal({
+const CreatePostModal = ({
   visible,
   currentUser,
   onClose,
   onPostCreated,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 768;
 
@@ -605,3 +605,5 @@ export const styles = StyleSheet.create({
     letterSpacing: 0.5,
   },
 });
+
+export default CreatePostModal;

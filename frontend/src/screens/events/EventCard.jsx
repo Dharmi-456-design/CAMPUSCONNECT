@@ -9,13 +9,13 @@ import {
 import Icon from '../../components/common/Icon';
 import { useTheme } from '../../context/ThemeContext';
 
-export default function EventCard({
+const EventCard = ({
   event,
   onPress,
   onRegisterPress,
   onCancelPress,
   isDark: propIsDark,
-}) {
+}) => {
   const { isDark: contextIsDark } = useTheme();
   const isDark = propIsDark !== undefined ? propIsDark : contextIsDark;
   const isRegistered = Boolean(event.isRegistered);
@@ -343,3 +343,5 @@ export const styles = StyleSheet.create({
     fontSize: 13,
   },
 });
+
+export default EventCard;

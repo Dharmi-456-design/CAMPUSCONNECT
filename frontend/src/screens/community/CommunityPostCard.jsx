@@ -8,7 +8,7 @@ import {
 import Icon from '../../components/common/Icon';
 import { useTheme } from '../../context/ThemeContext';
 
-export default function CommunityPostCard({
+const CommunityPostCard = ({
   post,
   currentUserId,
   isAdmin,
@@ -16,7 +16,7 @@ export default function CommunityPostCard({
   onDelete,
   isDark: propIsDark,
   theme: propTheme,
-}) {
+}) => {
   const { isDark: contextIsDark, theme: contextTheme } = useTheme();
   const isDark = propIsDark !== undefined ? propIsDark : contextIsDark;
   const theme = propTheme || contextTheme;
@@ -315,3 +315,5 @@ export const styles = StyleSheet.create({
     color: '#16A36A',
   },
 });
+
+export default CommunityPostCard;

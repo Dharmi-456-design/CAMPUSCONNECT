@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import * as LucideIcons from 'lucide-react-native';
 
-export default function Icon({ name, size = 20, color = '#1E293B', style }) {
+const Icon = ({ name, size = 20, color = '#1E293B', style }) => {
 
   const formattedName = name
     ? name
@@ -48,9 +48,11 @@ export default function Icon({ name, size = 20, color = '#1E293B', style }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     alignItems: 'center',
     justifyContent: 'center'
   }
 });
+
+export default Icon;

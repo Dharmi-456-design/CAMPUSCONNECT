@@ -24,12 +24,12 @@ const EVENT_CATEGORIES = [
   'Other',
 ];
 
-export default function AdminEventModal({
+const AdminEventModal = ({
   visible,
   onClose,
   initialEvent = null,
   onEventSaved,
-}) {
+}) => {
   const isEditing = Boolean(initialEvent && initialEvent._id);
 
   const [title, setTitle] = useState('');
@@ -431,3 +431,5 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 });
+
+export default AdminEventModal;

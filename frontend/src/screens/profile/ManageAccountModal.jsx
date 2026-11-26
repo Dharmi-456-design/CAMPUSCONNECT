@@ -14,14 +14,14 @@ import {
 import Icon from '../../components/common/Icon';
 import { updateProfileApi } from '../../api/auth.api';
 
-export default function ManageAccountModal({
+const ManageAccountModal = ({
   visible,
   currentUser,
   onClose,
   onProfileUpdated,
   isDark,
   theme,
-}) {
+}) => {
   const [name, setName] = useState(currentUser?.name || 'Dharmi Patel');
   const [college, setCollege] = useState(currentUser?.college || 'Swaminarayan University, Kalol');
   const [branch, setBranch] = useState(currentUser?.branch || 'Computer Science & Engineering');
@@ -316,3 +316,5 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+export default ManageAccountModal;

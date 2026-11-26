@@ -16,12 +16,12 @@ import { createNoteApi, updateNoteApi } from '../../api/notes.api';
 import { useTheme } from '../../context/ThemeContext';
 import { getSubjectsApi } from '../../api/subjects.api';
 
-export default function NoteEditorScreen({
+const NoteEditorScreen = ({
   initialNote = null,
   preselectedSubject = null,
   onBack,
   onSaveSuccess,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const isEditing = Boolean(initialNote && initialNote._id);
@@ -573,3 +573,5 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
 });
+
+export default NoteEditorScreen;

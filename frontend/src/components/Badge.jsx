@@ -28,7 +28,7 @@ const DARK_VARIANTS = {
   neutral:   { bg: '#1E2130', text: '#9CA3AF' },
 };
 
-export default function Badge({ label, variant = 'neutral', style }) {
+const Badge = ({ label, variant = 'neutral', style }) => {
   const { isDark } = useTheme();
   const palette = isDark ? DARK_VARIANTS : VARIANTS;
   const colors = palette[variant] || palette.neutral;
@@ -40,7 +40,7 @@ export default function Badge({ label, variant = 'neutral', style }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   badge: {
     paddingHorizontal: 9,
     paddingVertical: 3,
@@ -55,3 +55,5 @@ const styles = StyleSheet.create({
     letterSpacing: 0.1,
   },
 });
+
+export default Badge;

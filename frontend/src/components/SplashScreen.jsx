@@ -8,7 +8,7 @@ import {
   StatusBar,
 } from 'react-native';
 
-export default function SplashScreen({ onFinish, logoSource }) {
+const SplashScreen = ({ onFinish, logoSource }) => {
   const [fadeAnim] = useState(new Animated.Value(0));
   const [scaleAnim] = useState(new Animated.Value(0.92));
   const [logoLoaded, setLogoLoaded] = useState(false);
@@ -101,7 +101,7 @@ export default function SplashScreen({ onFinish, logoSource }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0F172A',
@@ -162,3 +162,5 @@ const styles = StyleSheet.create({
     backgroundColor: '#16A36A',
   },
 });
+
+export default SplashScreen;

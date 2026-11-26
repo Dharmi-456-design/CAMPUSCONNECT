@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import Icon from '../../components/common/Icon';
 
-export default function ProfileSettingsModal({
+const ProfileSettingsModal = ({
   visible,
   onClose,
   onOpenManageAccount,
@@ -19,7 +19,7 @@ export default function ProfileSettingsModal({
   onOpenApkDownload,
   onOpenAbout,
   isDark,
-}) {
+}) => {
   const handleInviteFriend = async () => {
     try {
       await Share.share({
@@ -414,3 +414,5 @@ export const styles = StyleSheet.create({
     color: '#0F172A',
   },
 });
+
+export default ProfileSettingsModal;

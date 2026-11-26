@@ -68,7 +68,7 @@ const AI_PROMPTS = [
   'How do I contact campus TAs?',
 ];
 
-export default function AppNavigator() {
+const AppNavigator = () => {
   const { user, isAuthenticated, isLoading, loadStoredAuth, logout } = useAuthStore();
   const { theme, isDark, toggleTheme } = useTheme();
   const { width } = useWindowDimensions();
@@ -752,7 +752,7 @@ export default function AppNavigator() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: {
     flex: 1,
     flexDirection: 'row',
@@ -1226,3 +1226,4 @@ function typeToColor(type) {
   }
 }
 
+export default AppNavigator;

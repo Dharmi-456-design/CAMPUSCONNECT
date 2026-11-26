@@ -25,12 +25,12 @@ const COLOR_PALETTE = [
   '#EC4899',
 ];
 
-export default function AddSubjectModal({
+const AddSubjectModal = ({
   visible,
   onClose,
   onSubjectSaved,
   initialSubject = null,
-}) {
+}) => {
   const isEditing = Boolean(initialSubject && initialSubject._id);
 
   const [code, setCode] = useState(initialSubject?.code || '');
@@ -497,3 +497,5 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 });
+
+export default AddSubjectModal;

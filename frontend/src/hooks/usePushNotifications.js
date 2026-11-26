@@ -15,7 +15,7 @@ try {
   console.warn('[PushNotif] Handler configuration skipped:', e.message);
 }
 
-export default function usePushNotifications(onNavigateTab) {
+const usePushNotifications = (onNavigateTab) => {
   const notificationListener = useRef();
   const responseListener = useRef();
 

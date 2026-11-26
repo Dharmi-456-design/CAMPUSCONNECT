@@ -15,13 +15,13 @@ import {
 import Icon from '../../components/common/Icon';
 import { getPostByIdApi, addCommentApi, deletePostApi } from '../../api/community.api';
 
-export default function PostDetailsModal({
+const PostDetailsModal = ({
   visible,
   postId,
   currentUser,
   onClose,
   onPostDeleted,
-}) {
+}) => {
   const [postData, setPostData] = useState(null);
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -507,3 +507,5 @@ export const styles = StyleSheet.create({
     backgroundColor: '#94A3B8',
   },
 });
+
+export default PostDetailsModal;

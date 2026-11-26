@@ -12,11 +12,11 @@ import {
 import Icon from '../../components/common/Icon';
 import { changePasswordApi } from '../../api/auth.api';
 
-export default function ChangePasswordModal({
+const ChangePasswordModal = ({
   visible,
   onClose,
   isDark,
-}) {
+}) => {
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -243,3 +243,5 @@ export const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+export default ChangePasswordModal;

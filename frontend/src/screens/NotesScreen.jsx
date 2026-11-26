@@ -46,11 +46,11 @@ const STARTER_NOTES = [
   },
 ];
 
-export default function NotesScreen({
+const NotesScreen = ({
   initialSubjectId = null,
   initialSubjectName = null,
   onNavigateTab = null,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
@@ -575,3 +575,5 @@ export const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 });
+
+export default NotesScreen;

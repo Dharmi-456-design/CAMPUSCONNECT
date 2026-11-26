@@ -16,13 +16,13 @@ import { getSubjectByIdApi, deleteSubjectApi } from '../../api/subjects.api';
 import { getNotesApi } from '../../api/notes.api';
 import AddSubjectModal from './AddSubjectModal';
 
-export default function SubjectDetailsScreen({
+const SubjectDetailsScreen = ({
   subjectId,
   onBack,
   onNavigateToNote,
   onCreateNoteForSubject,
   onSubjectDeleted,
-}) {
+}) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
@@ -746,3 +746,5 @@ export const styles = StyleSheet.create({
     fontWeight: '500',
   },
 });
+
+export default SubjectDetailsScreen;

@@ -2,7 +2,7 @@ import React from 'react';
 import { View, StyleSheet } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 
-export default function GlassCard({ children, style, topAccent, noPadding }) {
+const GlassCard = ({ children, style, topAccent, noPadding }) => {
   const { theme } = useTheme();
   return (
     <View
@@ -24,7 +24,7 @@ export default function GlassCard({ children, style, topAccent, noPadding }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
     padding: 18,
@@ -36,3 +36,5 @@ const styles = StyleSheet.create({
     elevation: 2,
   }
 });
+
+export default GlassCard;
