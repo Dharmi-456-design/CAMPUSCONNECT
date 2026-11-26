@@ -2,17 +2,9 @@ const axios = require('axios');
 
 const EXPO_PUSH_URL = 'https://exp.host/--/api/v2/push/send';
 
-/**
- * Send a push notification to one or multiple Expo push tokens.
- * @param {string|string[]} pushTokens - Single token or array of tokens
- * @param {string} title - Notification title
- * @param {string} body - Notification body text
- * @param {object} data - Extra data payload for tap-to-navigate (e.g. { tab: 'notes' })
- */
 const sendExpoPush = async (pushTokens, title, body, data = {}) => {
   const tokens = Array.isArray(pushTokens) ? pushTokens : [pushTokens];
 
-  // Filter only valid Expo push tokens
   const validTokens = tokens.filter(
     (t) => typeof t === 'string' && t.startsWith('ExponentPushToken[')
   );
@@ -22,19 +14,10 @@ const sendExpoPush = async (pushTokens, title, body, data = {}) => {
   await _sendInChunks(validTokens, title, body, data);
 };
 
-/**
- * Broadcast a push notification to ALL users who have installed the app.
- * Optionally filter by branch and/or semester.
- * @param {string} title
- * @param {string} body
- * @param {object} data - Tap-to-navigate payload e.g. { tab: 'notes' }
- * @param {object} filter - Optional MongoDB filter e.g. { branch: 'Computer Engg.', semester: 5 }
- */
 const sendBroadcastPush = async (title, body, data = {}, filter = {}) => {
   try {
     const User = require('../models/User');
 
-    // Find all users with a valid push token
     const query = { expoPushToken: { $ne: '', $exists: true }, ...filter };
     const users = await User.find(query).select('expoPushToken').lean();
 
@@ -54,9 +37,6 @@ const sendBroadcastPush = async (title, body, data = {}, filter = {}) => {
   }
 };
 
-/**
- * Internal: Send push messages in chunks of 100 (Expo API limit).
- */
 async function _sendInChunks(tokens, title, body, data) {
   const messages = tokens.map((token) => ({
     to: token,

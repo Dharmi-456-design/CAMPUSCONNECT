@@ -19,10 +19,10 @@ export default function SplashScreen({ onFinish, logoSource }) {
   const dismiss = () => {
     if (finishedRef.current) return;
     finishedRef.current = true;
-    // Clear any pending timers
+
     if (logoTimerRef.current) clearTimeout(logoTimerRef.current);
     if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
-    // Fade out then call onFinish
+
     Animated.timing(fadeAnim, {
       toValue: 0,
       duration: 250,
@@ -33,7 +33,7 @@ export default function SplashScreen({ onFinish, logoSource }) {
   };
 
   useEffect(() => {
-    // Smooth entrance animation (fade + scale)
+
     Animated.parallel([
       Animated.timing(fadeAnim, {
         toValue: 1,
@@ -47,7 +47,6 @@ export default function SplashScreen({ onFinish, logoSource }) {
       }),
     ]).start();
 
-    // Safety fallback: dismiss after 3s regardless of image load state
     fallbackTimerRef.current = setTimeout(dismiss, 3000);
 
     return () => {
@@ -56,12 +55,11 @@ export default function SplashScreen({ onFinish, logoSource }) {
     };
   }, []);
 
-  // Start 500ms hold timer ONLY after logo image has fully loaded
   useEffect(() => {
     if (!logoLoaded) return;
-    // Cancel fallback — logo loaded, we control timing now
+
     if (fallbackTimerRef.current) clearTimeout(fallbackTimerRef.current);
-    // Wait 500ms so user clearly sees the logo
+
     logoTimerRef.current = setTimeout(dismiss, 500);
   }, [logoLoaded]);
 
@@ -77,7 +75,7 @@ export default function SplashScreen({ onFinish, logoSource }) {
           },
         ]}
       >
-        {/* App Logo */}
+
         <View style={styles.logoWrapper}>
           <Image
             source={
@@ -86,7 +84,7 @@ export default function SplashScreen({ onFinish, logoSource }) {
             style={styles.logoImage}
             resizeMode="cover"
             onLoad={() => setLogoLoaded(true)}
-            onError={() => setLogoLoaded(true)} // also dismiss on error
+            onError={() => setLogoLoaded(true)}
           />
         </View>
 

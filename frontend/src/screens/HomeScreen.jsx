@@ -21,13 +21,10 @@ export default function HomeScreen({ onNavigateTab }) {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
 
-  // Segment Tab State: 'upcoming' | 'syllabus' | 'routine'
   const [activeSegment, setActiveSegment] = useState('upcoming');
 
-  // Interactive Class Checkmarks state (1 to 6)
   const [completedClasses, setCompletedClasses] = useState([1, 2, 3]);
 
-  // Modal State for Quick Actions
   const [modalType, setModalType] = useState(null);
 
   const toggleClass = (classNum) => {
@@ -45,7 +42,6 @@ export default function HomeScreen({ onNavigateTab }) {
   const sks = user?.sks || '24';
   const semester = user?.semester ? `0${user.semester}` : '06';
 
-  // 8 Quick Actions (matches Swaminarayan University Services)
   const ALMA_ATA_SERVICES = [
     { id: 'results', label: 'Academic Result', icon: 'file-text', color: '#3B82F6', bg: '#EFF6FF', action: () => onNavigateTab?.('academics') },
     { id: 'transkrip', label: 'Grade Card', icon: 'award', color: '#10B981', bg: '#ECFDF5', action: () => onNavigateTab?.('academics') },
@@ -57,7 +53,6 @@ export default function HomeScreen({ onNavigateTab }) {
     { id: 'lainnya', label: 'All Services', icon: 'grid', color: '#6366F1', bg: '#EEF2FF', action: () => onNavigateTab?.('explore') },
   ];
 
-  // Syllabus Chapters (matches Swaminarayan University Course Modules)
   const SYLLABUS_CHAPTERS = [
     { id: 1, chapter: 'Module 1', title: 'Machine Learning Foundations', lessons: '8 Topics', status: 'completed' },
     { id: 2, chapter: 'Module 2', title: 'Deep Neural Networks & Backprop', lessons: '10 Topics', status: 'completed' },
@@ -66,14 +61,12 @@ export default function HomeScreen({ onNavigateTab }) {
     { id: 5, chapter: 'Module 5', title: 'Compiler Code Generation & Optimization', lessons: '12 Topics', status: 'upcoming' },
   ];
 
-  // Routine Timeline Items
   const ROUTINE_CLASSES = [
     { time: '10:00 AM - 10:50 AM', room: 'Block C - Room 302', subject: 'Machine Learning', topic: 'Backpropagation & Gradient Descent', teacher: 'Dr. Rajesh Sharma', color: '#16A36A' },
     { time: '11:00 AM - 12:30 PM', room: 'Lab C-104', subject: 'Web Technologies & Cloud Native', topic: 'Docker Containers & Kubernetes Deployments', teacher: 'Prof. Harsh Patel', color: '#2563EB' },
     { time: '02:00 PM - 03:30 PM', room: 'Block C - Room 201', subject: 'Compiler Design', topic: 'LR Parsing Tables & Syntax Trees', teacher: 'Prof. Nidhi Shah', color: '#7C3AED' },
   ];
 
-  // Recent Notices
   const RECENT_NOTICES = [
     {
       id: 1,
@@ -110,9 +103,7 @@ export default function HomeScreen({ onNavigateTab }) {
       contentContainerStyle={[styles.contentContainer, isDesktop && styles.desktopContainer]}
       showsVerticalScrollIndicator={false}
     >
-      {/* ======================================================== */}
-      {/* 1. TOP GREETING & PROFILE BAR                            */}
-      {/* ======================================================== */}
+
       <View style={styles.topGreetingBar}>
         <View style={styles.greetingLeft}>
           <View style={styles.avatarCircle}>
@@ -142,9 +133,6 @@ export default function HomeScreen({ onNavigateTab }) {
         </TouchableOpacity>
       </View>
 
-      {/* ======================================================== */}
-      {/* 2. ALMA ATA STUDENT SCORECARD (Screenshot 2)             */}
-      {/* ======================================================== */}
       <View style={[styles.almaAtaCard, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
         <View style={styles.studentIdRow}>
           <View>
@@ -174,9 +162,6 @@ export default function HomeScreen({ onNavigateTab }) {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 3. AKBOR DARK CLASS READINESS CARD (Screenshot 4)        */}
-      {/* ======================================================== */}
       <View style={styles.darkBanner}>
         <View style={styles.darkBannerHeader}>
           <View style={styles.bookIconBadge}>

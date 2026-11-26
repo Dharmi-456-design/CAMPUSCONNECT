@@ -14,7 +14,7 @@ export const THEME = {
   borderRadius: {
     sm: 8,
     md: 12,
-    card: 16,    // 14-18px specified in design rules
+    card: 16,
     lg: 18,
     xl: 24,
     full: 9999,

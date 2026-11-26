@@ -3,14 +3,9 @@ const TeamPost = require('../models/TeamPost');
 const Doubt = require('../models/Doubt');
 const MarketplaceListing = require('../models/MarketplaceListing');
 
-/**
- * Service providing rule-based recommendations and real campus statistics
- * for the student dashboard.
- */
 const getRecommendationsForUser = async (user) => {
   const { branch, semester, skills = [], _id: userId } = user;
 
-  // 1. Recommend approved notes matching user's branch/semester or matching skills in tags
   let noteFilter = {
     approvalStatus: 'approved'
   };
@@ -28,7 +23,6 @@ const getRecommendationsForUser = async (user) => {
     .sort({ downloadCount: -1, createdAt: -1 })
     .limit(10);
 
-  // Fallback: If no strict branch match, return latest approved campus notes
   if (recommendedNotes.length === 0) {
     recommendedNotes = await Note.find({ approvalStatus: 'approved' })
       .populate('uploader', 'name college branch photoUrl')
@@ -36,7 +30,6 @@ const getRecommendationsForUser = async (user) => {
       .limit(10);
   }
 
-  // 2. Recommend open team posts matching user's branch or required skills
   let teamFilter = {
     status: 'open'
   };
@@ -60,7 +53,6 @@ const getRecommendationsForUser = async (user) => {
       .limit(10);
   }
 
-  // 3. Real Student Counts from MongoDB Collections
   const [totalNotesInDb, totalDoubtsInDb, userNotesCount, userDoubtsCount, totalMarketplaceCount] = await Promise.all([
     Note.countDocuments({ approvalStatus: 'approved' }),
     Doubt.countDocuments({}),

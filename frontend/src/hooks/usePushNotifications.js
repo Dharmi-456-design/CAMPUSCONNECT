@@ -3,7 +3,6 @@ import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 import axiosClient from '../api/axiosClient';
 
-// Configure how notifications appear when the app is in the FOREGROUND
 try {
   Notifications.setNotificationHandler({
     handleNotification: async () => ({
@@ -16,21 +15,12 @@ try {
   console.warn('[PushNotif] Handler configuration skipped:', e.message);
 }
 
-/**
- * Hook that:
- * 1. Requests notification permissions safely
- * 2. Gets the Expo Push Token if available and registers it with backend
- * 3. Listens for foreground notifications without throwing
- * 4. Listens for notification taps and navigates to the right tab
- *
- * @param {function} onNavigateTab - AppNavigator's setActiveTab function
- */
 export default function usePushNotifications(onNavigateTab) {
   const notificationListener = useRef();
   const responseListener = useRef();
 
   useEffect(() => {
-    // Notifications are not supported on web — skip entirely
+
     if (Platform.OS === 'web') return;
 
     let isMounted = true;
@@ -38,7 +28,7 @@ export default function usePushNotifications(onNavigateTab) {
     registerForPushNotificationsAsync()
       .then((token) => {
         if (token && isMounted) {
-          // Save token to our backend so the server can push to this device
+
           axiosClient
             .post('/users/push-token', { expoPushToken: token })
             .catch((err) =>
@@ -50,7 +40,6 @@ export default function usePushNotifications(onNavigateTab) {
         console.warn('[PushNotif] Registration error handled:', err.message);
       });
 
-    // Listener: notification received while app is OPEN (foreground)
     try {
       notificationListener.current = Notifications.addNotificationReceivedListener(
         (notification) => {
@@ -61,7 +50,6 @@ export default function usePushNotifications(onNavigateTab) {
       console.warn('[PushNotif] Add listener skipped:', err.message);
     }
 
-    // Listener: user TAPPED a notification (foreground or background)
     try {
       responseListener.current = Notifications.addNotificationResponseReceivedListener(
         (response) => {
@@ -85,21 +73,17 @@ export default function usePushNotifications(onNavigateTab) {
           Notifications.removeNotificationSubscription(responseListener.current);
         }
       } catch (err) {
-        // Safe unmount cleanup
+
       }
     };
   }, [onNavigateTab]);
 }
 
-/**
- * Request notification permissions and return the Expo Push Token safely.
- * Returns null if permission is denied, on web, or in Expo Go SDK 51 without EAS projectId.
- */
 async function registerForPushNotificationsAsync() {
   if (Platform.OS === 'web') return null;
 
   try {
-    // Create Android notification channel (required for Android 8+)
+
     if (Platform.OS === 'android') {
       try {
         await Notifications.setNotificationChannelAsync('campusconnect', {
@@ -116,11 +100,9 @@ async function registerForPushNotificationsAsync() {
       }
     }
 
-    // Check existing permission
     const { status: existingStatus } = await Notifications.getPermissionsAsync();
     let finalStatus = existingStatus;
 
-    // Request permission if not already granted
     if (existingStatus !== 'granted') {
       const { status } = await Notifications.requestPermissionsAsync();
       finalStatus = status;
@@ -131,14 +113,13 @@ async function registerForPushNotificationsAsync() {
       return null;
     }
 
-    // Get the Expo push token safely
     try {
       const tokenData = await Notifications.getExpoPushTokenAsync({
         projectId: '6469d2b2-94fe-48e4-bb53-a630d5980b88',
       });
       return tokenData?.data || null;
     } catch (tokenErr) {
-      // In Expo Go SDK 53+, remote push tokens are handled via development builds; silently skip
+
       return null;
     }
   } catch (err) {

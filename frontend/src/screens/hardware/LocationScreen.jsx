@@ -17,7 +17,6 @@ import Button from '../../components/Button';
 export default function LocationScreen({ onBack, onSelectLocation }) {
   const { theme: C } = useTheme();
 
-  // Swaminarayan University, Kalol, Gujarat Coordinates
   const [coords, setCoords] = useState({
     latitude: 23.2389,
     longitude: 72.4988,
@@ -78,7 +77,7 @@ export default function LocationScreen({ onBack, onSelectLocation }) {
 
   return (
     <View style={[styles.root, { backgroundColor: C.bg }]}>
-      {/* Top Header */}
+
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         {onBack ? (
           <TouchableOpacity onPress={onBack} style={styles.backBtn} activeOpacity={0.8}>
@@ -98,7 +97,7 @@ export default function LocationScreen({ onBack, onSelectLocation }) {
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* GPS Telemetry Card */}
+
         <GlassCard topAccent={C.cyan} style={styles.gpsCard}>
           <View style={styles.gpsTopRow}>
             <View style={styles.liveIndicator}>
@@ -127,7 +126,6 @@ export default function LocationScreen({ onBack, onSelectLocation }) {
           </View>
         </GlassCard>
 
-        {/* Search */}
         <View style={[styles.searchBox, { backgroundColor: C.bgInput, borderColor: C.border }]}>
           <Icon name="search" size={16} color={C.textDim} style={{ marginRight: 8 }} />
           <TextInput
@@ -139,7 +137,6 @@ export default function LocationScreen({ onBack, onSelectLocation }) {
           />
         </View>
 
-        {/* Landmarks List */}
         <Text style={[styles.sectionHeading, { color: C.textPrimary }]}>🏛️ Campus Buildings & Pickup Spots</Text>
         <View style={styles.landmarksList}>
           {filteredLandmarks.map((lm, idx) => {

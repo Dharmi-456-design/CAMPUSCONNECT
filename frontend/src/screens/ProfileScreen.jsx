@@ -60,7 +60,7 @@ export default function ProfileScreen({ onNavigateTab }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Top Header Bar */}
+
       <View
         style={[
           styles.headerBar,
@@ -104,7 +104,7 @@ export default function ProfileScreen({ onNavigateTab }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollBody}
       >
-        {/* Profile Hero Card */}
+
         <View
           style={[
             styles.heroCard,
@@ -115,7 +115,7 @@ export default function ProfileScreen({ onNavigateTab }) {
           ]}
         >
           <View style={styles.heroTopRow}>
-            {/* Avatar */}
+
             <View style={styles.avatarWrap}>
               <View style={[styles.avatar, { backgroundColor: '#16A36A' }]}>
                 <Text style={styles.avatarText}>{initial}</Text>
@@ -123,7 +123,6 @@ export default function ProfileScreen({ onNavigateTab }) {
               <View style={styles.onlineBadge} />
             </View>
 
-            {/* User Meta */}
             <View style={styles.heroUserMeta}>
               <View style={styles.nameRow}>
                 <Text
@@ -153,14 +152,12 @@ export default function ProfileScreen({ onNavigateTab }) {
             </View>
           </View>
 
-          {/* Bio Snippet */}
           <View style={[styles.bioBox, { backgroundColor: isDark ? '#0F172A' : '#F8FAFC' }]}>
             <Text style={[styles.bioText, { color: isDark ? '#94A3B8' : '#475569' }]}>
               {userBio}
             </Text>
           </View>
 
-          {/* Quick Action Buttons */}
           <View style={styles.heroActionsRow}>
             <TouchableOpacity
               style={styles.editProfileBtn}
@@ -195,7 +192,6 @@ export default function ProfileScreen({ onNavigateTab }) {
           </View>
         </View>
 
-        {/* Academic Details Card */}
         <View
           style={[
             styles.sectionCard,
@@ -250,7 +246,6 @@ export default function ProfileScreen({ onNavigateTab }) {
           </View>
         </View>
 
-        {/* Settings & Portals Quick Access */}
         <View
           style={[
             styles.sectionCard,
@@ -320,7 +315,6 @@ export default function ProfileScreen({ onNavigateTab }) {
           </TouchableOpacity>
         </View>
 
-        {/* Logout Button with Confirmation */}
         <TouchableOpacity
           style={styles.logoutBtn}
           onPress={handleLogout}
@@ -331,7 +325,6 @@ export default function ProfileScreen({ onNavigateTab }) {
         </TouchableOpacity>
       </ScrollView>
 
-      {/* Modals */}
       <ManageAccountModal
         visible={manageAccountVisible}
         currentUser={user}

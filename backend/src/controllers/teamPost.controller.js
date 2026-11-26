@@ -3,9 +3,6 @@ const TeamRequest = require('../models/TeamRequest');
 const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
-// @desc    Create new team post
-// @route   POST /api/team-posts
-// @access  Private
 const createTeamPost = asyncHandler(async (req, res) => {
   const { title, description, department, requiredSkills, teamSizeMax, deadline } = req.body;
 
@@ -29,7 +26,6 @@ const createTeamPost = asyncHandler(async (req, res) => {
 
   const populatedPost = await TeamPost.findById(post._id).populate('owner', 'name college branch photoUrl');
 
-  // 🔔 Broadcast to ALL users — a new team is looking for members!
   try {
     const { sendBroadcastPush } = require('../services/pushNotification.service');
     const skillStr = parsedSkills.slice(0, 2).join(', ');
@@ -45,9 +41,6 @@ const createTeamPost = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Team post created successfully', { post: populatedPost }, 201);
 });
 
-// @desc    Get team posts (filtered by skills, department, search)
-// @route   GET /api/team-posts
-// @access  Public
 const getTeamPosts = asyncHandler(async (req, res) => {
   const { department, skill, search, status = 'open', page = 1, limit = 10 } = req.query;
 
@@ -88,9 +81,6 @@ const getTeamPosts = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Get single team post detail with requests (if owner)
-// @route   GET /api/team-posts/:id
-// @access  Public
 const getTeamPostById = asyncHandler(async (req, res) => {
   const post = await TeamPost.findById(req.params.id).populate('owner', 'name college branch photoUrl');
 
@@ -106,9 +96,6 @@ const getTeamPostById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Team post details retrieved', { post, requests });
 });
 
-// @desc    Request to join team
-// @route   POST /api/team-posts/:id/requests
-// @access  Private
 const createTeamRequest = asyncHandler(async (req, res) => {
   const post = await TeamPost.findById(req.params.id);
 
@@ -135,7 +122,6 @@ const createTeamRequest = asyncHandler(async (req, res) => {
     message: req.body.message || `Hi, I would love to join your team for "${post.title}"!`
   });
 
-  // Create persistent notification for team owner
   const Notification = require('../models/Notification');
   await Notification.create({
     user: post.owner,
@@ -156,7 +142,6 @@ const createTeamRequest = asyncHandler(async (req, res) => {
     });
   }
 
-  // Send real push notification to team post owner
   try {
     const User = require('../models/User');
     const { sendExpoPush } = require('../services/pushNotification.service');
@@ -176,11 +161,8 @@ const createTeamRequest = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Team join request submitted successfully', { teamRequest }, 201);
 });
 
-// @desc    Respond to team join request (accept/reject)
-// @route   PATCH /api/team-posts/requests/:id
-// @access  Private (Post Owner Only)
 const respondToTeamRequest = asyncHandler(async (req, res) => {
-  const { status } = req.body; // 'accepted' or 'rejected'
+  const { status } = req.body;
 
   const teamRequest = await TeamRequest.findById(req.params.id).populate('teamPost');
   if (!teamRequest) {
@@ -207,7 +189,6 @@ const respondToTeamRequest = asyncHandler(async (req, res) => {
     await post.save();
   }
 
-  // Create persistent notification for requester
   const Notification = require('../models/Notification');
   await Notification.create({
     user: teamRequest.requester,
@@ -234,7 +215,6 @@ const respondToTeamRequest = asyncHandler(async (req, res) => {
     });
   }
 
-  // Send real push notification to requester
   try {
     const User = require('../models/User');
     const { sendExpoPush } = require('../services/pushNotification.service');

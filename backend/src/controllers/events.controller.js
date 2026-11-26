@@ -4,13 +4,12 @@ const EventRegistration = require('../models/EventRegistration');
 const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
-// Starter events matching the reference screens (media_1794716870205_ba96cb1c.jpg & media_1794716872880_bc956b2a.jpg)
 const DEFAULT_CAMPUS_EVENTS = [
   {
     title: 'Onam Celebration',
     description: 'Roll Call in the university is a celebratory cultural event organized to welcome new students, featuring traditional flower rangoli (Pookkalam), cultural music, and feast.',
     category: 'Cultural',
-    date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000), // 7 days from now
+    date: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
     time: 'June 24, 5:30 PM',
     venue: 'Bulman centre',
     organizer: 'International Student Services',
@@ -60,9 +59,6 @@ const DEFAULT_CAMPUS_EVENTS = [
   }
 ];
 
-// @desc    Get all events with search, category filtering, and pagination
-// @route   GET /api/v1/events
-// @access  Public / Authenticated
 const getEvents = asyncHandler(async (req, res) => {
   const { search, category, perk, page = 1, limit = 20 } = req.query;
 
@@ -90,7 +86,6 @@ const getEvents = asyncHandler(async (req, res) => {
 
   let total = await Event.countDocuments(filter);
 
-  // Auto-seed starter events if database has zero events
   if (total === 0 && !search && !category) {
     const defaultCreatorId = req.user?._id || new mongoose.Types.ObjectId();
     const starterDocs = DEFAULT_CAMPUS_EVENTS.map((e) => ({
@@ -111,7 +106,6 @@ const getEvents = asyncHandler(async (req, res) => {
     .skip(skip)
     .limit(limitNum);
 
-  // Check registration status for current authenticated user
   let userRegistrations = [];
   if (req.user) {
     userRegistrations = await EventRegistration.find({
@@ -144,9 +138,6 @@ const getEvents = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Get single event by ID
-// @route   GET /api/v1/events/:id
-// @access  Public / Authenticated
 const getEventById = asyncHandler(async (req, res) => {
   const event = await Event.findById(req.params.id).populate('createdBy', 'name email role');
 
@@ -171,9 +162,6 @@ const getEventById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Event details retrieved', { event: eventData }, 200);
 });
 
-// @desc    Create a new event
-// @route   POST /api/v1/events
-// @access  Private/Admin or Faculty
 const createEvent = asyncHandler(async (req, res) => {
   const {
     title,
@@ -211,9 +199,6 @@ const createEvent = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Event created successfully', { event }, 201);
 });
 
-// @desc    Update an existing event
-// @route   PUT /api/v1/events/:id
-// @access  Private/Admin or Faculty
 const updateEvent = asyncHandler(async (req, res) => {
   const event = await Event.findById(req.params.id);
 
@@ -249,9 +234,6 @@ const updateEvent = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Event updated successfully', { event }, 200);
 });
 
-// @desc    Delete an event
-// @route   DELETE /api/v1/events/:id
-// @access  Private/Admin or Faculty
 const deleteEvent = asyncHandler(async (req, res) => {
   const event = await Event.findById(req.params.id);
 
@@ -261,15 +243,11 @@ const deleteEvent = asyncHandler(async (req, res) => {
 
   await Event.deleteOne({ _id: event._id });
 
-  // Cancel any confirmed registrations for this deleted event
   await EventRegistration.deleteMany({ event: event._id });
 
   return ApiResponse.success(res, 'Event deleted successfully', { deletedId: event._id }, 200);
 });
 
-// @desc    Register authenticated user for an event
-// @route   POST /api/v1/events/:id/register
-// @access  Private
 const registerForEvent = asyncHandler(async (req, res) => {
   const event = await Event.findById(req.params.id);
 
@@ -277,12 +255,10 @@ const registerForEvent = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Event not found', [], 404);
   }
 
-  // Validate event date: cannot register for past events
   if (new Date(event.date).getTime() < Date.now() - 24 * 60 * 60 * 1000) {
     return ApiResponse.error(res, 'Cannot register for an event that has already ended', [], 400);
   }
 
-  // Prevent duplicate registration
   const existingRegistration = await EventRegistration.findOne({
     event: event._id,
     user: req.user._id,
@@ -293,21 +269,18 @@ const registerForEvent = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'You are already registered for this event', [], 400);
   }
 
-  // Validate capacity / registration limits
   const currentCount = event.registeredCount || 0;
   const maxCapacity = event.capacity || 100;
   if (currentCount >= maxCapacity) {
     return ApiResponse.error(res, 'Event is currently at full capacity', [], 400);
   }
 
-  // Create or confirm registration
   const registration = await EventRegistration.findOneAndUpdate(
     { event: event._id, user: req.user._id },
     { status: 'CONFIRMED', registeredAt: new Date() },
     { upsert: true, new: true }
   );
 
-  // Increment registeredCount on event
   event.registeredCount = currentCount + 1;
   await event.save();
 
@@ -325,9 +298,6 @@ const registerForEvent = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Cancel registration for an event
-// @route   DELETE /api/v1/events/:id/register
-// @access  Private
 const cancelEventRegistration = asyncHandler(async (req, res) => {
   const event = await Event.findById(req.params.id);
 
@@ -345,10 +315,8 @@ const cancelEventRegistration = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'You are not registered for this event', [], 404);
   }
 
-  // Mark as cancelled or remove
   await EventRegistration.deleteOne({ _id: registration._id });
 
-  // Decrement registered count
   if (event.registeredCount > 0) {
     event.registeredCount = Math.max(0, event.registeredCount - 1);
     await event.save();
@@ -357,9 +325,6 @@ const cancelEventRegistration = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Event registration cancelled successfully', { eventId: event._id }, 200);
 });
 
-// @desc    Get all events registered by the authenticated student (My Events)
-// @route   GET /api/v1/events/my-registrations
-// @access  Private
 const getMyRegistrations = asyncHandler(async (req, res) => {
   const registrations = await EventRegistration.find({
     user: req.user._id,
@@ -368,7 +333,6 @@ const getMyRegistrations = asyncHandler(async (req, res) => {
     .populate('event')
     .sort({ createdAt: -1 });
 
-  // Map to clean list of events with registration metadata
   const myEvents = registrations
     .filter((r) => r.event != null)
     .map((r) => {

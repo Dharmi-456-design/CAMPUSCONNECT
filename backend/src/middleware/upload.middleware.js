@@ -6,7 +6,7 @@ const ApiResponse = require('../utils/apiResponse');
 const storage = multer.memoryStorage();
 
 const fileFilter = (req, file, cb) => {
-  // Allow images and PDF files
+
   if (
     file.mimetype.startsWith('image/') ||
     file.mimetype === 'application/pdf'
@@ -19,7 +19,7 @@ const fileFilter = (req, file, cb) => {
 
 const upload = multer({
   storage,
-  limits: { fileSize: 10 * 1024 * 1024 }, // 10MB limit
+  limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter
 });
 

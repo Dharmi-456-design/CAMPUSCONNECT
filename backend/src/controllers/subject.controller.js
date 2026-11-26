@@ -3,7 +3,6 @@ const Note = require('../models/Note');
 const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
-// Default starter subjects matching student reference screens
 const DEFAULT_STARTER_SUBJECTS = [
   { code: 'BUS 138', name: 'Coding', credits: 1, semester: 6, grade: 'A', color: '#F59E0B', category: 'my_subjects', department: 'Computer Science' },
   { code: 'SOC100A', name: 'World History A', credits: 1, semester: 6, grade: 'A', color: '#EF4444', category: 'my_subjects', department: 'Social Sciences' },
@@ -14,15 +13,11 @@ const DEFAULT_STARTER_SUBJECTS = [
   { code: 'HIS576', name: 'History 567', credits: 1, semester: 6, grade: 'A', color: '#84CC16', category: 'main_hub', department: 'History' }
 ];
 
-// @desc    Create a new subject
-// @route   POST /api/v1/subjects
-// @access  Private
 const createSubject = asyncHandler(async (req, res) => {
   const { code, name, credits, semester, department, instructor, grade, color, category, description } = req.body;
 
   const normalizedCode = (code || '').trim().toUpperCase();
 
-  // Check if subject already exists for this user
   const existing = await Subject.findOne({ user: req.user._id, code: normalizedCode });
   if (existing) {
     return ApiResponse.error(res, `A subject with code '${normalizedCode}' already exists in your academic list.`, [], 400);
@@ -45,9 +40,6 @@ const createSubject = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Subject created successfully', { subject }, 201);
 });
 
-// @desc    Get all subjects for the authenticated user with search & pagination
-// @route   GET /api/v1/subjects
-// @access  Private
 const getSubjects = asyncHandler(async (req, res) => {
   const { search, category, semester, department, page = 1, limit = 20 } = req.query;
 
@@ -78,7 +70,6 @@ const getSubjects = asyncHandler(async (req, res) => {
 
   let total = await Subject.countDocuments(filter);
 
-  // If user has zero subjects and didn't filter with search, seed default starter subjects
   if (total === 0 && !search && !category) {
     const starterDocs = DEFAULT_STARTER_SUBJECTS.map((s) => ({
       ...s,
@@ -97,7 +88,6 @@ const getSubjects = asyncHandler(async (req, res) => {
     .skip(skip)
     .limit(limitNum);
 
-  // Calculate live GPA approximation from grades
   let totalGradePoints = 0;
   let totalCredits = 0;
   subjects.forEach((s) => {
@@ -137,9 +127,6 @@ const getSubjects = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Get single subject by ID
-// @route   GET /api/v1/subjects/:id
-// @access  Private
 const getSubjectById = asyncHandler(async (req, res) => {
   const subject = await Subject.findOne({ _id: req.params.id, user: req.user._id });
 
@@ -147,7 +134,6 @@ const getSubjectById = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Subject not found or you do not have permission to view it', [], 404);
   }
 
-  // Get notes associated with this subject
   const notesCount = await Note.countDocuments({ user: req.user._id, subject: subject._id });
 
   return ApiResponse.success(
@@ -161,9 +147,6 @@ const getSubjectById = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Update subject
-// @route   PUT /api/v1/subjects/:id
-// @access  Private
 const updateSubject = asyncHandler(async (req, res) => {
   const subject = await Subject.findOne({ _id: req.params.id, user: req.user._id });
 
@@ -200,7 +183,6 @@ const updateSubject = asyncHandler(async (req, res) => {
 
   await subject.save();
 
-  // Keep notes synchronized if subject name changed
   if (name !== undefined) {
     await Note.updateMany(
       { user: req.user._id, subject: subject._id },
@@ -211,9 +193,6 @@ const updateSubject = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Subject updated successfully', { subject }, 200);
 });
 
-// @desc    Delete subject
-// @route   DELETE /api/v1/subjects/:id
-// @access  Private
 const deleteSubject = asyncHandler(async (req, res) => {
   const subject = await Subject.findOne({ _id: req.params.id, user: req.user._id });
 
@@ -223,7 +202,6 @@ const deleteSubject = asyncHandler(async (req, res) => {
 
   await Subject.deleteOne({ _id: subject._id });
 
-  // Unlink associated notes so they are not orphaned
   await Note.updateMany(
     { user: req.user._id, subject: subject._id },
     { $set: { subject: null, subjectName: 'General' } }

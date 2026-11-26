@@ -97,9 +97,7 @@ export default function LeaderboardScreen() {
       contentContainerStyle={styles.scrollInner}
       showsVerticalScrollIndicator={false}
     >
-      {/* ======================================================== */}
-      {/* 1. HEADER ROW                                             */}
-      {/* ======================================================== */}
+
       <View style={styles.headerRow}>
         <View>
           <Text style={[styles.pageTitle, { color: textTitle }]}>
@@ -133,15 +131,12 @@ export default function LeaderboardScreen() {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 2. PODIUM STAND (Top 3 Scholars)                         */}
-      {/* ======================================================== */}
       <View style={[styles.podiumSection, { backgroundColor: bgCard, borderColor: border }]}>
         <Text style={[styles.podiumHeading, { color: textTitle }]}>👑 Monthly Hall of Fame</Text>
         <Text style={[styles.podiumSub, { color: textSub }]}>Updated live based on Campus Credits & Peer Contributions</Text>
 
         <View style={styles.podiumRow}>
-          {/* Rank 2 (Silver) */}
+
           <View style={styles.podiumCol}>
             <View style={[styles.podiumAvatarCircle, { backgroundColor: PODIUM[0].avatarBg }]}>
               <Text style={styles.avatarLetter}>H</Text>
@@ -158,7 +153,6 @@ export default function LeaderboardScreen() {
             </View>
           </View>
 
-          {/* Rank 1 (Gold Champion) */}
           <View style={styles.podiumCol}>
             <View style={styles.crownGlow}>
               <Text style={{ fontSize: 24 }}>👑</Text>
@@ -178,7 +172,6 @@ export default function LeaderboardScreen() {
             </View>
           </View>
 
-          {/* Rank 3 (Bronze) */}
           <View style={styles.podiumCol}>
             <View style={[styles.podiumAvatarCircle, { backgroundColor: PODIUM[2].avatarBg }]}>
               <Text style={styles.avatarLetter}>A</Text>
@@ -197,9 +190,6 @@ export default function LeaderboardScreen() {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 3. YOUR CURRENT RANKING BANNER                           */}
-      {/* ======================================================== */}
       <View style={styles.userRankCard}>
         <View style={styles.userRankGlow} />
         <View style={styles.userRankLeft}>
@@ -216,11 +206,8 @@ export default function LeaderboardScreen() {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 4. TWO-COLUMN GRID: Leaderboard List + Badges & Perks    */}
-      {/* ======================================================== */}
       <View style={[styles.splitGrid, isDesktop && styles.splitGridDesktop]}>
-        {/* LEFT COLUMN: Leaderboard Ranks 4-10 */}
+
         <View style={styles.leftCol}>
           <View style={[styles.sectionCard, { backgroundColor: bgCard, borderColor: border }]}>
             <View style={styles.cardHeader}>
@@ -252,9 +239,8 @@ export default function LeaderboardScreen() {
           </View>
         </View>
 
-        {/* RIGHT COLUMN: Badges & Rewards */}
         <View style={styles.rightCol}>
-          {/* BADGES GALLERY */}
+
           <View style={[styles.sectionCard, { backgroundColor: bgCard, borderColor: border }]}>
             <Text style={[styles.sectionTitle, { color: textTitle, marginBottom: 12 }]}>
               🎖️ My Achievement Badges
@@ -276,7 +262,6 @@ export default function LeaderboardScreen() {
             </View>
           </View>
 
-          {/* MONTHLY REWARDS */}
           <View style={[styles.sectionCard, { backgroundColor: bgCard, borderColor: border }]}>
             <Text style={[styles.sectionTitle, { color: textTitle, marginBottom: 12 }]}>
               🎁 Monthly Rewards & Perks
@@ -315,7 +300,6 @@ const styles = StyleSheet.create({
   tabBtn: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1 },
   tabBtnText: { fontSize: 12, fontWeight: '600' },
 
-  /* Podium */
   podiumSection: {
     borderRadius: 18,
     borderWidth: 1.5,
@@ -358,7 +342,6 @@ const styles = StyleSheet.create({
   podiumRankText: { fontSize: 24, fontWeight: '900' },
   podiumCreditsText: { fontSize: 12, fontWeight: '700' },
 
-  /* User Rank Card */
   userRankCard: {
     backgroundColor: '#16140d',
     borderRadius: 16,
@@ -398,7 +381,6 @@ const styles = StyleSheet.create({
   tierPill: { backgroundColor: 'rgba(201,168,76,0.2)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 20, borderWidth: 1, borderColor: '#16A36A' },
   tierPillText: { color: '#16A36A', fontSize: 11, fontWeight: '800' },
 
-  /* Two Column Split */
   splitGrid: { flexDirection: 'column', gap: 20 },
   splitGridDesktop: { flexDirection: 'row', alignItems: 'flex-start' },
   leftCol: { flex: 1.3 },

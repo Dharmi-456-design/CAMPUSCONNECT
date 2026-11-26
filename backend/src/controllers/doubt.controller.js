@@ -4,9 +4,6 @@ const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 const { uploadToCloudinary } = require('../middleware/upload.middleware');
 
-// @desc    Create new doubt
-// @route   POST /api/doubts
-// @access  Private
 const createDoubt = asyncHandler(async (req, res) => {
   const { title, description, subject } = req.body;
 
@@ -28,7 +25,6 @@ const createDoubt = asyncHandler(async (req, res) => {
     student: req.user._id
   });
 
-  // 🔔 Broadcast to ALL app users — someone needs help!
   try {
     const { sendBroadcastPush } = require('../services/pushNotification.service');
     await sendBroadcastPush(
@@ -43,9 +39,6 @@ const createDoubt = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Doubt posted successfully', { doubt }, 201);
 });
 
-// @desc    Get all doubts (paginated, subject/search filter)
-// @route   GET /api/doubts
-// @access  Public
 const getDoubts = asyncHandler(async (req, res) => {
   const { subject, status, search, page = 1, limit = 10 } = req.query;
 
@@ -97,9 +90,6 @@ const getDoubts = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Get single doubt detail with populated answers
-// @route   GET /api/doubts/:id
-// @access  Public
 const getDoubtById = asyncHandler(async (req, res) => {
   const doubt = await Doubt.findById(req.params.id).populate('student', 'name college branch photoUrl');
 
@@ -116,9 +106,6 @@ const getDoubtById = asyncHandler(async (req, res) => {
 
 const { sendNotification } = require('../sockets/notification.socket');
 
-// @desc    Post answer to doubt
-// @route   POST /api/doubts/:id/answers
-// @access  Private
 const createAnswer = asyncHandler(async (req, res) => {
   const doubt = await Doubt.findById(req.params.id);
 
@@ -134,7 +121,6 @@ const createAnswer = asyncHandler(async (req, res) => {
 
   const populatedAnswer = await Answer.findById(answer._id).populate('author', 'name college branch photoUrl');
 
-  // Trigger notification to doubt author if answer author is different
   if (doubt.student.toString() !== req.user._id.toString()) {
     const io = req.app.get('io');
     await sendNotification(io, {
@@ -144,7 +130,6 @@ const createAnswer = asyncHandler(async (req, res) => {
       relatedId: doubt._id
     });
 
-    // Send real push notification to doubt owner
     try {
       const User = require('../models/User');
       const { sendExpoPush } = require('../services/pushNotification.service');
@@ -165,9 +150,6 @@ const createAnswer = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Answer posted successfully', { answer: populatedAnswer }, 201);
 });
 
-// @desc    Upvote answer
-// @route   PATCH /api/answers/:id/upvote
-// @access  Private
 const upvoteAnswer = asyncHandler(async (req, res) => {
   const answer = await Answer.findById(req.params.id);
 
@@ -192,9 +174,6 @@ const upvoteAnswer = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Accept answer (only doubt owner)
-// @route   PATCH /api/answers/:id/accept
-// @access  Private (Doubt Owner Only)
 const acceptAnswer = asyncHandler(async (req, res) => {
   const answer = await Answer.findById(req.params.id);
 
@@ -211,7 +190,6 @@ const acceptAnswer = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Only the doubt author can mark an answer as accepted', [], 403);
   }
 
-  // Unset any previously accepted answer for this doubt
   await Answer.updateMany({ doubt: doubt._id }, { isAccepted: false });
 
   answer.isAccepted = true;

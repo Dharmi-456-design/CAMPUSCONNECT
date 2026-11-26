@@ -7,8 +7,8 @@ export default function Button({
   onPress,
   loading,
   disabled,
-  variant = 'primary', // 'primary' | 'secondary' | 'outline' | 'danger' | 'ghost'
-  size = 'md',         // 'sm' | 'md' | 'lg'
+  variant = 'primary',
+  size = 'md',
   style,
   textStyle,
   icon

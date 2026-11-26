@@ -68,14 +68,14 @@ export default function AdminDashboardScreen() {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchAdminData} tintColor={C.primary} />}
       showsVerticalScrollIndicator={false}
     >
-      {/* Top Header */}
+
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         <Text style={[styles.title, { color: C.textPrimary }]}>🛡️ Admin Moderation Center</Text>
         <Text style={[styles.subtitle, { color: C.textMuted }]}>Platform telemetry & content moderation</Text>
       </View>
 
       <View style={styles.body}>
-        {/* KPI Stats Grid */}
+
         <View style={styles.kpiGrid}>
           {kpis.map((kpi, idx) => (
             <GlassCard key={idx} topAccent={kpi.color} style={styles.kpiCard}>
@@ -88,7 +88,6 @@ export default function AdminDashboardScreen() {
           ))}
         </View>
 
-        {/* Moderation Queue */}
         <Text style={[styles.sectionTitle, { color: C.textPrimary }]}>
           🚨 Pending Moderation Reports ({reports.length})
         </Text>

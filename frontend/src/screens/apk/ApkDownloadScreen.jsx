@@ -38,7 +38,7 @@ export default function ApkDownloadScreen({ onBack }) {
       if (supported || Platform.OS === 'web') {
         await Linking.openURL(apkUrl);
       } else {
-        // Fallback for custom schemes
+
         await Linking.openURL(apkUrl);
       }
     } catch (err) {
@@ -65,7 +65,7 @@ export default function ApkDownloadScreen({ onBack }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Header */}
+
       <View
         style={[
           styles.header,
@@ -91,7 +91,7 @@ export default function ApkDownloadScreen({ onBack }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollBody}
       >
-        {/* Main APK Download Card matching exact specifications */}
+
         <View
           style={[
             styles.downloadCard,
@@ -101,22 +101,19 @@ export default function ApkDownloadScreen({ onBack }) {
             },
           ]}
         >
-          {/* Logo / Device Preview Icon */}
+
           <View style={styles.iconBox}>
             <Icon name="smartphone" size={38} color="#16A36A" />
           </View>
 
-          {/* EXACT SPECIFICATION: Display: "CampusOne – Android Application" */}
           <Text style={[styles.cardTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
             CampusOne – Android Application
           </Text>
 
-          {/* EXACT SPECIFICATION: "Download the latest Android APK." */}
           <Text style={styles.cardSubtitle}>
             Download the latest Android APK.
           </Text>
 
-          {/* EXACT SPECIFICATION: Button: "Download APK" */}
           <TouchableOpacity
             style={[styles.downloadBtn, downloading && { opacity: 0.7 }]}
             onPress={handleDownloadApk}
@@ -133,7 +130,6 @@ export default function ApkDownloadScreen({ onBack }) {
             )}
           </TouchableOpacity>
 
-          {/* Below the button specifications */}
           <View
             style={[
               styles.metaContainer,
@@ -143,7 +139,7 @@ export default function ApkDownloadScreen({ onBack }) {
               },
             ]}
           >
-            {/* 1. Application version */}
+
             <View style={styles.metaRow}>
               <View style={styles.metaLabelRow}>
                 <Icon name="info" size={14} color="#16A36A" />
@@ -161,7 +157,6 @@ export default function ApkDownloadScreen({ onBack }) {
 
             <View style={styles.divider} />
 
-            {/* 2. GitHub repository */}
             <View style={styles.metaRow}>
               <View style={styles.metaLabelRow}>
                 <Icon name="github" size={14} color="#16A36A" />
@@ -177,7 +172,6 @@ export default function ApkDownloadScreen({ onBack }) {
 
             <View style={styles.divider} />
 
-            {/* 3. Developer/project information */}
             <View style={styles.metaRow}>
               <View style={styles.metaLabelRow}>
                 <Icon name="user" size={14} color="#16A36A" />
@@ -195,7 +189,6 @@ export default function ApkDownloadScreen({ onBack }) {
           </View>
         </View>
 
-        {/* Installation Instructions */}
         <View
           style={[
             styles.instructionsCard,

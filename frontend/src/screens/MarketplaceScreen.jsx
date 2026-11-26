@@ -111,13 +111,11 @@ export default function MarketplaceScreen() {
   const [selectedCat, setSelectedCat] = useState('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  // Modals
   const [sellModalVisible, setSellModalVisible] = useState(false);
   const [contactModalVisible, setContactModalVisible] = useState(false);
   const [selectedItemForContact, setSelectedItemForContact] = useState(null);
   const [contactMessage, setContactMessage] = useState('');
 
-  // Form State
   const [formTitle, setFormTitle] = useState('');
   const [formCategory, setFormCategory] = useState('');
   const [formPrice, setFormPrice] = useState('');
@@ -202,7 +200,7 @@ export default function MarketplaceScreen() {
       contentContainerStyle={styles.content}
       showsVerticalScrollIndicator={false}
     >
-      {/* ── 1. HEADER ROW WITH SELL BUTTON ── */}
+
       <View style={styles.headerRow}>
         <View style={{ flex: 1, marginRight: 12 }}>
           <Text style={[styles.pageTitle, { color: textTitle }]}>Campus Marketplace 🛍️</Text>
@@ -217,7 +215,6 @@ export default function MarketplaceScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* ── 2. CLEAN STATS CARDS ── */}
       <View style={styles.statsGrid}>
         {STATS.map((s, i) => (
           <View key={i} style={[styles.statCard, { backgroundColor: bgCard, borderColor: border }]}>
@@ -233,7 +230,6 @@ export default function MarketplaceScreen() {
         ))}
       </View>
 
-      {/* ── 3. SEARCH & CATEGORY FILTER BAR ── */}
       <View style={[styles.filtersBox, { backgroundColor: bgCard, borderColor: border }]}>
         <View style={[styles.searchWrap, { backgroundColor: isDark ? '#121927' : '#F8FAFC', borderColor: border }]}>
           <Icon name="search" size={15} color={isDark ? '#64748B' : '#94A3B8'} style={{ marginRight: 8 }} />
@@ -246,7 +242,6 @@ export default function MarketplaceScreen() {
           />
         </View>
 
-        {/* Category Pills Scroller */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.catPillsScroll}>
           {CATEGORIES.map((c) => {
             const isSel = selectedCat === c.id;
@@ -272,13 +267,12 @@ export default function MarketplaceScreen() {
         </ScrollView>
       </View>
 
-      {/* ── 4. TWO-COLUMN SPLIT: Items Feed + Right Widgets ── */}
       <View style={[styles.splitGrid, isDesktop && styles.splitGridRow]}>
-        {/* LEFT COLUMN: Clean Responsive Item Cards */}
+
         <View style={styles.leftCol}>
           {filteredItems.map((item) => (
             <View key={item.id} style={[styles.itemCard, { backgroundColor: bgCard, borderColor: border }]}>
-              {/* Card Header: Category Icon + Badges + Price */}
+
               <View style={styles.cardHeaderRow}>
                 <View style={styles.cardHeaderLeft}>
                   <View style={[styles.categoryIconBox, { backgroundColor: isDark ? 'rgba(201,168,76,0.16)' : '#E8F5EE' }]}>
@@ -299,7 +293,6 @@ export default function MarketplaceScreen() {
                   </View>
                 </View>
 
-                {/* Price Display */}
                 <View style={styles.priceCol}>
                   <Text style={[styles.priceValue, { color: isDark ? '#16A36A' : '#16A36A' }]}>₹{item.price}</Text>
                   {item.originalPrice && (
@@ -308,11 +301,9 @@ export default function MarketplaceScreen() {
                 </View>
               </View>
 
-              {/* Title & Description */}
               <Text style={[styles.itemTitle, { color: textTitle }]}>{item.title}</Text>
               <Text style={[styles.itemDesc, { color: textSub }]}>{item.description}</Text>
 
-              {/* Seller Row + Contact Action */}
               <View style={[styles.sellerRow, { borderTopColor: isDark ? 'rgba(255,255,255,0.08)' : '#F1F5F9' }]}>
                 <View style={styles.sellerLeft}>
                   <View style={[styles.sellerAvatar, { backgroundColor: item.seller.avatarBg }]}>
@@ -333,9 +324,8 @@ export default function MarketplaceScreen() {
           ))}
         </View>
 
-        {/* RIGHT COLUMN: Popular Categories & Safety Guidelines */}
         <View style={styles.rightCol}>
-          {/* Popular Categories */}
+
           <View style={[styles.widgetCard, { backgroundColor: bgCard, borderColor: border }]}>
             <Text style={[styles.widgetTitle, { color: textTitle }]}>Popular Categories</Text>
             <View style={styles.catList}>
@@ -351,7 +341,6 @@ export default function MarketplaceScreen() {
             </View>
           </View>
 
-          {/* Campus Handover Assurance */}
           <View style={[styles.widgetCard, { backgroundColor: bgCard, borderColor: border }]}>
             <Text style={[styles.widgetTitle, { color: textTitle }]}>Campus Handover Safety</Text>
             <View style={styles.trustBullets}>
@@ -372,7 +361,6 @@ export default function MarketplaceScreen() {
             </View>
           </View>
 
-          {/* Sell Prompt */}
           <View style={[styles.sellPromptCard, { backgroundColor: isDark ? 'rgba(201,168,76,0.12)' : '#E8F5EE', borderColor: '#16A36A' }]}>
             <Text style={[styles.sellPromptTitle, { color: textTitle }]}>Have books or gear to sell?</Text>
             <Text style={[styles.sellPromptSub, { color: textSub }]}>
@@ -385,7 +373,6 @@ export default function MarketplaceScreen() {
         </View>
       </View>
 
-      {/* ── SELL ITEM MODAL ── */}
       <Modal visible={sellModalVisible} transparent animationType="fade" onRequestClose={() => setSellModalVisible(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: isDark ? '#111827' : '#FFFFFF', borderColor: border }]}>
@@ -454,7 +441,6 @@ export default function MarketplaceScreen() {
         </View>
       </Modal>
 
-      {/* ── CONTACT SELLER MODAL ── */}
       <Modal visible={contactModalVisible} transparent animationType="fade" onRequestClose={() => setContactModalVisible(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: isDark ? '#111827' : '#FFFFFF', borderColor: border }]}>
@@ -494,7 +480,6 @@ const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { padding: 18, paddingBottom: 40 },
 
-  /* Header */
   headerRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -525,7 +510,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* Stats Grid */
   statsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -567,7 +551,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 
-  /* Filters */
   filtersBox: {
     borderRadius: 14,
     borderWidth: 1,
@@ -602,7 +585,6 @@ const styles = StyleSheet.create({
     fontSize: 11.5,
   },
 
-  /* Layout */
   splitGrid: {
     flexDirection: 'column',
   },
@@ -620,7 +602,6 @@ const styles = StyleSheet.create({
     gap: 14,
   },
 
-  /* Item Card (Responsive) */
   itemCard: {
     borderRadius: 16,
     borderWidth: 1,
@@ -730,7 +711,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* Right Widgets */
   widgetCard: {
     borderRadius: 14,
     borderWidth: 1,
@@ -802,7 +782,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* Modals */
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.7)',

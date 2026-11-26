@@ -69,7 +69,6 @@ const subjectSchema = new mongoose.Schema(
   }
 );
 
-// Compound index for user subjects and lookup
 subjectSchema.index({ user: 1, code: 1 });
 subjectSchema.index({ user: 1, category: 1 });
 subjectSchema.index({ name: 'text', code: 'text', instructor: 'text' });

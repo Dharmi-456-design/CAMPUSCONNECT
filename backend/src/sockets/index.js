@@ -3,7 +3,7 @@ const env = require('../config/env');
 const registerChatHandlers = require('./chat.socket');
 
 const setupSockets = (io) => {
-  // Handshake authentication middleware
+
   io.use((socket, next) => {
     const token = socket.handshake.auth?.token || socket.handshake.headers?.authorization?.split(' ')[1];
 
@@ -23,10 +23,8 @@ const setupSockets = (io) => {
   io.on('connection', (socket) => {
     console.log(`⚡ Socket connected: ${socket.id} for User: ${socket.userId}`);
 
-    // Join personal user notification room
     socket.join(`user:${socket.userId}`);
 
-    // Register chat event handlers
     registerChatHandlers(io, socket);
 
     socket.on('disconnect', () => {

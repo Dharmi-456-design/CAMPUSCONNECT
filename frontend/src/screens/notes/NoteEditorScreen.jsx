@@ -46,8 +46,6 @@ export default function NoteEditorScreen({
   const [saving, setSaving] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  
-  // Fetch student's subjects to select from
   useEffect(() => {
     let isMounted = true;
     (async () => {
@@ -57,7 +55,7 @@ export default function NoteEditorScreen({
           setAvailableSubjects(res.data?.subjects || []);
         }
       } catch (e) {
-        // Fallback
+
       }
     })();
     return () => {
@@ -127,7 +125,7 @@ export default function NoteEditorScreen({
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF' }]}>
-      {/* Top Header matching reference (media_1794714944972_d73102ce.jpg) */}
+
       <View style={[styles.topBar, { borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <TouchableOpacity style={styles.backBtn} onPress={onBack} activeOpacity={0.7}>
           <Text style={styles.backText}>Back</Text>
@@ -160,7 +158,7 @@ export default function NoteEditorScreen({
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Title Input */}
+
         <TextInput
           style={[styles.titleInput, { color: isDark ? '#F8FAFC' : '#0F172A' }]}
           placeholder="Title"
@@ -170,9 +168,8 @@ export default function NoteEditorScreen({
           autoFocus={!isEditing}
         />
 
-        {/* Tags & Metadata Row matching reference */}
         <View style={styles.metadataRow}>
-          {/* Subject / Category Pill */}
+
           <TouchableOpacity
             style={[styles.categoryPill, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}
             onPress={() => setShowSubjectPicker(!showSubjectPicker)}
@@ -183,7 +180,6 @@ export default function NoteEditorScreen({
             <Icon name="chevron-down" size={12} color="#64748B" style={{ marginLeft: 4 }} />
           </TouchableOpacity>
 
-          {/* Star / Pin Button */}
           <TouchableOpacity
             style={[styles.metaIconBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC', borderColor: isDark ? '#334155' : '#E2E8F0' }, isPinned && styles.metaIconBtnActive]}
             onPress={() => setIsPinned(!isPinned)}
@@ -196,7 +192,6 @@ export default function NoteEditorScreen({
             />
           </TouchableOpacity>
 
-          {/* Lock Button */}
           <TouchableOpacity
             style={[styles.metaIconBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC', borderColor: isDark ? '#334155' : '#E2E8F0' }, isLocked && styles.metaIconBtnActive]}
             onPress={() => setIsLocked(!isLocked)}
@@ -210,7 +205,6 @@ export default function NoteEditorScreen({
           </TouchableOpacity>
         </View>
 
-        {/* Subject Picker Dropdown */}
         {showSubjectPicker ? (
           <View style={[styles.subjectPickerDropdown, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
             <Text style={styles.pickerHeading}>Select Subject</Text>
@@ -244,7 +238,6 @@ export default function NoteEditorScreen({
           </View>
         ) : null}
 
-        {/* Tags Row matching reference pills */}
         <View style={styles.tagsContainer}>
           {tags.map((tag, idx) => (
             <View key={idx} style={styles.tagPill}>
@@ -285,7 +278,6 @@ export default function NoteEditorScreen({
           )}
         </View>
 
-        {/* Main Note Body Text Area */}
         <TextInput
           style={[styles.bodyInput, { color: isDark ? '#E2E8F0' : '#1E293B' }]}
           placeholder="Start typing your private notes, formulas, lecture summaries..."
@@ -297,7 +289,6 @@ export default function NoteEditorScreen({
         />
       </ScrollView>
 
-      {/* Bottom Toolbar & Character Counter matching reference */}
       <View style={[styles.bottomBar, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF', borderTopColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <View style={styles.toolbarLeft}>
           <TouchableOpacity

@@ -27,7 +27,6 @@ const CATEGORIES = [
   'General',
 ];
 
-// Starter posts covering ALL categories + Dharmi Patel's posts for instant 0ms switching
 const STARTER_POSTS = [
   {
     _id: 'post_1',
@@ -112,25 +111,20 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Filters
   const [search, setSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState('All');
-  const [tabFilter, setTabFilter] = useState('ALL'); // 'ALL' | 'MY'
+  const [tabFilter, setTabFilter] = useState('ALL');
 
-  // Modals
   const [createModalVisible, setCreateModalVisible] = useState(false);
   const [selectedPostId, setSelectedPostId] = useState(null);
 
-  // Filter helper applied to any post array
   const applyFilters = useCallback((postList) => {
     let result = Array.isArray(postList) ? [...postList] : [];
 
-    // Filter by Category
     if (categoryFilter !== 'All') {
       result = result.filter((p) => p.category === categoryFilter);
     }
 
-    // Filter by Tab (All Discussions vs My Posts)
     if (tabFilter === 'MY') {
       result = result.filter((p) => {
         const authorId = p.author?._id || p.author?.id || p.author;
@@ -145,7 +139,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
       });
     }
 
-    // Filter by Search Query
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       result = result.filter((p) =>
@@ -169,7 +162,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
       const apiPosts = res.data?.posts;
 
       if (Array.isArray(apiPosts) && apiPosts.length > 0) {
-        // Merge API posts with starter posts so all categories have content
+
         const combined = [...apiPosts];
         STARTER_POSTS.forEach((sp) => {
           if (!combined.some((p) => p._id === sp._id || p.title === sp.title)) {
@@ -181,13 +174,12 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
         return;
       }
     } catch (err) {
-      // Fallback silently to starter data with active filters
+
     } finally {
       setLoading(false);
       setRefreshing(false);
     }
 
-    // Client-side instant filter on current posts
     setPosts(applyFilters(allPosts));
   }, [categoryFilter, search, tabFilter, allPosts, applyFilters]);
 
@@ -215,7 +207,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
 
   const renderHeader = () => (
     <View>
-      {/* Header Bar */}
+
       <View style={[styles.header, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
         <View style={styles.headerTitleRow}>
           <View style={{ flex: 1, marginRight: 8 }}>
@@ -237,7 +229,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
           </TouchableOpacity>
         </View>
 
-        {/* Search Bar */}
         <View style={[styles.searchBar, { backgroundColor: isDark ? '#0F172A' : '#F1F5F9' }]}>
           <Icon name="search" size={16} color="#94A3B8" />
           <TextInput
@@ -254,7 +245,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
           ) : null}
         </View>
 
-        {/* Category Pills */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
@@ -284,7 +274,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
         </ScrollView>
       </View>
 
-      {/* Segment Tabs: All Posts vs My Questions */}
       <View style={styles.tabsContainer}>
         <View style={styles.tabsRow}>
           <TouchableOpacity
@@ -327,7 +316,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Whole Screen Fully Scrollable & Responsive via FlatList */}
+
       <FlatList
         data={posts}
         keyExtractor={(item) => item._id}
@@ -386,7 +375,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
         }
       />
 
-      {/* Create Post Modal */}
       <CreatePostModal
         visible={createModalVisible}
         currentUser={user}
@@ -394,7 +382,6 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
         onPostCreated={handlePostCreated}
       />
 
-      {/* Post Details & Comments Modal */}
       <PostDetailsModal
         visible={Boolean(selectedPostId)}
         postId={selectedPostId}

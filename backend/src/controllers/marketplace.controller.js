@@ -4,9 +4,6 @@ const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 const { uploadToCloudinary } = require('../middleware/upload.middleware');
 
-// @desc    Create marketplace listing
-// @route   POST /api/marketplace
-// @access  Private
 const createListing = asyncHandler(async (req, res) => {
   const { title, description, category, price, condition, location, imageUrl, images } = req.body;
 
@@ -44,9 +41,6 @@ const createListing = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Marketplace listing created successfully', { listing }, 201);
 });
 
-// @desc    Get marketplace listings (filtered, search, paginated)
-// @route   GET /api/marketplace
-// @access  Public
 const getListings = asyncHandler(async (req, res) => {
   const { category, status = 'available', minPrice, maxPrice, search, page = 1, limit = 10 } = req.query;
 
@@ -92,9 +86,6 @@ const getListings = asyncHandler(async (req, res) => {
   });
 });
 
-// @desc    Get listing detail by ID
-// @route   GET /api/marketplace/:id
-// @access  Public
 const getListingById = asyncHandler(async (req, res) => {
   const listing = await MarketplaceListing.findById(req.params.id).populate('seller', 'name college branch photoUrl');
 
@@ -105,9 +96,6 @@ const getListingById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Listing details retrieved', { listing });
 });
 
-// @desc    Update listing status (owner only)
-// @route   PATCH /api/marketplace/:id/status
-// @access  Private (Owner Only)
 const updateListingStatus = asyncHandler(async (req, res) => {
   const { status } = req.body;
   const listing = await MarketplaceListing.findById(req.params.id);
@@ -126,9 +114,6 @@ const updateListingStatus = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, `Listing status updated to ${status}`, { listing });
 });
 
-// @desc    Toggle favorite listing
-// @route   POST /api/marketplace/:id/favorite
-// @access  Private
 const toggleFavoriteListing = asyncHandler(async (req, res) => {
   const listingId = req.params.id;
   const userId = req.user._id;

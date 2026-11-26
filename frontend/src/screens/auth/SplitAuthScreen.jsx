@@ -18,27 +18,25 @@ import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../context/ThemeContext';
 import Icon from '../../components/common/Icon';
 
-// CampusOne Graduation Cap Logo Icon (matches Screenshot 3 Educonnect style)
 function CampusOneLogo({ size = 56 }) {
   return (
     <View style={styles.logoContainer}>
       <Svg width={size} height={size} viewBox="0 0 64 64" fill="none">
-        {/* Glow / Star Accents */}
+
         <Path d="M22 14L23.2 17.8L27 19L23.2 20.2L22 24L20.8 20.2L17 19L20.8 17.8L22 14Z" fill="#16A36A" />
         <Path d="M38 10L39 12.8L42 13.8L39 14.8L38 17.6L37 14.8L34 13.8L37 12.8L38 10Z" fill="#16A36A" />
         <Path d="M48 16L48.8 18.2L51 19L48.8 19.8L48 22L47.2 19.8L45 19L47.2 18.2L48 16Z" fill="#16A36A" />
 
-        {/* Graduation Cap Top */}
         <Path
           d="M32 20L12 28L32 36L52 28L32 20Z"
           fill="#16A36A"
         />
-        {/* Cap Bottom Skullcap */}
+
         <Path
           d="M20 31.5V38.5C20 44 25.5 47 32 47C38.5 47 44 44 44 38.5V31.5L32 36.5L20 31.5Z"
           fill="#128253"
         />
-        {/* Tassel */}
+
         <Path
           d="M50 29V42C50 43.1 49.1 44 48 44C46.9 44 46 43.1 46 42V30.5"
           stroke="#16A36A"
@@ -55,46 +53,40 @@ function CampusOneLogo({ size = 56 }) {
   );
 }
 
-// Student Collaboration Illustration for Welcome screen (matches Screenshot 3)
 function CollaborationIllustration() {
   return (
     <View style={styles.illustrationWrapper}>
       <Svg width={240} height={170} viewBox="0 0 240 170" fill="none">
-        {/* Whiteboard / Flip chart */}
+
         <Rect x="140" y="30" width="80" height="90" rx="6" fill="#F1F5F9" stroke="#E2E8F0" strokeWidth="2" />
         <Rect x="150" y="42" width="60" height="6" rx="3" fill="#16A36A" />
         <Rect x="150" y="56" width="40" height="4" rx="2" fill="#94A3B8" />
         <Rect x="150" y="66" width="48" height="4" rx="2" fill="#94A3B8" />
         <Rect x="150" y="76" width="32" height="4" rx="2" fill="#94A3B8" />
-        {/* Whiteboard stand legs */}
+
         <Path d="M155 120L145 155M205 120L215 155" stroke="#94A3B8" strokeWidth="2.5" strokeLinecap="round" />
 
-        {/* Clock on wall */}
         <Circle cx="120" cy="24" r="10" fill="#FEF3C7" stroke="#F59E0B" strokeWidth="1.5" />
         <Path d="M120 18V24H124" stroke="#F59E0B" strokeWidth="1.5" strokeLinecap="round" />
 
-        {/* Student 1 (standing, presenting) */}
         <Circle cx="130" cy="70" r="10" fill="#FBBF24" />
         <Path d="M122 84C122 81 125 79 130 79C135 79 138 81 138 84V115H122V84Z" fill="#16A36A" />
-        {/* Arm pointing */}
+
         <Path d="M136 86L152 75" stroke="#16A36A" strokeWidth="3" strokeLinecap="round" />
         <Path d="M125 115L124 150M135 115L136 150" stroke="#172B4D" strokeWidth="3" strokeLinecap="round" />
 
-        {/* Student 2 (seated with laptop) */}
         <Circle cx="70" cy="74" r="9" fill="#F472B6" />
         <Path d="M63 86C63 83 66 82 70 82C74 82 77 83 77 86V112H63V86Z" fill="#6366F1" />
-        {/* Chair */}
+
         <Path d="M60 98H80V125H60Z" fill="#E2E8F0" />
         <Path d="M62 125V150M78 125V150" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
-        {/* Laptop on lap */}
+
         <Path d="M68 96L78 92" stroke="#172B4D" strokeWidth="3" strokeLinecap="round" />
 
-        {/* Student 3 (seated left) */}
         <Circle cx="40" cy="80" r="8" fill="#FBBF24" />
         <Path d="M34 90C34 88 36 87 40 87C44 87 46 88 46 90V116H34V90Z" fill="#F59E0B" />
         <Path d="M34 116V150M44 116V150" stroke="#64748B" strokeWidth="2" strokeLinecap="round" />
 
-        {/* Plant on floor */}
         <Circle cx="20" cy="142" r="6" fill="#16A36A" />
         <Path d="M18 140Q20 128 22 140" stroke="#128253" strokeWidth="2" />
         <Rect x="16" y="142" width="8" height="10" rx="2" fill="#D97706" />
@@ -114,19 +106,16 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState('');
 
-  // Form input states
   const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
-  // Switch mode and clear error
   const switchMode = (newMode) => {
     setAuthError('');
     setMode(newMode);
   };
 
-  // Handle Login
   const handleLogin = async () => {
     setAuthError('');
     if (!email || !password) {
@@ -152,7 +141,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
     }
   };
 
-  // Handle Signup
   const handleSignup = async () => {
     setAuthError('');
     if (!name || !email || !password) {
@@ -192,7 +180,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
     }
   };
 
-  // Quick Demo Login for instant testing
   const handleQuickDemo = () => {
     const demoUser = {
       _id: 'demo-student-id-101',
@@ -216,12 +203,7 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
         keyboardShouldPersistTaps="handled"
       >
         <View style={[styles.card, isDesktop && styles.desktopCard]}>
-          
 
-
-
-
-         
           {mode === 'welcome' && (
             <View style={styles.contentColumn}>
               <CampusOneLogo size={68} />
@@ -260,12 +242,9 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
             </View>
           )}
 
-          {/* =================================================== */}
-          {/* SCREEN 2: LOGIN SCREEN (Screenshot 3 Middle)         */}
-          {/* =================================================== */}
           {mode === 'login' && (
             <View style={styles.contentColumn}>
-              {/* Back Arrow */}
+
               <TouchableOpacity
                 style={styles.backButton}
                 onPress={() => switchMode('welcome')}
@@ -284,7 +263,7 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
               ) : null}
 
               <View style={styles.formContainer}>
-                {/* Email Input */}
+
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Email</Text>
                   <TextInput
@@ -298,7 +277,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   />
                 </View>
 
-                {/* Password Input */}
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Password</Text>
                   <View style={styles.passwordRow}>
@@ -323,7 +301,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   </View>
                 </View>
 
-                {/* Forgot Password */}
                 <TouchableOpacity
                   style={styles.forgotPassBtn}
                   onPress={() => {
@@ -337,7 +314,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   <Text style={styles.forgotPassText}>Forgot password?</Text>
                 </TouchableOpacity>
 
-                {/* Green Login Button */}
                 <TouchableOpacity
                   style={styles.greenBtn}
                   onPress={handleLogin}
@@ -351,7 +327,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   )}
                 </TouchableOpacity>
 
-                {/* Demo Login */}
                 <TouchableOpacity
                   style={styles.demoLinkBtn}
                   onPress={handleQuickDemo}
@@ -360,7 +335,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   <Text style={styles.demoLinkText}>⚡ Quick Demo Sign In</Text>
                 </TouchableOpacity>
 
-                {/* Switch to Signup */}
                 <View style={styles.switchModeRow}>
                   <Text style={styles.switchModeText}>Don't have an account? </Text>
                   <TouchableOpacity onPress={() => switchMode('signup')}>

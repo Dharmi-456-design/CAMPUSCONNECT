@@ -92,7 +92,7 @@ export default function LostFoundDetailsModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={styles.sheetContainer}>
-          {/* Header Controls */}
+
           <View style={styles.topBar}>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Icon name="x" size={20} color="#0F172A" />
@@ -108,7 +108,7 @@ export default function LostFoundDetailsModal({
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollBody}>
-            {/* Image Preview */}
+
             <View style={styles.imageBox}>
               <Image
                 source={{ uri: item.imageUrl || defaultImg }}
@@ -128,7 +128,6 @@ export default function LostFoundDetailsModal({
               </View>
             </View>
 
-            {/* Title & Category */}
             <Text style={styles.title}>{item.title}</Text>
             <View style={styles.categoryRow}>
               <View style={styles.categoryTag}>
@@ -136,7 +135,6 @@ export default function LostFoundDetailsModal({
               </View>
             </View>
 
-            {/* Location & Date */}
             <View style={styles.infoCard}>
               <View style={styles.infoRow}>
                 <Icon name="map-pin" size={16} color="#16A36A" />
@@ -157,13 +155,11 @@ export default function LostFoundDetailsModal({
               </View>
             </View>
 
-            {/* Description */}
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Description</Text>
               <Text style={styles.descriptionText}>{item.description}</Text>
             </View>
 
-            {/* Contact Information & Privacy */}
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>Contact & Claim Information</Text>
               <View style={styles.contactCard}>
@@ -200,7 +196,6 @@ export default function LostFoundDetailsModal({
               </View>
             </View>
 
-            {/* Owner Management Controls */}
             {canManage && (
               <View style={styles.ownerControls}>
                 <Text style={styles.sectionTitle}>Manage Status</Text>
@@ -241,7 +236,6 @@ export default function LostFoundDetailsModal({
               </View>
             )}
 
-            {/* Student Claim Button */}
             {!canManage && item.status === 'OPEN' && (
               <View style={styles.claimSection}>
                 {claimSuccess ? (

@@ -3,9 +3,6 @@ const Block = require('../models/Block');
 const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
-// @desc    Create a content or user report
-// @route   POST /api/reports
-// @access  Private
 const createReport = asyncHandler(async (req, res) => {
   const { targetType, targetId, reason } = req.body;
 
@@ -19,9 +16,6 @@ const createReport = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Report submitted successfully for admin review', { report }, 201);
 });
 
-// @desc    Block a user
-// @route   POST /api/blocks
-// @access  Private
 const blockUser = asyncHandler(async (req, res) => {
   const { blockedUserId } = req.body;
 
@@ -43,9 +37,6 @@ const blockUser = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'User blocked successfully', { isBlocked: true }, 201);
 });
 
-// @desc    Unblock a user
-// @route   DELETE /api/blocks/:userId
-// @access  Private
 const unblockUser = asyncHandler(async (req, res) => {
   const { userId } = req.params;
 

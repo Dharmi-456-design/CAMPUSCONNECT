@@ -1,8 +1,5 @@
 const Notification = require('../models/Notification');
 
-/**
- * Creates a DB Notification record and pushes live socket event if recipient is online
- */
 const sendNotification = async (io, { userId, type, message, relatedId }) => {
   try {
     const notification = await Notification.create({

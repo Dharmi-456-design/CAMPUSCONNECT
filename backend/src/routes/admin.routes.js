@@ -14,4 +14,4 @@ router.get('/reports', getAdminReports);
 router.patch('/reports/:id', updateReportStatus);
 router.get('/analytics', getAdminAnalytics);
 
-module.exports = router;
+module.exports = route;

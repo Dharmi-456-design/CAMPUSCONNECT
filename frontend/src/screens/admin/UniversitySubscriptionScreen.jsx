@@ -106,7 +106,7 @@ export default function UniversitySubscriptionScreen({ onBack }) {
 
   return (
     <View style={[styles.root, { backgroundColor: C.bg }]}>
-      {/* Top Header */}
+
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         {onBack ? (
           <TouchableOpacity onPress={onBack} style={styles.backBtn} activeOpacity={0.8}>
@@ -125,7 +125,7 @@ export default function UniversitySubscriptionScreen({ onBack }) {
       </View>
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        {/* Banner */}
+
         <GlassCard topAccent={C.amber} style={styles.bannerCard}>
           <Text style={[styles.bannerTag, { color: C.amber }]}>🚀 MULTI-TENANT SAAS LICENSING</Text>
           <Text style={[styles.bannerTitle, { color: C.textPrimary }]}>
@@ -136,7 +136,6 @@ export default function UniversitySubscriptionScreen({ onBack }) {
           </Text>
         </GlassCard>
 
-        {/* Pricing Plans */}
         <Text style={[styles.sectionHeading, { color: C.textPrimary }]}>📦 Licensing & Pricing Plans</Text>
         <View style={styles.plansGrid}>
           {pricingPlans.map((plan) => (
@@ -177,7 +176,6 @@ export default function UniversitySubscriptionScreen({ onBack }) {
           ))}
         </View>
 
-        {/* Active Client Universities */}
         <Text style={[styles.sectionHeading, { color: C.textPrimary }]}>🏛️ Active CampusConnect Partner Campuses</Text>
         <View style={styles.clientGrid}>
           {clientUniversities.map((uni, idx) => (
@@ -195,7 +193,6 @@ export default function UniversitySubscriptionScreen({ onBack }) {
         </View>
       </ScrollView>
 
-      {/* Request License Modal */}
       <Modal visible={modalVisible} animationType="slide" transparent>
         <View style={[styles.modalBg, { backgroundColor: 'rgba(0,0,0,0.55)' }]}>
           <View style={[styles.modalCard, { backgroundColor: C.bgCard, borderColor: C.border }]}>

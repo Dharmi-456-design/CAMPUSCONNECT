@@ -5,14 +5,12 @@ const errorHandler = (err, req, res, next) => {
   let message = err.message || 'Server Error';
   let errors = [];
 
-  // Mongoose validation error
   if (err.name === 'ValidationError') {
     statusCode = 400;
     message = 'Validation Error';
     errors = Object.values(err.errors).map((e) => e.message);
   }
 
-  // Mongoose duplicate key error
   if (err.code === 11000) {
     statusCode = 400;
     message = 'Duplicate field value entered';
@@ -20,13 +18,11 @@ const errorHandler = (err, req, res, next) => {
     errors = field ? [`${field} already exists`] : ['Duplicate field value'];
   }
 
-  // Mongoose CastError (invalid ObjectId)
   if (err.name === 'CastError') {
     statusCode = 400;
     message = `Resource not found with id of ${err.value}`;
   }
 
-  // JWT errors
   if (err.name === 'JsonWebTokenError') {
     statusCode = 401;
     message = 'Invalid token authorization';

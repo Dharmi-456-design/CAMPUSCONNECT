@@ -22,7 +22,7 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Header */}
+
       <View
         style={[
           styles.header,
@@ -48,7 +48,7 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollBody}
       >
-        {/* App Hero Badge */}
+
         <View
           style={[
             styles.heroCard,
@@ -72,7 +72,6 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
           </View>
         </View>
 
-        {/* Project & Developer Overview */}
         <View
           style={[
             styles.sectionCard,
@@ -118,7 +117,6 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
           </View>
         </View>
 
-        {/* Quick Links */}
         <View
           style={[
             styles.sectionCard,
@@ -132,7 +130,6 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
             Quick Links & Downloads
           </Text>
 
-          {/* GitHub Link */}
           <TouchableOpacity
             style={styles.linkRow}
             onPress={handleOpenGitHub}
@@ -154,7 +151,6 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
 
           <View style={styles.divider} />
 
-          {/* APK Download Link */}
           <TouchableOpacity
             style={styles.linkRow}
             onPress={() => onNavigateTab && onNavigateTab('apk-download')}
@@ -175,7 +171,6 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
           </TouchableOpacity>
         </View>
 
-        {/* Footer */}
         <View style={styles.footer}>
           <Text style={styles.footerText}>
             © 2026 CampusOne • All rights reserved

@@ -9,9 +9,6 @@ const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID || '402286075226-a65ogtb4kjl5ee62v71l8cvnemfeqp7q.apps.googleusercontent.com'
 );
 
-// @desc    Register a new user
-// @route   POST /api/v1/auth/register or POST /api/auth/register
-// @access  Public
 const register = asyncHandler(async (req, res) => {
   const { name, email, password, rollNumber, college, branch, semester, year, role } = req.body;
 
@@ -21,7 +18,6 @@ const register = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'A user with this email address is already registered.', [], 400);
   }
 
-  // Hash password securely with bcrypt
   const passwordHash = await User.hashPassword(password);
 
   const user = await User.create({
@@ -52,9 +48,6 @@ const register = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Login user & return JWT token
-// @route   POST /api/v1/auth/login or POST /api/auth/login
-// @access  Public
 const login = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
@@ -86,9 +79,6 @@ const login = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Google Sign-In / Sign-Up
-// @route   POST /api/auth/google
-// @access  Public
 const googleAuth = asyncHandler(async (req, res) => {
   const { credential, idToken, userInfo } = req.body;
   const tokenToVerify = credential || idToken;
@@ -112,12 +102,11 @@ const googleAuth = asyncHandler(async (req, res) => {
           payload = await fetchRes.json();
         }
       } catch (err) {
-        // fallback
+
       }
     }
   }
 
-  // If userInfo was directly passed from an authorized client popup
   if (!payload && userInfo && userInfo.email) {
     payload = userInfo;
   }

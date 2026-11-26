@@ -3,7 +3,6 @@ require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-// Import Models
 const User = require('../models/User');
 const Note = require('../models/Note');
 const Doubt = require('../models/Doubt');
@@ -30,7 +29,6 @@ const seedData = async () => {
     await mongoose.connect(process.env.MONGODB_URI);
     console.log('✅ Connected! Seeding comprehensive Swaminarayan University, Kalol data for ALL departments...');
 
-    // Clear existing collections safely
     await User.deleteMany({});
     await Note.deleteMany({});
     await Doubt.deleteMany({});
@@ -51,7 +49,6 @@ const seedData = async () => {
     const salt = await bcrypt.genSalt(10);
     const hash = await bcrypt.hash('Password@123', salt);
 
-    // 1. Create Verified Students Across ALL Swaminarayan University Kalol Departments
     const dharmi = await User.create({
       name: 'Dharmi Patel',
       email: 'dharmi@swaminarayan.edu',
@@ -198,7 +195,6 @@ const seedData = async () => {
 
     console.log('✅ Verified Swaminarayan University Users created across all faculties.');
 
-    // 2. Real Working Genuine Academic PDF Notes for ALL Faculties of Swaminarayan University Kalol
     const notesData = [
       {
         title: 'Analysis & Design of Algorithms (3150703) Complete Handwritten Notes',
@@ -331,7 +327,6 @@ const seedData = async () => {
     await Note.insertMany(notesData);
     console.log('✅ Real Multi-Department Course Notes created with genuine university PDFs.');
 
-    // 3. Create Real Doubts & Solved Answers
     const doubt1 = await Doubt.create({
       title: 'How to calculate Time Complexity of Strassen Matrix Multiplication in ADA (3150703)?',
       description: 'Using Master Theorem T(n) = 7T(n/2) + O(n^2). How do we get O(n^2.81) in the exam step by step?',
@@ -367,7 +362,6 @@ const seedData = async () => {
 
     console.log('✅ Real Q&A Doubts created.');
 
-    // 4. Create Real Hackathon & Academic Teams Across Departments
     const teamPost1 = await TeamPost.create({
       title: 'Smart Gujarat Hackathon 2026 — AI Crop & Soil Health Diagnostic App',
       description: 'Interdisciplinary squad representing Swaminarayan University Kalol. We have 1 Full-Stack mobile developer (React Native/Node.js) and are looking for 1 AI/ML developer from CSE/IT and 1 Agriculture/Pharmacy domain lead.',
@@ -388,7 +382,6 @@ const seedData = async () => {
 
     console.log('✅ Real Hackathon Team Posts created.');
 
-    // 5. Create Real Campus Marketplace Listings (Kalol Saij Campus)
     await MarketplaceListing.insertMany([
       {
         title: 'Higher Engineering Mathematics by B.S. Grewal (44th Edition)',
@@ -438,7 +431,6 @@ const seedData = async () => {
 
     console.log('✅ Real Marketplace Listings created.');
 
-    // 6. Create Real Swaminarayan University Circulars & Academic Events
     await EventNotice.insertMany([
       {
         title: '🚩 Swaminarayan University Ganesh Mahotsav 2026 — 10 Days Grand Celebrations',
@@ -510,7 +502,6 @@ const seedData = async () => {
 
     console.log('✅ Real University Events & Circulars created.');
 
-    // 7. Create Real Chat Conversation & Messages
     const conversation = await Conversation.create({
       participants: [dharmi._id, harsh._id],
       lastMessage: {
@@ -536,7 +527,6 @@ const seedData = async () => {
 
     console.log('✅ Real Chat Messages created.');
 
-    // 8. Create Real Student Notifications
     await Notification.create({
       user: dharmi._id,
       type: 'doubt_answer',

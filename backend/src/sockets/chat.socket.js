@@ -4,7 +4,7 @@ const Block = require('../models/Block');
 const Notification = require('../models/Notification');
 
 const registerChatHandlers = (io, socket) => {
-  // Join a conversation room
+
   socket.on('join_conversation', async ({ conversationId }) => {
     try {
       const conversation = await Conversation.findById(conversationId);
@@ -24,7 +24,6 @@ const registerChatHandlers = (io, socket) => {
     }
   });
 
-  // Send message
   socket.on('send_message', async ({ conversationId, text }) => {
     try {
       if (!text || !text.trim()) {
@@ -38,7 +37,6 @@ const registerChatHandlers = (io, socket) => {
 
       const recipientId = conversation.participants.find(p => p.toString() !== socket.userId.toString());
 
-      // Check block status
       if (recipientId) {
         const isBlocked = await Block.findOne({
           $or: [
@@ -52,7 +50,6 @@ const registerChatHandlers = (io, socket) => {
         }
       }
 
-      // Persist message
       const message = await Message.create({
         conversation: conversationId,
         sender: socket.userId,
@@ -62,7 +59,6 @@ const registerChatHandlers = (io, socket) => {
 
       const populatedMessage = await Message.findById(message._id).populate('sender', 'name photoUrl');
 
-      // Update conversation lastMessage
       conversation.lastMessage = {
         text,
         sender: socket.userId,
@@ -73,7 +69,6 @@ const registerChatHandlers = (io, socket) => {
       const roomName = `conversation:${conversationId}`;
       io.to(roomName).emit('receive_message', populatedMessage);
 
-      // Create notification for recipient if present
       if (recipientId) {
         const notification = await Notification.create({
           user: recipientId,
@@ -89,7 +84,6 @@ const registerChatHandlers = (io, socket) => {
     }
   });
 
-  // Typing indicators
   socket.on('typing_start', ({ conversationId }) => {
     socket.to(`conversation:${conversationId}`).emit('user_typing', { userId: socket.userId, isTyping: true });
   });

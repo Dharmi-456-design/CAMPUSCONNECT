@@ -27,7 +27,7 @@ export default function ProfileSettingsModal({
           'Join me on CampusOne — the all-in-one smart campus app for lecture notes, events, campus doubts & lost & found! Download here: https://github.com/Dharmi-456-design/CAMPUSCONNECT',
       });
     } catch {
-      // ignore
+
     }
   };
 
@@ -56,7 +56,7 @@ export default function ProfileSettingsModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={[styles.sheet, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
-          {/* Header matching screenshot 2 */}
+
           <View style={styles.header}>
             <Text style={[styles.headerTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
               Profile
@@ -67,7 +67,7 @@ export default function ProfileSettingsModal({
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollBody}>
-            {/* Card Group 1: Manage Account & Notifications */}
+
             <View
               style={[
                 styles.cardGroup,
@@ -116,7 +116,6 @@ export default function ProfileSettingsModal({
               </TouchableOpacity>
             </View>
 
-            {/* Card Group 2: Privacy Policy & Terms of Use */}
             <View
               style={[
                 styles.cardGroup,
@@ -153,7 +152,6 @@ export default function ProfileSettingsModal({
               </TouchableOpacity>
             </View>
 
-            {/* Card Group 3: Support */}
             <View
               style={[
                 styles.cardGroup,
@@ -176,7 +174,6 @@ export default function ProfileSettingsModal({
               </TouchableOpacity>
             </View>
 
-            {/* Card Group 4: Invite a Friend */}
             <View
               style={[
                 styles.cardGroup,
@@ -199,7 +196,6 @@ export default function ProfileSettingsModal({
               </TouchableOpacity>
             </View>
 
-            {/* Card Group 5: APK Download Section */}
             <View
               style={[
                 styles.cardGroup,
@@ -251,7 +247,6 @@ export default function ProfileSettingsModal({
               </TouchableOpacity>
             </View>
 
-            {/* Follow Us Section matching screenshot 2 */}
             <View style={styles.followUsSection}>
               <Text style={[styles.followUsTitle, { color: isDark ? '#94A3B8' : '#0F172A' }]}>
                 Follow Us
@@ -271,7 +266,6 @@ export default function ProfileSettingsModal({
                 </View>
               </View>
 
-              {/* Shortcuts pill matching Image 6 */}
               <View style={styles.shortcutsWrapper}>
                 <View style={styles.shortcutsPill}>
                   <View style={styles.shortcutsIconBox}>

@@ -3,7 +3,6 @@ const Notice = require('../models/Notice');
 const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 
-// Real Swaminarayan University notices
 const DEFAULT_CAMPUS_NOTICES = [
   {
     title: 'Swaminarayan University Convocation & Degree Award Ceremony 2026',
@@ -42,9 +41,6 @@ const DEFAULT_CAMPUS_NOTICES = [
   }
 ];
 
-// @desc    Get all notices with filtering, search, and pagination
-// @route   GET /api/v1/notices
-// @access  Public / Authenticated
 const getNotices = asyncHandler(async (req, res) => {
   const { category, isImportant, department, search, page = 1, limit = 20 } = req.query;
 
@@ -75,7 +71,6 @@ const getNotices = asyncHandler(async (req, res) => {
 
   let total = await Notice.countDocuments(filter);
 
-  // Auto-seed starter notices if none exist
   if (total === 0 && !search && !category) {
     const defaultAuthor = req.user?._id || new mongoose.Types.ObjectId();
     const starterDocs = DEFAULT_CAMPUS_NOTICES.map((n) => ({
@@ -112,9 +107,6 @@ const getNotices = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Get single notice by ID
-// @route   GET /api/v1/notices/:id
-// @access  Public / Authenticated
 const getNoticeById = asyncHandler(async (req, res) => {
   const notice = await Notice.findById(req.params.id).populate('publishedBy', 'name email role');
 
@@ -125,9 +117,6 @@ const getNoticeById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Notice details retrieved', { notice }, 200);
 });
 
-// @desc    Create a new notice
-// @route   POST /api/v1/notices
-// @access  Private/Admin or Faculty
 const createNotice = asyncHandler(async (req, res) => {
   const { title, content, category, isImportant, department } = req.body;
 
@@ -143,9 +132,6 @@ const createNotice = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Notice published successfully', { notice }, 201);
 });
 
-// @desc    Update an existing notice
-// @route   PUT /api/v1/notices/:id
-// @access  Private/Admin or Faculty
 const updateNotice = asyncHandler(async (req, res) => {
   const notice = await Notice.findById(req.params.id);
 
@@ -165,9 +151,6 @@ const updateNotice = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Notice updated successfully', { notice }, 200);
 });
 
-// @desc    Delete a notice
-// @route   DELETE /api/v1/notices/:id
-// @access  Private/Admin or Faculty
 const deleteNotice = asyncHandler(async (req, res) => {
   const notice = await Notice.findById(req.params.id);
 

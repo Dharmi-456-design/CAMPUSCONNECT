@@ -13,11 +13,11 @@ import LostFoundScreen from './LostFoundScreen';
 
 export default function CommunityHubScreen({ initialTab = 'community', onNavigateTab }) {
   const { theme, isDark } = useTheme();
-  const [activeModule, setActiveModule] = useState(initialTab); // 'community' | 'lostfound'
+  const [activeModule, setActiveModule] = useState(initialTab);
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Top Segmented Bar for Community Hub */}
+
       <View
         style={[
           styles.topSwitcherContainer,
@@ -88,7 +88,6 @@ export default function CommunityHubScreen({ initialTab = 'community', onNavigat
         </View>
       </View>
 
-      {/* Render Active Module */}
       <View style={styles.moduleContent}>
         {activeModule === 'community' ? (
           <CommunityFeedScreen onNavigateTab={onNavigateTab} />

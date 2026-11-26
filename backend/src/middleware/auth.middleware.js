@@ -3,10 +3,6 @@ const env = require('../config/env');
 const ApiResponse = require('../utils/apiResponse');
 const User = require('../models/User');
 
-/**
- * Protect routes: verifies JWT in Authorization Bearer header
- * Attaches authenticated user object to req.user
- */
 const protect = async (req, res, next) => {
   let token;
 
@@ -18,7 +14,6 @@ const protect = async (req, res, next) => {
     return ApiResponse.error(res, 'Not authorized, no token provided', [], 401);
   }
 
-  // Support instant Quick Demo Sign In token
   if (token.startsWith('demo_jwt_token')) {
     let demoUser = await User.findOne({ email: 'dharmi.patel@campus.edu' });
     if (!demoUser) {
@@ -53,10 +48,6 @@ const protect = async (req, res, next) => {
   }
 };
 
-/**
- * Role-based authorization middleware: restricts endpoint access by role
- * e.g. authorize('admin'), authorize('admin', 'faculty')
- */
 const authorize = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {
@@ -76,9 +67,6 @@ const authorize = (...roles) => {
   };
 };
 
-/**
- * Optional auth middleware: identifies user if token is provided without failing if guest/demo
- */
 const optionalAuth = async (req, res, next) => {
   let token;
   if (req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
@@ -103,7 +91,7 @@ const optionalAuth = async (req, res, next) => {
       const decoded = jwt.verify(token, env.JWT_SECRET);
       req.user = await User.findById(decoded.id).select('-passwordHash');
     } catch (e) {
-      // Ignore invalid token on public routes
+
     }
   }
   next();

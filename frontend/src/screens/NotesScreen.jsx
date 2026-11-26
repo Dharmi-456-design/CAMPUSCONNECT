@@ -16,7 +16,6 @@ import { getNotesApi } from '../api/notes.api';
 import NoteEditorScreen from './notes/NoteEditorScreen';
 import NoteDetailsScreen from './notes/NoteDetailsScreen';
 
-// Starter notes so the screen renders instantly (0ms)
 const STARTER_NOTES = [
   {
     _id: 'note_1',
@@ -56,7 +55,6 @@ export default function NotesScreen({
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
 
-  // View state: 'list' | 'details' | 'create' | 'edit'
   const [currentView, setCurrentView] = useState(
     initialSubjectId ? 'create' : 'list'
   );
@@ -65,7 +63,7 @@ export default function NotesScreen({
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeFilter, setActiveFilter] = useState('all'); // 'all' | 'pinned' | 'locked'
+  const [activeFilter, setActiveFilter] = useState('all');
 
   const fetchNotes = useCallback(async (search = '', filter = 'all') => {
     try {
@@ -77,7 +75,7 @@ export default function NotesScreen({
       const res = await getNotesApi(params);
       setNotes(res.data?.notes || []);
     } catch (err) {
-      // Keep existing list on transient network error
+
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -114,7 +112,6 @@ export default function NotesScreen({
     fetchNotes(searchQuery, activeFilter);
   };
 
-  // Render Note Editor (Create or Edit)
   if (currentView === 'create' || currentView === 'edit') {
     return (
       <NoteEditorScreen
@@ -132,7 +129,6 @@ export default function NotesScreen({
     );
   }
 
-  // Render Note Details
   if (currentView === 'details' && selectedNote) {
     return (
       <NoteDetailsScreen
@@ -146,7 +142,6 @@ export default function NotesScreen({
     );
   }
 
-  // Filter notes in memory as extra safety
   const displayedNotes = notes.filter((n) => {
     if (activeFilter === 'pinned') return n.isPinned;
     if (activeFilter === 'locked') return n.isLocked;
@@ -155,7 +150,7 @@ export default function NotesScreen({
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#FFFFFF' }]}>
-      {/* Top Header matching reference (media_1794714942597_29fca6f3.png) */}
+
       <View style={[styles.header, { backgroundColor: isDark ? '#0B0F19' : '#FFFFFF' }]}>
         <Text style={[styles.headerTitle, { color: isDark ? '#16A36A' : '#2563EB' }]}>Notes</Text>
 
@@ -178,7 +173,6 @@ export default function NotesScreen({
         </View>
       </View>
 
-      {/* Search notes rounded bar */}
       <View style={styles.searchContainer}>
         <View style={[styles.searchBar, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
           <TextInput
@@ -197,7 +191,6 @@ export default function NotesScreen({
         </View>
       </View>
 
-      {/* Filter Tabs */}
       <View style={styles.filterTabsRow}>
         <TouchableOpacity
           style={[styles.filterChip, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC', borderColor: isDark ? '#334155' : '#E2E8F0' }, activeFilter === 'all' && styles.filterChipActive]}
@@ -257,7 +250,6 @@ export default function NotesScreen({
         </TouchableOpacity>
       </View>
 
-      {/* Notes List matching reference screenshot cards */}
       {loading ? (
         <View style={styles.centerBox}>
           <ActivityIndicator size="large" color="#2563EB" />
@@ -320,7 +312,7 @@ export default function NotesScreen({
                     onPress={() => handleOpenNote(note)}
                     activeOpacity={0.7}
                   >
-                    {/* Top Row: Title + Date */}
+
                     <View style={styles.cardHeaderRow}>
                       <View style={styles.cardTitleContainer}>
                         {note.isPinned ? (
@@ -338,7 +330,6 @@ export default function NotesScreen({
                       <Text style={styles.cardDate}>{noteDate}</Text>
                     </View>
 
-                    {/* Subtitle / Preview Snippet */}
                     <View style={styles.cardSubtitleRow}>
                       {note.isLocked ? (
                         <Icon
@@ -353,7 +344,6 @@ export default function NotesScreen({
                       </Text>
                     </View>
 
-                    {/* Subject Tag badge */}
                     {note.subjectName && note.subjectName !== 'General' ? (
                       <View style={[styles.subjectBadge, { backgroundColor: isDark ? '#1E3A5F' : '#EFF6FF' }]}>
                         <Text style={[styles.subjectBadgeText, { color: isDark ? '#93C5FD' : '#2563EB' }]}>

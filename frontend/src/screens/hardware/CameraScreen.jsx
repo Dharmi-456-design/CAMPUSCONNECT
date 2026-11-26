@@ -21,7 +21,6 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
   const [permissionDenied, setPermissionDenied] = useState(false);
   const [stream, setStream] = useState(null);
 
-  // Web: start camera stream
   const startCamera = async () => {
     if (Platform.OS !== "web") return;
     try {
@@ -107,7 +106,7 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
 
   return (
     <View style={[styles.container, { backgroundColor: C.bg }]}>
-      {/* Header */}
+
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         {onBack && (
           <TouchableOpacity onPress={() => { stopCamera(); onBack(); }} style={styles.backBtn} activeOpacity={0.8}>
@@ -120,7 +119,6 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
         <Text style={[styles.title, { color: C.textPrimary }]}>Campus Camera</Text>
       </View>
 
-      {/* Camera viewport - Web only via HTML5 */}
       {Platform.OS === "web" && (
         <View style={styles.cameraBox}>
           {!photoUri ? (
@@ -142,7 +140,6 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
           )}
           <canvas ref={canvasRef} style={{ display: "none" }} />
 
-          {/* Overlay Controls */}
           {!photoUri && (
             <View style={styles.overlayControls}>
               <TouchableOpacity
@@ -156,12 +153,11 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
         </View>
       )}
 
-      {/* Bottom Controls */}
       <View style={[styles.controls, { backgroundColor: C.bgCard, borderTopColor: C.border }]}>
         {!photoUri ? (
           <View style={styles.captureRow}>
             <View style={{ width: 48 }} />
-            {/* Shutter button */}
+
             <TouchableOpacity style={styles.shutterOuter} onPress={handleTakePhoto} activeOpacity={0.85}>
               <View style={styles.shutterInner} />
             </TouchableOpacity>

@@ -13,7 +13,6 @@ const validate = require('../middleware/validate.middleware');
 const { upload } = require('../middleware/upload.middleware');
 const { createDoubtSchema, createAnswerSchema } = require('../validators/doubt.validator');
 
-// Optional file upload middleware (handles both multipart and json smoothly)
 const optionalUpload = (req, res, next) => {
   if (req.is('multipart/form-data')) {
     return upload.single('image')(req, res, next);

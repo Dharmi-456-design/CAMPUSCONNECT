@@ -144,7 +144,7 @@ export default function SubjectListScreen({
         setGpa(data.gpa);
       }
     } catch (err) {
-      // Keep existing list on transient failure
+
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -184,13 +184,12 @@ export default function SubjectListScreen({
     }
   };
 
-  // Split subjects into "My Subjects" and "Main Hub" matching design
   const mySubjects = subjects.filter((s) => s.category !== 'main_hub');
   const mainHubSubjects = subjects.filter((s) => s.category === 'main_hub');
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#F3F4F6' }]}>
-      {/* Content List */}
+
       {loading ? (
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color="#16A36A" />
@@ -214,7 +213,7 @@ export default function SubjectListScreen({
             />
           }
         >
-      {/* Top Header matching reference (media_1794714940209_282a55f9.png) */}
+
       <View
         style={[
           styles.header,
@@ -270,7 +269,6 @@ export default function SubjectListScreen({
         </View>
       </View>
 
-      {/* Search Bar */}
       <View
         style={[
           styles.searchContainer,
@@ -300,8 +298,6 @@ export default function SubjectListScreen({
         </View>
       </View>
 
-
-          {/* SECTION 1: MY SUBJECTS */}
           <View style={styles.sectionContainer}>
             <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
               MY SUBJECTS
@@ -337,7 +333,7 @@ export default function SubjectListScreen({
                       onPress={() => onSelectSubject && onSelectSubject(sub)}
                       activeOpacity={0.7}
                     >
-                      {/* Left color dot */}
+
                       <View
                         style={[
                           styles.dotIndicator,
@@ -345,7 +341,6 @@ export default function SubjectListScreen({
                         ]}
                       />
 
-                      {/* Middle metadata */}
                       <View style={styles.itemMeta}>
                         <Text style={[styles.itemCode, { color: isDark ? '#94A3B8' : '#64748B' }]}>
                           {sub.code}
@@ -366,7 +361,6 @@ export default function SubjectListScreen({
                         </Text>
                       </View>
 
-                      {/* Right Grade or Delete Action */}
                       <View style={styles.itemRight}>
                         {isEditMode ? (
                           <TouchableOpacity
@@ -398,7 +392,6 @@ export default function SubjectListScreen({
             </View>
           </View>
 
-          {/* SECTION 2: MAIN HUB */}
           <View style={styles.sectionContainer}>
             <View style={styles.hubHeaderRow}>
               <View style={styles.hubTitleRow}>
@@ -447,7 +440,7 @@ export default function SubjectListScreen({
                       onPress={() => onSelectSubject && onSelectSubject(sub)}
                       activeOpacity={0.7}
                     >
-                      {/* Left icon with lock badge */}
+
                       <View
                         style={[
                           styles.lockCircle,
@@ -461,7 +454,6 @@ export default function SubjectListScreen({
                         />
                       </View>
 
-                      {/* Middle metadata */}
                       <View style={styles.itemMeta}>
                         <Text style={[styles.itemCode, { color: isDark ? '#94A3B8' : '#64748B' }]}>
                           {sub.code}
@@ -482,7 +474,6 @@ export default function SubjectListScreen({
                         </Text>
                       </View>
 
-                      {/* Right chevron or delete */}
                       <View style={styles.itemRight}>
                         {isEditMode ? (
                           <TouchableOpacity
@@ -504,7 +495,6 @@ export default function SubjectListScreen({
         </ScrollView>
       )}
 
-      {/* Bottom Sticky GPA Bar */}
       <View
         style={[
           styles.bottomBar,
@@ -519,7 +509,6 @@ export default function SubjectListScreen({
         </Text>
       </View>
 
-      {/* Add / Edit Subject Modal */}
       <AddSubjectModal
         visible={modalVisible}
         onClose={() => {

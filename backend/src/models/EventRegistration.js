@@ -29,7 +29,6 @@ const eventRegistrationSchema = new mongoose.Schema(
   }
 );
 
-// Strictly prevent duplicate registrations for the same user and event
 eventRegistrationSchema.index({ event: 1, user: 1 }, { unique: true });
 
 module.exports = mongoose.model('EventRegistration', eventRegistrationSchema);

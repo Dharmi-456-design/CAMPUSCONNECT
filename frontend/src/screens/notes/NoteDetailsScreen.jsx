@@ -87,7 +87,7 @@ export default function NoteDetailsScreen({
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0F172A' : '#FFFFFF' }]}>
-      {/* Top Header */}
+
       <View style={[styles.topBar, { borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <TouchableOpacity style={styles.topBackBtn} onPress={onBack} activeOpacity={0.7}>
           <Icon name="arrow-left" size={20} color="#2563EB" />
@@ -139,7 +139,7 @@ export default function NoteDetailsScreen({
         contentContainerStyle={[styles.contentContainer, isDesktop && styles.desktopContainer]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Title */}
+
         <View style={styles.titleRow}>
           {note.isPinned ? (
             <View style={styles.pinnedBadge}>
@@ -158,7 +158,6 @@ export default function NoteDetailsScreen({
 
         <Text style={[styles.noteTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>{note.title}</Text>
 
-        {/* Metadata Badges */}
         <View style={styles.metaRow}>
           <View style={[styles.subjectPill, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
             <View style={styles.subjectDot} />
@@ -170,7 +169,6 @@ export default function NoteDetailsScreen({
           <Text style={styles.dateText}>Created {createdDate}</Text>
         </View>
 
-        {/* Tags */}
         {note.tags && note.tags.length > 0 ? (
           <View style={styles.tagsRow}>
             {note.tags.map((tag, idx) => (
@@ -184,12 +182,10 @@ export default function NoteDetailsScreen({
 
         <View style={[styles.divider, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]} />
 
-        {/* Content Body */}
         <Text style={[styles.contentBody, { color: isDark ? '#E2E8F0' : '#1E293B' }]}>
           {note.content || note.description || 'No additional text in this note.'}
         </Text>
 
-        {/* Character count footer */}
         <View style={[styles.contentFooter, { borderTopColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
           <Text style={styles.charCountText}>
             {(note.content || '').length.toLocaleString()} characters

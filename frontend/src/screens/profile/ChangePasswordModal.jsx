@@ -61,7 +61,7 @@ export default function ChangePasswordModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={[styles.sheet, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
-          {/* Header */}
+
           <View style={styles.header}>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Icon name="x" size={20} color={isDark ? '#F8FAFC' : '#0F172A'} />
@@ -73,7 +73,7 @@ export default function ChangePasswordModal({
           </View>
 
           <View style={styles.body}>
-            {/* Current Password */}
+
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               Current Password *
             </Text>
@@ -99,7 +99,6 @@ export default function ChangePasswordModal({
               </TouchableOpacity>
             </View>
 
-            {/* New Password */}
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               New Password (min 6 characters) *
             </Text>
@@ -125,7 +124,6 @@ export default function ChangePasswordModal({
               </TouchableOpacity>
             </View>
 
-            {/* Confirm New Password */}
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               Confirm New Password *
             </Text>
@@ -148,7 +146,6 @@ export default function ChangePasswordModal({
               />
             </View>
 
-            {/* Submit */}
             <TouchableOpacity
               style={[styles.submitBtn, loading && { opacity: 0.7 }]}
               onPress={handleSubmit}

@@ -76,14 +76,12 @@ export default function TeamScreen() {
   const [bookmarked, setBookmarked] = useState({});
   const [applied, setApplied] = useState({});
 
-  // Apply Modal state
   const [applyModal, setApplyModal] = useState(false);
   const [selectedPost, setSelectedPost] = useState(null);
   const [applyMessage, setApplyMessage] = useState('');
   const [applySkills, setApplySkills] = useState('');
   const [applying, setApplying] = useState(false);
 
-  // Post Team Modal state
   const [createModal, setCreateModal] = useState(false);
   const [title, setTitle] = useState('');
   const [desc, setDesc] = useState('');
@@ -97,7 +95,7 @@ export default function TeamScreen() {
       setLoading(true);
       const res = await getTeamPostsApi();
       if (res.success && res.data?.posts?.length) {
-        // Merge with default SIH posts for rich display
+
         setPosts([...res.data.posts, ...DEFAULT_POSTS]);
       } else {
         setPosts(DEFAULT_POSTS);
@@ -225,9 +223,7 @@ export default function TeamScreen() {
       showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchPosts} tintColor="#16A36A" />}
     >
-      {/* ======================================================== */}
-      {/* 1. HEADER ROW                                             */}
-      {/* ======================================================== */}
+
       <View style={styles.headerRow}>
         <View>
           <Text style={[styles.pageTitle, { color: textTitle }]}>
@@ -248,9 +244,6 @@ export default function TeamScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* ======================================================== */}
-      {/* 2. TOP METRIC CARDS (4 Stats)                            */}
-      {/* ======================================================== */}
       <View style={styles.statsRow}>
         <View style={[styles.statBox, { backgroundColor: bgCard, borderColor: borderCard }]}>
           <View style={[styles.statIconCircle, { backgroundColor: 'rgba(201, 168, 76, 0.15)' }]}>
@@ -293,9 +286,6 @@ export default function TeamScreen() {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 3. SEARCH & FILTERS BAR                                   */}
-      {/* ======================================================== */}
       <View style={styles.filterRow}>
         <View style={[styles.searchBox, { backgroundColor: bgCard, borderColor: borderCard }]}>
           <Icon name="search" size={15} color={isDark ? '#64748B' : '#94A3B8'} style={{ marginRight: 8 }} />
@@ -333,9 +323,6 @@ export default function TeamScreen() {
         </ScrollView>
       </View>
 
-      {/* ======================================================== */}
-      {/* 4. SQUAD LISTINGS CARDS (Cyan & Green Neon Outlines)      */}
-      {/* ======================================================== */}
       <View style={styles.teamsList}>
         {filteredPosts.map((post, idx) => {
           const isCyan = idx % 2 === 0;
@@ -354,7 +341,7 @@ export default function TeamScreen() {
                 },
               ]}
             >
-              {/* Left Column: Domain Badge */}
+
               <View style={[styles.domainBadgeBox, { backgroundColor: isCyan ? 'rgba(6, 182, 212, 0.16)' : 'rgba(16, 185, 129, 0.16)' }]}>
                 <Icon name={isCyan ? 'cpu' : 'zap'} size={22} color={isCyan ? '#22D3EE' : '#34D399'} />
                 <Text style={[styles.domainBadgeText, { color: isCyan ? '#22D3EE' : '#34D399' }]}>
@@ -362,9 +349,8 @@ export default function TeamScreen() {
                 </Text>
               </View>
 
-              {/* Middle Column: Details */}
               <View style={styles.teamDetailsCol}>
-                {/* Badges Row */}
+
                 <View style={styles.badgesRow}>
                   <View style={[styles.facultyBadge, { backgroundColor: isDark ? 'rgba(201, 168, 76, 0.15)' : '#E8F5EE' }]}>
                     <Text style={{ color: isDark ? '#16A36A' : '#16A36A', fontSize: 11, fontWeight: '700' }}>
@@ -389,11 +375,9 @@ export default function TeamScreen() {
                   </TouchableOpacity>
                 </View>
 
-                {/* Title & Description */}
                 <Text style={[styles.teamTitle, { color: textTitle }]}>{post.title}</Text>
                 <Text style={[styles.teamDesc, { color: textSub }]}>{post.description}</Text>
 
-                {/* Required Roles & Skills */}
                 <View style={styles.skillsSection}>
                   <Text style={[styles.skillsHeader, { color: isDark ? '#64748B' : '#94A3B8' }]}>
                     Required Roles & Skills:
@@ -407,7 +391,6 @@ export default function TeamScreen() {
                   </View>
                 </View>
 
-                {/* Team Lead Section & Action Button */}
                 <View style={styles.teamFooterRow}>
                   <View style={styles.leadInfo}>
                     <View style={styles.leadRow}>
@@ -446,7 +429,6 @@ export default function TeamScreen() {
         })}
       </View>
 
-      {/* Pagination */}
       <View style={styles.paginationRow}>
         <TouchableOpacity style={[styles.pageBtn, { backgroundColor: bgCard, borderColor: borderCard }]}>
           <Text style={{ color: textSub }}>‹</Text>
@@ -462,9 +444,6 @@ export default function TeamScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* ======================================================== */}
-      {/* 5. APPLY MODAL (Working interactive join popup)          */}
-      {/* ======================================================== */}
       <Modal visible={applyModal} transparent animationType="fade" onRequestClose={() => setApplyModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: isDark ? '#111827' : '#FFFFFF', borderColor: borderCard }]}>
@@ -521,9 +500,6 @@ export default function TeamScreen() {
         </View>
       </Modal>
 
-      {/* ======================================================== */}
-      {/* 6. CREATE SQUAD MODAL                                    */}
-      {/* ======================================================== */}
       <Modal visible={createModal} transparent animationType="fade" onRequestClose={() => setCreateModal(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: isDark ? '#111827' : '#FFFFFF', borderColor: borderCard }]}>
@@ -621,7 +597,6 @@ const styles = StyleSheet.create({
   },
   postTeamText: { color: '#FFF', fontSize: 13, fontWeight: '700' },
 
-  /* Stats Row */
   statsRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -648,7 +623,6 @@ const styles = StyleSheet.create({
   statNum: { fontSize: 20, fontWeight: '800' },
   statLabel: { fontSize: 11, marginTop: 1 },
 
-  /* Filters */
   filterRow: {
     flexDirection: 'row',
     gap: 12,
@@ -674,7 +648,6 @@ const styles = StyleSheet.create({
   },
   filterPillText: { fontSize: 12, fontWeight: '600' },
 
-  /* Teams List */
   teamsList: { gap: 18, marginBottom: 24 },
   teamCard: {
     borderRadius: 16,
@@ -766,7 +739,6 @@ const styles = StyleSheet.create({
   },
   applyBtnText: { color: '#FFF', fontSize: 13, fontWeight: '700' },
 
-  /* Pagination */
   paginationRow: {
     flexDirection: 'row',
     justifyContent: 'center',
@@ -782,7 +754,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
 
-  /* Modals */
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0, 0, 0, 0.75)',

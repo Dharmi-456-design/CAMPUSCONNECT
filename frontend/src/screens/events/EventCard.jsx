@@ -42,7 +42,7 @@ export default function EventCard({
       onPress={onPress}
       activeOpacity={0.88}
     >
-      {/* Event Hero Image matching Image 1 */}
+
       {event.imageUrl ? (
         <Image source={{ uri: event.imageUrl }} style={styles.cardImage} resizeMode="cover" />
       ) : (
@@ -52,7 +52,7 @@ export default function EventCard({
       )}
 
       <View style={styles.cardBody}>
-        {/* Category & Registration Status Row matching Image 2 */}
+
         <View style={styles.topRow}>
           <View style={styles.categoryRow}>
             <Icon name="users" size={13} color="#16A36A" />
@@ -77,7 +77,6 @@ export default function EventCard({
           )}
         </View>
 
-        {/* Title matching Image 1 & 2 */}
         <Text
           style={[
             styles.title,
@@ -88,12 +87,10 @@ export default function EventCard({
           {event.title}
         </Text>
 
-        {/* Organizer Subtitle matching Image 1 ("Organized by ...") */}
         <Text style={styles.organizerText} numberOfLines={1}>
           Organized by <Text style={styles.organizerBold}>{event.organizer || 'International Student Services'}</Text>
         </Text>
 
-        {/* Venue & Date with Emerald Icons matching Image 1 */}
         <View style={styles.metaRow}>
           <View style={styles.metaItem}>
             <Icon name="map-pin" size={14} color="#16A36A" style={{ marginRight: 4 }} />
@@ -122,7 +119,6 @@ export default function EventCard({
           </View>
         </View>
 
-        {/* Description snippet */}
         <Text
           style={[
             styles.descSnippet,
@@ -133,7 +129,6 @@ export default function EventCard({
           {event.description}
         </Text>
 
-        {/* Perks list e.g. "Free lunch!! Hiring!!" from Image 2 */}
         {event.perks && event.perks.length > 0 ? (
           <View style={styles.perksRow}>
             {event.perks.map((perk, idx) => (
@@ -144,7 +139,6 @@ export default function EventCard({
           </View>
         ) : null}
 
-        {/* Card Footer Actions */}
         <View style={styles.cardFooter}>
           <Text style={styles.freeBadge}>FREE ENTRY</Text>
 

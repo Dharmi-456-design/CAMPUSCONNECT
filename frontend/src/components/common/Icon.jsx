@@ -3,7 +3,7 @@ import { View, Text, StyleSheet } from 'react-native';
 import * as LucideIcons from 'lucide-react-native';
 
 export default function Icon({ name, size = 20, color = '#1E293B', style }) {
-  // Normalize icon name (e.g. 'search' -> 'Search', 'arrow-right' -> 'ArrowRight')
+
   const formattedName = name
     ? name
         .split('-')
@@ -21,7 +21,6 @@ export default function Icon({ name, size = 20, color = '#1E293B', style }) {
     );
   }
 
-  // Fallback map
   const fallbackEmojis = {
     Search: '🔍',
     Book: '📚',

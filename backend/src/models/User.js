@@ -95,10 +95,8 @@ const userSchema = new mongoose.Schema(
   }
 );
 
-// Compound index for profile and content filtering
 userSchema.index({ college: 1, branch: 1, semester: 1 });
 
-// Ensure passwordHash is stripped on serialization
 userSchema.set('toJSON', {
   transform: (doc, ret) => {
     delete ret.passwordHash;
@@ -107,13 +105,11 @@ userSchema.set('toJSON', {
   }
 });
 
-// Instance method to compare password
 userSchema.methods.matchPassword = async function (enteredPassword) {
   if (!this.passwordHash) return false;
   return await bcrypt.compare(enteredPassword, this.passwordHash);
 };
 
-// Static helper to hash passwords
 userSchema.statics.hashPassword = async function (plainPassword) {
   const salt = await bcrypt.genSalt(10);
   return await bcrypt.hash(plainPassword, salt);

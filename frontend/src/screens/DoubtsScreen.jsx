@@ -101,18 +101,15 @@ export default function DoubtsScreen() {
   const [selectedSubject, setSelectedSubject] = useState('All Subjects');
   const [search, setSearch] = useState('');
 
-  // Reply / Answer Expansion & Input state
   const [expandedId, setExpandedId] = useState(null);
   const [answerInputText, setAnswerInputText] = useState({});
 
-  // Ask Doubt Modal State
   const [modalVisible, setModalVisible] = useState(false);
   const [dTitle, setDTitle] = useState('');
   const [dSubject, setDSubject] = useState('');
   const [dDesc, setDDesc] = useState('');
   const [submitting, setSubmitting] = useState(false);
 
-  // Upvote Question Action
   const handleToggleUpvote = (id) => {
     setDoubts((prev) =>
       prev.map((d) =>
@@ -127,7 +124,6 @@ export default function DoubtsScreen() {
     );
   };
 
-  // Reply / Post Answer Action (Fixed & Fully Functional)
   const handlePostAnswer = (doubtId) => {
     const text = answerInputText[doubtId];
     if (!text || !text.trim()) {
@@ -165,7 +161,6 @@ export default function DoubtsScreen() {
     else Alert.alert('Answer Posted 🎉', 'Your answer is live on the forum.');
   };
 
-  // Post Question Modal Submit
   const handleAskSubmit = () => {
     if (!dTitle.trim() || !dDesc.trim()) {
       if (Platform.OS === 'web') window.alert('Please fill out Question Title and Details.');
@@ -223,9 +218,7 @@ export default function DoubtsScreen() {
 
   return (
     <ScrollView style={[styles.scroll, { backgroundColor: theme.bg }]} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-      {/* ======================================================== */}
-      {/* 1. HEADER ROW                                             */}
-      {/* ======================================================== */}
+
       <View style={styles.headerRow}>
         <View>
           <Text style={[styles.pageTitle, { color: textTitle }]}>
@@ -242,9 +235,6 @@ export default function DoubtsScreen() {
         </TouchableOpacity>
       </View>
 
-      {/* ======================================================== */}
-      {/* 2. TOP 4 GLOWING STATS CARDS                             */}
-      {/* ======================================================== */}
       <View style={styles.statsGrid}>
         {STATS.map((s, i) => (
           <View key={i} style={[styles.statCard, { backgroundColor: bgCard, borderColor: border }]}>
@@ -261,9 +251,6 @@ export default function DoubtsScreen() {
         ))}
       </View>
 
-      {/* ======================================================== */}
-      {/* 3. SEARCH & SUBJECT FILTER BAR                           */}
-      {/* ======================================================== */}
       <View style={[styles.filtersBox, { backgroundColor: bgCard, borderColor: border }]}>
         <View style={styles.searchRow}>
           <View style={[styles.searchWrap, { backgroundColor: isDark ? '#141D2D' : '#F8FAFC', borderColor: border }]}>
@@ -278,7 +265,6 @@ export default function DoubtsScreen() {
           </View>
         </View>
 
-        {/* Subject Pills Scroller */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.pillsScroll}>
           {SUBJECTS.map((s) => {
             const isSel = selectedSubject === s;
@@ -302,17 +288,14 @@ export default function DoubtsScreen() {
         </ScrollView>
       </View>
 
-      {/* ======================================================== */}
-      {/* 4. TWO-COLUMN SPLIT: Doubts Feed + Right Widgets         */}
-      {/* ======================================================== */}
       <View style={[styles.splitGrid, isDesktop && styles.splitGridRow]}>
-        {/* LEFT COLUMN: Question Cards Feed */}
+
         <View style={styles.leftCol}>
           {filteredDoubts.map((item) => {
             const isExpanded = expandedId === item.id;
             return (
               <View key={item.id} style={[styles.doubtCard, { backgroundColor: bgCard, borderColor: border }]}>
-                {/* Top Row: Subject Tag + Upvotes */}
+
                 <View style={styles.cardTopRow}>
                   <View style={[styles.subjectPill, { backgroundColor: 'rgba(6,182,212,0.15)' }]}>
                     <Text style={{ color: '#22D3EE', fontSize: 11, fontWeight: '700' }}>{item.subject}</Text>
@@ -330,11 +313,9 @@ export default function DoubtsScreen() {
                   </TouchableOpacity>
                 </View>
 
-                {/* Title & Description */}
                 <Text style={[styles.doubtTitle, { color: textTitle }]}>{item.title}</Text>
                 <Text style={[styles.doubtDesc, { color: textSub }]}>{item.description}</Text>
 
-                {/* Author & Reply / Answers Toggle Row */}
                 <View style={styles.cardFooter}>
                   <View style={styles.authorRow}>
                     <View style={[styles.authorAvatarCircle, { backgroundColor: item.author?.avatarBg || '#16A36A' }]}>
@@ -358,9 +339,6 @@ export default function DoubtsScreen() {
                   </TouchableOpacity>
                 </View>
 
-                {/* ==================================================== */}
-                {/* EXPANDABLE REPLIES / ANSWERS PANEL                   */}
-                {/* ==================================================== */}
                 {isExpanded && (
                   <View style={[styles.answersBox, { borderTopColor: border }]}>
                     <Text style={[styles.answersHeading, { color: textTitle }]}>
@@ -378,7 +356,6 @@ export default function DoubtsScreen() {
                       </View>
                     ))}
 
-                    {/* REPLY INPUT ROW (WORKING BUTTON) */}
                     <View style={styles.addAnsRow}>
                       <TextInput
                         style={[styles.ansInput, { backgroundColor: isDark ? '#141D2D' : '#F8FAFC', borderColor: border, color: textTitle }]}
@@ -403,9 +380,8 @@ export default function DoubtsScreen() {
           })}
         </View>
 
-        {/* RIGHT COLUMN: Popular Subjects & TA Team Widgets */}
         <View style={styles.rightCol}>
-          {/* Popular Subjects */}
+
           <View style={[styles.widgetCard, { backgroundColor: bgCard, borderColor: border }]}>
             <Text style={[styles.widgetTitle, { color: textTitle }]}>Popular Q&A Topics</Text>
             <View style={styles.widgetList}>
@@ -418,7 +394,6 @@ export default function DoubtsScreen() {
             </View>
           </View>
 
-          {/* Ask Doubt Promo */}
           <View style={styles.askPromoCard}>
             <Text style={{ fontSize: 24, marginBottom: 6 }}>❓</Text>
             <Text style={styles.askPromoTitle}>Stuck on a lab algorithm or tutorial equation?</Text>
@@ -430,9 +405,6 @@ export default function DoubtsScreen() {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* ASK DOUBT MODAL                                       */}
-      {/* ======================================================== */}
       <Modal visible={modalVisible} transparent animationType="fade" onRequestClose={() => setModalVisible(false)}>
         <View style={styles.modalOverlay}>
           <View style={[styles.modalBox, { backgroundColor: isDark ? '#111827' : '#FFFFFF', borderColor: border }]}>
@@ -516,7 +488,6 @@ const styles = StyleSheet.create({
   },
   askBtnText: { color: '#FFF', fontSize: 13, fontWeight: '700' },
 
-  /* Stats */
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginBottom: 18 },
   statCard: { flex: 1, minWidth: 170, borderRadius: 16, borderWidth: 1, padding: 16, position: 'relative', overflow: 'hidden', minHeight: 120, justifyContent: 'space-between' },
   statGlow: { position: 'absolute', width: 120, height: 120, borderRadius: 60, top: -40, right: -40 },
@@ -526,7 +497,6 @@ const styles = StyleSheet.create({
   statFooter: { flexDirection: 'row', justifyContent: 'flex-end', marginTop: 8 },
   statIconCircle: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
 
-  /* Filter Box */
   filtersBox: { borderRadius: 16, borderWidth: 1, padding: 14, marginBottom: 18 },
   searchRow: { marginBottom: 10 },
   searchWrap: { flexDirection: 'row', alignItems: 'center', borderRadius: 9, borderWidth: 1, paddingHorizontal: 12, paddingVertical: 8 },
@@ -535,13 +505,11 @@ const styles = StyleSheet.create({
   pill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1 },
   pillText: { fontSize: 11.5, fontWeight: '600' },
 
-  /* Two Column Layout */
   splitGrid: { flexDirection: 'column' },
   splitGridRow: { flexDirection: 'row', gap: 18, alignItems: 'flex-start' },
   leftCol: { flex: 1.4, gap: 14 },
   rightCol: { flex: 1, gap: 16 },
 
-  /* Doubt Card */
   doubtCard: { borderRadius: 16, borderWidth: 1.5, padding: 18 },
   cardTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
   subjectPill: { paddingHorizontal: 9, paddingVertical: 3.5, borderRadius: 6 },
@@ -560,7 +528,6 @@ const styles = StyleSheet.create({
   replyToggleBtn: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
   replyToggleText: { fontSize: 12, fontWeight: '700' },
 
-  /* Answers Box */
   answersBox: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, gap: 10 },
   answersHeading: { fontSize: 13, fontWeight: '800', marginBottom: 4 },
   ansBubble: { borderRadius: 10, borderWidth: 1, padding: 12 },
@@ -575,7 +542,6 @@ const styles = StyleSheet.create({
   postAnsBtn: { backgroundColor: '#16A36A', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 8 },
   postAnsBtnText: { color: '#0c0f10', fontSize: 12.5, fontWeight: '700' },
 
-  /* Widgets */
   widgetCard: { borderRadius: 16, borderWidth: 1, padding: 18 },
   widgetTitle: { fontSize: 14.5, fontWeight: '800', marginBottom: 12 },
   widgetList: { gap: 8 },
@@ -589,7 +555,6 @@ const styles = StyleSheet.create({
   askPromoBtn: { backgroundColor: '#06B6D4', paddingHorizontal: 14, paddingVertical: 7.5, borderRadius: 8 },
   askPromoBtnText: { color: '#FFF', fontSize: 12, fontWeight: '700' },
 
-  /* Modals */
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.7)', justifyContent: 'center', alignItems: 'center', padding: 20 },
   modalBox: { width: '100%', maxWidth: 500, borderRadius: 18, borderWidth: 1, padding: 22 },
   modalHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 },

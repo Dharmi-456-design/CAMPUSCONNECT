@@ -14,7 +14,7 @@ const eventNoticeSchema = new mongoose.Schema(
     },
     category: {
       type: String,
-      default: 'Academic' // Academic, Cultural, Sports, Placement, Holiday
+      default: 'Academic'
     },
     university: {
       type: String,

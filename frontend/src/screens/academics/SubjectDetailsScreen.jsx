@@ -43,7 +43,6 @@ export default function SubjectDetailsScreen({
       const subDoc = res.data?.subject;
       setSubject(subDoc);
 
-      // Also fetch private notes for this subject
       const notesRes = await getNotesApi({ subject: subjectId });
       setNotes(notesRes.data?.notes || []);
     } catch (err) {
@@ -118,7 +117,7 @@ export default function SubjectDetailsScreen({
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Top Bar */}
+
       <View
         style={[
           styles.topBar,
@@ -168,7 +167,7 @@ export default function SubjectDetailsScreen({
         contentContainerStyle={[styles.contentContainer, isDesktop && styles.desktopContainer]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero Card */}
+
         <View
           style={[
             styles.heroCard,
@@ -216,7 +215,6 @@ export default function SubjectDetailsScreen({
             </Text>
           ) : null}
 
-          {/* Key Metrics Row */}
           <View
             style={[
               styles.metricsGrid,
@@ -254,7 +252,6 @@ export default function SubjectDetailsScreen({
             </View>
           </View>
 
-          {/* Department & Instructor Info */}
           <View style={styles.detailsList}>
             <View style={styles.detailRow}>
               <View style={[styles.detailIcon, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC' }]}>
@@ -282,7 +279,6 @@ export default function SubjectDetailsScreen({
           </View>
         </View>
 
-        {/* Associated Notes Section */}
         <View style={styles.sectionHeaderRow}>
           <View>
             <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
@@ -389,7 +385,6 @@ export default function SubjectDetailsScreen({
         )}
       </ScrollView>
 
-      {/* Edit Subject Modal */}
       <AddSubjectModal
         visible={editModalVisible}
         onClose={() => setEditModalVisible(false)}

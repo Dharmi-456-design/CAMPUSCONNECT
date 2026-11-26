@@ -29,7 +29,6 @@ const CATEGORIES = [
   'Other',
 ];
 
-// Starter items for instant 0ms screen render
 const STARTER_ITEMS = [
   {
     _id: 'lf_1',
@@ -85,32 +84,26 @@ export default function LostFoundScreen({ onBack }) {
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
-  // Filters
   const [search, setSearch] = useState('');
-  const [typeFilter, setTypeFilter] = useState('ALL'); // ALL, LOST, FOUND
+  const [typeFilter, setTypeFilter] = useState('ALL');
   const [categoryFilter, setCategoryFilter] = useState('All');
 
-  // Modals
   const [selectedItem, setSelectedItem] = useState(null);
   const [addModalVisible, setAddModalVisible] = useState(false);
 
-  // Filtered list strictly respecting Type (LOST / FOUND), Category, and Search
   const displayedItems = React.useMemo(() => {
     let list = Array.isArray(items) ? [...items] : [];
 
-    // Filter by type: LOST or FOUND
     if (typeFilter !== 'ALL') {
       list = list.filter(
         (i) => (i.type || '').toUpperCase() === typeFilter.toUpperCase()
       );
     }
 
-    // Filter by category
     if (categoryFilter !== 'All') {
       list = list.filter((i) => i.category === categoryFilter);
     }
 
-    // Filter by search
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter(
@@ -138,7 +131,7 @@ export default function LostFoundScreen({ onBack }) {
         setItems(fetched);
       }
     } catch (err) {
-      // Keep starter data on error
+
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -172,7 +165,7 @@ export default function LostFoundScreen({ onBack }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Top Bar matching Image 3 middle screen */}
+
       <View style={[styles.topBar, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
         <View style={styles.topBarLeft}>
           {onBack ? (
@@ -211,7 +204,7 @@ export default function LostFoundScreen({ onBack }) {
         }
         contentContainerStyle={{ paddingBottom: 40 }}
       >
-        {/* Dark Hero Card matching Image 3 (Discover Lost Items) */}
+
         <View style={styles.bannerWrapper}>
           <View style={[styles.heroCard, { backgroundColor: '#1E293B' }]}>
             <Text style={styles.heroCardTitle}>Discover Lost Items</Text>
@@ -219,7 +212,6 @@ export default function LostFoundScreen({ onBack }) {
               Find your lost items or help a fellow student claim theirs
             </Text>
 
-            {/* Search Bar matching Image 3 */}
             <View style={styles.searchBar}>
               <Icon name="search" size={18} color="#94A3B8" />
               <TextInput
@@ -240,7 +232,6 @@ export default function LostFoundScreen({ onBack }) {
           </View>
         </View>
 
-        {/* Item categories section matching Image 3 */}
         <View style={styles.sectionHeader}>
           <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
             Item categories
@@ -280,7 +271,6 @@ export default function LostFoundScreen({ onBack }) {
           })}
         </ScrollView>
 
-        {/* Type Filter Tabs (All, Lost, Found) */}
         <View style={[styles.typeTabsRow, { backgroundColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
           <TouchableOpacity
             style={[
@@ -334,7 +324,6 @@ export default function LostFoundScreen({ onBack }) {
           </TouchableOpacity>
         </View>
 
-        {/* Recent Posts Section Title */}
         <View style={styles.sectionHeaderRow}>
           <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>
             Recent posts
@@ -342,7 +331,6 @@ export default function LostFoundScreen({ onBack }) {
           <Text style={styles.countBadge}>{displayedItems.length} items</Text>
         </View>
 
-        {/* 2-Column Grid Layout matching Image 3 */}
         {loading && !refreshing ? (
           <View style={styles.centerLoading}>
             <ActivityIndicator size="large" color="#16A36A" />
@@ -388,7 +376,6 @@ export default function LostFoundScreen({ onBack }) {
         )}
       </ScrollView>
 
-      {/* Details Modal */}
       <LostFoundDetailsModal
         visible={Boolean(selectedItem)}
         item={selectedItem}
@@ -397,7 +384,6 @@ export default function LostFoundScreen({ onBack }) {
         onItemUpdated={handleItemUpdated}
       />
 
-      {/* Add Report Modal */}
       <AddLostFoundModal
         visible={addModalVisible}
         currentUser={user}

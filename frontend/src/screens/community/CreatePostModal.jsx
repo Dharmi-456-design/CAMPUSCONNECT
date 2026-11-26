@@ -47,10 +47,9 @@ export default function CreatePostModal({
   const [content, setContent] = useState('');
   const [subject, setSubject] = useState('');
   const [category, setCategory] = useState('Question');
-  const [helpType, setHelpType] = useState('community'); // 'community' or 'tutor'
+  const [helpType, setHelpType] = useState('community');
   const [attachedImage, setAttachedImage] = useState('');
 
-  // Step modal: 'form' or 'targetSelector'
   const [showTargetSheet, setShowTargetSheet] = useState(false);
   const [showSubjectPicker, setShowSubjectPicker] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -70,7 +69,7 @@ export default function CreatePostModal({
       Alert.alert('Required', 'Please enter your question details');
       return;
     }
-    // Open target sheet matching reference screenshot 2
+
     setShowTargetSheet(true);
   };
 
@@ -90,7 +89,7 @@ export default function CreatePostModal({
         const res = await createPostApi(payload);
         newPost = res.data?.data || res.data;
       } catch (e) {
-        // Fallback for instant offline/demo post creation
+
         newPost = {
           _id: `post_${Date.now()}`,
           title: title.trim(),
@@ -112,7 +111,7 @@ export default function CreatePostModal({
       }
 
       Alert.alert('Success 🎉', 'Your question has been posted to the campus hub!');
-      // Reset
+
       setTitle('');
       setContent('');
       setSubject('');
@@ -131,7 +130,7 @@ export default function CreatePostModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={styles.container}>
-          {/* Top Header matching reference */}
+
           <View style={styles.header}>
             <TouchableOpacity onPress={onClose} style={styles.iconBtn}>
               <Icon name="x" size={22} color="#0F172A" />
@@ -141,7 +140,7 @@ export default function CreatePostModal({
           </View>
 
           <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
-            {/* Subject Selector Pill matching reference screenshot */}
+
             <View style={styles.subjectRow}>
               {subject ? (
                 <TouchableOpacity
@@ -163,7 +162,6 @@ export default function CreatePostModal({
               )}
             </View>
 
-            {/* Subject Picker Dropdown Modal */}
             {showSubjectPicker && (
               <View style={styles.pickerBox}>
                 <Text style={styles.pickerTitle}>Select Subject:</Text>
@@ -185,7 +183,6 @@ export default function CreatePostModal({
               </View>
             )}
 
-            {/* Question Title Input */}
             <TextInput
               style={styles.titleInput}
               placeholder="Question Title or Topic..."
@@ -194,7 +191,6 @@ export default function CreatePostModal({
               onChangeText={setTitle}
             />
 
-            {/* Content Textarea */}
             <TextInput
               style={styles.contentTextarea}
               placeholder="Type your question in detail... e.g. What is the key difference between Dijkstra and Bellman-Ford?"
@@ -205,7 +201,6 @@ export default function CreatePostModal({
               onChangeText={setContent}
             />
 
-            {/* Category Selector Chips */}
             <View style={{ marginBottom: 16 }}>
               <Text style={{ fontSize: 12, fontWeight: '700', color: '#64748B', marginBottom: 8 }}>
                 Category:
@@ -238,7 +233,6 @@ export default function CreatePostModal({
               </ScrollView>
             </View>
 
-            {/* Attached media indicator */}
             {attachedImage ? (
               <View
                 style={{
@@ -262,7 +256,6 @@ export default function CreatePostModal({
               </View>
             ) : null}
 
-            {/* Attachment & Action Bottom Bar */}
             <View style={styles.bottomBar}>
               <View style={styles.attachmentIcons}>
                 <TouchableOpacity
@@ -289,7 +282,6 @@ export default function CreatePostModal({
             </View>
           </ScrollView>
 
-          {/* Bottom Sheet Modal matching reference screenshot 2: "Who do you wanna ask for help?" */}
           <Modal
             visible={showTargetSheet}
             transparent
@@ -308,7 +300,6 @@ export default function CreatePostModal({
                   </TouchableOpacity>
                 </View>
 
-                {/* Option 1: Ask Tutor */}
                 <TouchableOpacity
                   style={[
                     styles.targetCard,
@@ -330,7 +321,6 @@ export default function CreatePostModal({
                   )}
                 </TouchableOpacity>
 
-                {/* Option 2: Ask Community */}
                 <TouchableOpacity
                   style={[
                     styles.targetCard,
@@ -352,7 +342,6 @@ export default function CreatePostModal({
                   )}
                 </TouchableOpacity>
 
-                {/* Submit Button */}
                 <TouchableOpacity
                   style={styles.finalSubmitBtn}
                   onPress={handleFinalSubmit}
@@ -534,7 +523,7 @@ const styles = StyleSheet.create({
     fontSize: 13,
     letterSpacing: 0.5,
   },
-  // Sheet modal
+
   sheetOverlay: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.6)',

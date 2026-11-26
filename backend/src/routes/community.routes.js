@@ -17,7 +17,6 @@ const {
   createCommentSchema,
 } = require('../validators/community.validator');
 
-// Post routes
 router
   .route('/posts')
   .post(protect, validate(createPostSchema), createPost)
@@ -29,7 +28,6 @@ router
   .put(protect, validate(updatePostSchema), updatePost)
   .delete(protect, deletePost);
 
-// Comment routes
 router
   .route('/posts/:id/comments')
   .post(protect, validate(createCommentSchema), addComment)

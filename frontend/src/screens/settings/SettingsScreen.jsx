@@ -16,7 +16,7 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Header matching screenshot 1 */}
+
       <View style={[styles.header, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
         <View style={styles.headerLeft}>
           {onBack && (
@@ -34,7 +34,7 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollBody}
       >
-        {/* SECTION 1: ACCOUNT */}
+
         <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
           ACCOUNT
         </Text>
@@ -78,7 +78,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
           </TouchableOpacity>
         </View>
 
-        {/* SECTION 2: PRIVACY AND SECURITY */}
         <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
           PRIVACY AND SECURITY
         </Text>
@@ -132,7 +131,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
           </TouchableOpacity>
         </View>
 
-        {/* SECTION 3: PREFERENCES */}
         <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
           PREFERENCES
         </Text>
@@ -145,7 +143,7 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
             },
           ]}
         >
-          {/* Notifications */}
+
           <TouchableOpacity
             style={styles.menuRow}
             onPress={() =>
@@ -167,7 +165,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
 
           <View style={[styles.rowDivider, { backgroundColor: isDark ? '#334155' : '#F1F5F9' }]} />
 
-          {/* Theme Toggle */}
           <View style={styles.menuRow}>
             <View style={styles.menuRowLeft}>
               <Icon name="moon" size={18} color={isDark ? '#F8FAFC' : '#0F172A'} />
@@ -185,7 +182,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
 
           <View style={[styles.rowDivider, { backgroundColor: isDark ? '#334155' : '#F1F5F9' }]} />
 
-          {/* Language */}
           <TouchableOpacity
             style={styles.menuRow}
             onPress={() =>
@@ -209,7 +205,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
           </TouchableOpacity>
         </View>
 
-        {/* SECTION 4: ABOUT & APP VERSION */}
         <Text style={[styles.sectionHeading, { color: isDark ? '#94A3B8' : '#64748B' }]}>
           APPLICATION INFO
         </Text>
@@ -257,7 +252,6 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
         </View>
       </ScrollView>
 
-      {/* Bottom Floating Pill Bar matching Image 5 */}
       <View style={styles.floatingBarWrapper}>
         <View style={styles.floatingCapsule}>
           <TouchableOpacity style={styles.floatingVoiceBtn} activeOpacity={0.7}>

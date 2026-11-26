@@ -61,7 +61,7 @@ const noteSchema = new mongoose.Schema(
       type: Number,
       default: 0
     },
-    // Supporting fields for file attachment & legacy campus downloads
+
     fileUrl: {
       type: String,
       default: ''
@@ -102,7 +102,6 @@ const noteSchema = new mongoose.Schema(
   }
 );
 
-// Auto-sync uploader and characterCount before saving
 noteSchema.pre('save', function (next) {
   if (!this.uploader && this.user) {
     this.uploader = this.user;
@@ -118,10 +117,8 @@ noteSchema.pre('save', function (next) {
   next();
 });
 
-// Text index for search across title, content, tags, and subjectName
 noteSchema.index({ title: 'text', content: 'text', tags: 'text', subjectName: 'text' });
 
-// Compound index for user query, subject filtering, and ordering
 noteSchema.index({ user: 1, createdAt: -1 });
 noteSchema.index({ user: 1, subject: 1, createdAt: -1 });
 noteSchema.index({ user: 1, isPinned: -1, createdAt: -1 });

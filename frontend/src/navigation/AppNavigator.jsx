@@ -18,7 +18,6 @@ import Icon from '../components/common/Icon';
 import usePushNotifications from '../hooks/usePushNotifications';
 import axiosClient from '../api/axiosClient';
 
-// Screens
 import SplitAuthScreen from '../screens/auth/SplitAuthScreen';
 import HomeScreen from '../screens/HomeScreen';
 import AcademicsScreen from '../screens/AcademicsScreen';
@@ -81,21 +80,18 @@ export default function AppNavigator() {
   const [activeTab, setActiveTab] = useState('home');
   const [globalSearch, setGlobalSearch] = useState('');
 
-  // Notifications Drawer state — loaded from real API
   const [notifVisible, setNotifVisible] = useState(false);
   const [notifList, setNotifList] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
 
-  // Push notifications hook — registers device & handles taps
   usePushNotifications(setActiveTab);
 
-  // Fetch real notifications from backend
   const fetchNotifications = useCallback(async () => {
     try {
       const res = await axiosClient.get('/notifications');
       const { notifications, unreadCount: count } = res.data?.data || {};
       if (notifications) {
-        // Map to UI shape with icons/colors per type
+
         const mapped = notifications.map((n) => ({
           id: n._id,
           title: n.message?.split(' ').slice(0, 5).join(' ') + (n.message?.split(' ').length > 5 ? '...' : ''),
@@ -111,7 +107,7 @@ export default function AppNavigator() {
         setUnreadCount(count || 0);
       }
     } catch (err) {
-      // Fail silently — don't break the UI
+
     }
   }, []);
 
@@ -122,12 +118,11 @@ export default function AppNavigator() {
   useEffect(() => {
     if (isAuthenticated) {
       fetchNotifications();
-      // Refresh notifications every 30s
+
       const interval = setInterval(fetchNotifications, 30000);
       return () => clearInterval(interval);
     }
   }, [isAuthenticated, fetchNotifications]);
-
 
   const [botVisible, setBotVisible] = useState(false);
   const [botQuery, setBotQuery] = useState('');
@@ -140,7 +135,6 @@ export default function AppNavigator() {
 
   if (isLoading) return <Loader message="Starting CampusConnect..." />;
 
-  // Unauthenticated Flow: Directly shows Login / Signup
   if (!isAuthenticated) {
     return <SplitAuthScreen initialMode={authFlow} />;
   }
@@ -165,7 +159,7 @@ export default function AppNavigator() {
       setNotifList((prev) => prev.map((n) => ({ ...n, unread: false })));
       setUnreadCount(0);
     } catch {
-      // Optimistic update even if API fails
+
       setNotifList((prev) => prev.map((n) => ({ ...n, unread: false })));
       setUnreadCount(0);
     }
@@ -174,7 +168,7 @@ export default function AppNavigator() {
   const handleNotifClick = async (tab, rawId) => {
     setActiveTab(tab);
     setNotifVisible(false);
-    // Mark individual notification as read
+
     if (rawId) {
       try {
         await axiosClient.patch(`/notifications/${rawId}/read`);
@@ -183,7 +177,7 @@ export default function AppNavigator() {
         );
         setUnreadCount((c) => Math.max(0, c - 1));
       } catch {
-        // ignore
+
       }
     }
   };
@@ -263,9 +257,7 @@ export default function AppNavigator() {
 
   return (
     <View style={[styles.root, { backgroundColor: theme.bg }]}>
-      {/* ======================================================== */}
-      {/* DESKTOP SIDEBAR (Visible on width >= 960)                 */}
-      {/* ======================================================== */}
+
       {isDesktop && (
         <View
           style={[
@@ -276,7 +268,7 @@ export default function AppNavigator() {
             },
           ]}
         >
-          {/* Brand Logo */}
+
           <TouchableOpacity
             style={styles.sidebarHeader}
             onPress={() => setActiveTab('home')}
@@ -290,7 +282,6 @@ export default function AppNavigator() {
             </Text>
           </TouchableOpacity>
 
-          {/* Navigation Links */}
           <ScrollView style={styles.sidebarNav} showsVerticalScrollIndicator={false}>
             {sidebarNavList.map((item) => {
               const isActive = activeTab === item.key;
@@ -332,7 +323,6 @@ export default function AppNavigator() {
             })}
           </ScrollView>
 
-          {/* Promo Box */}
           <View
             style={[
               styles.sidebarPromoCard,
@@ -364,11 +354,8 @@ export default function AppNavigator() {
         </View>
       )}
 
-      {/* ======================================================== */}
-      {/* MAIN VIEWPORT (Top Header + Active Screen View)          */}
-      {/* ======================================================== */}
       <View style={styles.mainViewport}>
-        {/* TOP HEADER */}
+
         <View
           style={[
             isDesktop ? styles.topHeader : styles.topHeaderMobile,
@@ -380,7 +367,7 @@ export default function AppNavigator() {
         >
           {isDesktop ? (
             <>
-              {/* Global Search Bar */}
+
               <View
                 style={[
                   styles.searchWrap,
@@ -403,9 +390,8 @@ export default function AppNavigator() {
                 </View>
               </View>
 
-              {/* Top Right Actions */}
               <View style={styles.topRightWrap}>
-                {/* Notification Bell */}
+
                 <TouchableOpacity
                   style={[
                     styles.iconBtn,
@@ -425,7 +411,6 @@ export default function AppNavigator() {
                   )}
                 </TouchableOpacity>
 
-                {/* Theme Toggle */}
                 <TouchableOpacity
                   style={[
                     styles.iconBtn,
@@ -440,7 +425,6 @@ export default function AppNavigator() {
                   <Icon name={isDark ? 'sun' : 'moon'} size={16} color={isDark ? '#E2E8F0' : '#475569'} />
                 </TouchableOpacity>
 
-                {/* User Profile Pill */}
                 <TouchableOpacity
                   style={[
                     styles.userPill,
@@ -471,7 +455,7 @@ export default function AppNavigator() {
             </>
           ) : (
             <View style={styles.mobileHeaderCol}>
-              {/* Top Row: Brand & Action Icons */}
+
               <View style={styles.mobileTopBarRow}>
                 <TouchableOpacity
                   style={styles.mobileBrand}
@@ -536,7 +520,6 @@ export default function AppNavigator() {
                 </View>
               </View>
 
-              {/* Bottom Row: Full Width Search Input */}
               <View
                 style={[
                   styles.mobileSearchWrap,
@@ -559,14 +542,10 @@ export default function AppNavigator() {
           )}
         </View>
 
-        {/* SCREEN CONTENT */}
         <View style={[styles.screenContentArea, !isDesktop && styles.screenWithBottomTab]}>
           {renderScreen()}
         </View>
 
-        {/* ======================================================== */}
-        {/* MOBILE BOTTOM TAB BAR (Visible on width < 960)           */}
-        {/* ======================================================== */}
         {!isDesktop && (
           <View
             style={[
@@ -615,9 +594,6 @@ export default function AppNavigator() {
         )}
       </View>
 
-      {/* ======================================================== */}
-      {/* 🔔 NOTIFICATION SLIDE-OUT PANEL POPUP                    */}
-      {/* ======================================================== */}
       {notifVisible && (
         <View
           style={[
@@ -682,9 +658,6 @@ export default function AppNavigator() {
         </View>
       )}
 
-      {/* ======================================================== */}
-      {/* 🤖 FLOATING AI ASSISTANT BUTTON & CHAT WINDOW            */}
-      {/* ======================================================== */}
       <TouchableOpacity
         style={[
           styles.floatingBotBtn,
@@ -748,7 +721,6 @@ export default function AppNavigator() {
             ))}
           </ScrollView>
 
-          {/* Quick Prompts */}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.promptsRow}>
             {AI_PROMPTS.map((p, pi) => (
               <TouchableOpacity
@@ -789,7 +761,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
-  /* Sidebar */
   sidebar: {
     width: 230,
     height: '100%',
@@ -876,7 +847,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* Main Viewport */
   mainViewport: {
     flex: 1,
     height: '100%',
@@ -884,7 +854,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
 
-  /* Top Header */
   topHeader: {
     height: 60,
     flexDirection: 'row',
@@ -1036,7 +1005,6 @@ const styles = StyleSheet.create({
   userName: { fontSize: 12, fontWeight: '700' },
   userSub: { fontSize: 10 },
 
-  /* Screen Content */
   screenContentArea: {
     flex: 1,
     overflow: 'hidden',
@@ -1045,7 +1013,6 @@ const styles = StyleSheet.create({
     marginBottom: 64,
   },
 
-  /* Mobile Bottom Tab Bar */
   mobileTabBar: {
     position: 'absolute',
     bottom: 0,
@@ -1076,7 +1043,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  /* Notifications Panel */
   notifPanel: {
     position: 'absolute',
     borderRadius: 14,
@@ -1120,7 +1086,6 @@ const styles = StyleSheet.create({
   notifItemBody: { fontSize: 11, lineHeight: 16, marginTop: 2 },
   notifItemTime: { fontSize: 9.5, marginTop: 3 },
 
-  /* Floating Bot Button */
   floatingBotBtn: {
     position: 'absolute',
     bottom: 24,
@@ -1150,7 +1115,6 @@ const styles = StyleSheet.create({
   },
   floatingBotText: { color: '#FFFFFF', fontSize: 13, fontWeight: '800' },
 
-  /* Bot Chat Window */
   botWindow: {
     position: 'absolute',
     bottom: 78,
@@ -1208,9 +1172,6 @@ const styles = StyleSheet.create({
   },
 });
 
-// ── Helper utilities ─────────────────────────────────────────────────────────
-
-/** Format ISO date to relative time string (e.g. "2m ago", "3h ago") */
 function formatRelativeTime(isoString) {
   if (!isoString) return '';
   const diff = Date.now() - new Date(isoString).getTime();
@@ -1223,7 +1184,6 @@ function formatRelativeTime(isoString) {
   return `${days}d ago`;
 }
 
-/** Map DB notification type → app tab key */
 function typeToTab(type) {
   switch (type) {
     case 'doubt_answer':
@@ -1238,7 +1198,6 @@ function typeToTab(type) {
   }
 }
 
-/** Map DB notification type → feather icon name */
 function typeToIcon(type) {
   switch (type) {
     case 'doubt_answer':
@@ -1253,7 +1212,6 @@ function typeToIcon(type) {
   }
 }
 
-/** Map DB notification type → accent color */
 function typeToColor(type) {
   switch (type) {
     case 'doubt_answer':

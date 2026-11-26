@@ -34,7 +34,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
   const [description, setDescription] = useState('');
   const [imageUrl, setImageUrl] = useState('');
 
-  // Contact Info
   const [contactName, setContactName] = useState(currentUser?.name || '');
   const [contactPhone, setContactPhone] = useState(currentUser?.phone || '');
   const [contactEmail, setContactEmail] = useState(currentUser?.email || '');
@@ -77,7 +76,7 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
 
       const res = await createLostFoundItemApi(payload);
       Alert.alert('Success', `Report for "${title}" posted successfully!`);
-      // Reset form
+
       setTitle('');
       setLocation('');
       setDescription('');
@@ -95,7 +94,7 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={styles.sheetContainer}>
-          {/* Header */}
+
           <View style={styles.topBar}>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Icon name="x" size={20} color="#0F172A" />
@@ -105,7 +104,7 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollBody}>
-            {/* Type Switcher */}
+
             <Text style={styles.fieldLabel}>Report Type *</Text>
             <View style={styles.typeSwitcher}>
               <TouchableOpacity
@@ -153,7 +152,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               </TouchableOpacity>
             </View>
 
-            {/* Title */}
             <Text style={styles.fieldLabel}>Item Name / Title *</Text>
             <TextInput
               style={styles.input}
@@ -163,7 +161,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               onChangeText={setTitle}
             />
 
-            {/* Category Selector */}
             <Text style={styles.fieldLabel}>Category</Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.catScroll}>
               {CATEGORIES.map((cat) => (
@@ -187,7 +184,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               ))}
             </ScrollView>
 
-            {/* Location */}
             <Text style={styles.fieldLabel}>Location *</Text>
             <TextInput
               style={styles.input}
@@ -197,7 +193,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               onChangeText={setLocation}
             />
 
-            {/* Description */}
             <Text style={styles.fieldLabel}>Item Details & Identifying Marks *</Text>
             <TextInput
               style={[styles.input, styles.textArea]}
@@ -209,7 +204,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               onChangeText={setDescription}
             />
 
-            {/* Image URL */}
             <Text style={styles.fieldLabel}>Image Link (Optional)</Text>
             <TextInput
               style={styles.input}
@@ -220,7 +214,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               autoCapitalize="none"
             />
 
-            {/* Privacy & Contact Details */}
             <View style={styles.privacyCard}>
               <Text style={styles.privacyCardTitle}>Contact & Privacy Controls</Text>
 
@@ -273,7 +266,6 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
               </View>
             </View>
 
-            {/* Submit Button */}
             <TouchableOpacity
               style={styles.submitBtn}
               activeOpacity={0.85}

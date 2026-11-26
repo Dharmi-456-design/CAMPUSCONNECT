@@ -49,7 +49,6 @@ export default function ManageAccountModal({
       bio: bio.trim(),
     };
 
-    // Optimistic update: Update state immediately so UI updates instantly with 0 delay
     if (onProfileUpdated) {
       onProfileUpdated({ ...currentUser, ...payload });
     }
@@ -67,7 +66,7 @@ export default function ManageAccountModal({
       }
       onClose();
     } catch (err) {
-      // Graceful fallback: changes are preserved in local state
+
       if (Platform.OS === 'web') {
         window.alert('Profile information updated successfully!');
       } else {
@@ -83,7 +82,7 @@ export default function ManageAccountModal({
     <Modal visible={visible} animationType="slide" transparent onRequestClose={onClose}>
       <View style={styles.overlay}>
         <View style={[styles.sheet, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF' }]}>
-          {/* Header */}
+
           <View style={styles.header}>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Icon name="x" size={20} color={isDark ? '#F8FAFC' : '#0F172A'} />
@@ -95,7 +94,7 @@ export default function ManageAccountModal({
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollBody}>
-            {/* Full Name */}
+
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               Full Name *
             </Text>
@@ -114,7 +113,6 @@ export default function ManageAccountModal({
               placeholderTextColor="#94A3B8"
             />
 
-            {/* University */}
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               University / Institute
             </Text>
@@ -133,7 +131,6 @@ export default function ManageAccountModal({
               placeholderTextColor="#94A3B8"
             />
 
-            {/* Department / Branch */}
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               Branch / Program
             </Text>
@@ -152,7 +149,6 @@ export default function ManageAccountModal({
               placeholderTextColor="#94A3B8"
             />
 
-            {/* Semester & Roll Number Row */}
             <View style={styles.twoCol}>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
@@ -196,7 +192,6 @@ export default function ManageAccountModal({
               </View>
             </View>
 
-            {/* Bio */}
             <Text style={[styles.fieldLabel, { color: isDark ? '#94A3B8' : '#475569' }]}>
               About & Bio
             </Text>
@@ -218,7 +213,6 @@ export default function ManageAccountModal({
               placeholderTextColor="#94A3B8"
             />
 
-            {/* Save Button */}
             <TouchableOpacity
               style={[styles.saveBtn, loading && { opacity: 0.7 }]}
               onPress={handleSave}

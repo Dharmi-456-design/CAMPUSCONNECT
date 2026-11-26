@@ -14,7 +14,6 @@ const {
   updateSubjectSchema
 } = require('../validators/subject.validator');
 
-// All subject routes are protected and strictly scoped to authenticated student
 router.use(protect);
 
 router

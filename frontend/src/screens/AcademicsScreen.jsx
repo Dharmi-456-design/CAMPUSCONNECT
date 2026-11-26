@@ -17,7 +17,6 @@ export default function AcademicsScreen({ onNavigateTab }) {
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
 
-  // Active view: 'subjects' | 'subject-details' | 'khs'
   const [currentView, setCurrentView] = useState('subjects');
   const [selectedSubject, setSelectedSubject] = useState(null);
 
@@ -32,7 +31,7 @@ export default function AcademicsScreen({ onNavigateTab }) {
   };
 
   const handleCreateNoteForSubject = (subject) => {
-    // Navigate to notes tab with subject preselected
+
     if (onNavigateTab) {
       onNavigateTab('notes', { subjectId: subject._id, subjectName: subject.name });
     }
@@ -54,7 +53,7 @@ export default function AcademicsScreen({ onNavigateTab }) {
 
   return (
     <View style={[styles.container, { backgroundColor: isDark ? '#0B0F19' : '#F8FAFC' }]}>
-      {/* Top segment switcher for Subjects vs Kartu Hasil Studi */}
+
       <View
         style={[
           styles.topSegmentBar,
@@ -117,7 +116,6 @@ export default function AcademicsScreen({ onNavigateTab }) {
         </TouchableOpacity>
       </View>
 
-      {/* Main View Render */}
       {currentView === 'subjects' ? (
         <SubjectListScreen
           onSelectSubject={handleSelectSubject}
@@ -129,7 +127,7 @@ export default function AcademicsScreen({ onNavigateTab }) {
           contentContainerStyle={[styles.khsContent, isDesktop && styles.desktopContainer]}
           showsVerticalScrollIndicator={false}
         >
-          {/* Swaminarayan University SGPA Result Summary */}
+
           <View
             style={[
               styles.khsHeroCard,
@@ -172,7 +170,6 @@ export default function AcademicsScreen({ onNavigateTab }) {
             </View>
           </View>
 
-          {/* Quick switch back banner */}
           <TouchableOpacity
             style={[
               styles.manageSubjectsBanner,

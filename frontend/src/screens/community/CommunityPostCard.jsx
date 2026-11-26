@@ -51,7 +51,7 @@ export default function CommunityPostCard({
       activeOpacity={0.85}
       onPress={onPress}
     >
-      {/* Header Row: Author + Subject / Category + Delete */}
+
       <View style={styles.headerRow}>
         <View style={styles.authorRow}>
           <View style={[styles.avatar, { backgroundColor: '#16A36A' }]}>
@@ -85,7 +85,6 @@ export default function CommunityPostCard({
         )}
       </View>
 
-      {/* Subject / Category Badges */}
       <View style={styles.tagsRow}>
         {post.subject ? (
           <View style={styles.subjectBadge}>
@@ -115,7 +114,6 @@ export default function CommunityPostCard({
         )}
       </View>
 
-      {/* Post Title */}
       <Text
         style={[
           styles.title,
@@ -126,7 +124,6 @@ export default function CommunityPostCard({
         {post.title}
       </Text>
 
-      {/* Post Content Snippet */}
       <Text
         style={[
           styles.content,
@@ -137,7 +134,6 @@ export default function CommunityPostCard({
         {post.content}
       </Text>
 
-      {/* Footer Stats Row: Upvotes & Comments */}
       <View style={styles.footerRow}>
         <View style={styles.statsLeft}>
           <View style={styles.statItem}>

@@ -56,7 +56,7 @@ export default function EventDetailsScreen({
     setLoading(true);
     setErrorMsg('');
     setSuccessMsg('');
-    // Instant optimistic update for 100% responsiveness
+
     const optimisticallyUpdated = {
       ...currentEvent,
       isRegistered: true,
@@ -72,7 +72,7 @@ export default function EventDetailsScreen({
       setCurrentEvent(updated);
       if (onEventUpdated) onEventUpdated(updated);
     } catch (err) {
-      // Keep optimistic registration for demo mode or display notice
+
       if (err.response?.data?.message) {
         setErrorMsg(err.response.data.message);
       }
@@ -155,7 +155,7 @@ export default function EventDetailsScreen({
 
   return (
     <View style={styles.root}>
-      {/* Top Header */}
+
       <View style={styles.topBar}>
         <TouchableOpacity style={styles.backBtn} onPress={onBack} activeOpacity={0.7}>
           <Icon name="arrow-left" size={20} color="#0F172A" />
@@ -189,7 +189,7 @@ export default function EventDetailsScreen({
         contentContainerStyle={[styles.contentContainer, isDesktop && styles.desktopContainer]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Hero Image */}
+
         {currentEvent.imageUrl ? (
           <Image source={{ uri: currentEvent.imageUrl }} style={styles.heroImage} />
         ) : (
@@ -198,7 +198,6 @@ export default function EventDetailsScreen({
           </View>
         )}
 
-        {/* Feedback Messages */}
         {successMsg ? (
           <View style={styles.successBox}>
             <Icon name="check-circle" size={18} color="#065F46" />
@@ -213,7 +212,6 @@ export default function EventDetailsScreen({
           </View>
         ) : null}
 
-        {/* Category & Status */}
         <View style={styles.badgeRow}>
           <View style={styles.categoryBadge}>
             <Text style={styles.categoryBadgeText}>{currentEvent.category || 'Campus Event'}</Text>
@@ -231,13 +229,11 @@ export default function EventDetailsScreen({
           ) : null}
         </View>
 
-        {/* Title & Organizer */}
         <Text style={styles.title}>{currentEvent.title}</Text>
         <Text style={styles.organizer}>
           Organized by <Text style={styles.organizerBold}>{currentEvent.organizer || 'Student Council'}</Text>
         </Text>
 
-        {/* Date, Time & Venue Cards */}
         <View style={styles.metaCardsRow}>
           <View style={styles.metaCard}>
             <View style={[styles.metaIconCircle, { backgroundColor: '#E8F5EE' }]}>
@@ -262,7 +258,6 @@ export default function EventDetailsScreen({
           </View>
         </View>
 
-        {/* Capacity Progress Bar */}
         <View style={styles.capacityCard}>
           <View style={styles.capacityHeader}>
             <Text style={styles.capacityLabel}>Seat Availability</Text>
@@ -281,7 +276,6 @@ export default function EventDetailsScreen({
           </View>
         </View>
 
-        {/* Perks / Highlights */}
         {currentEvent.perks && currentEvent.perks.length > 0 ? (
           <View style={styles.perksRow}>
             {currentEvent.perks.map((perk, idx) => (
@@ -293,12 +287,10 @@ export default function EventDetailsScreen({
           </View>
         ) : null}
 
-        {/* Description */}
         <Text style={styles.descHeading}>About Event</Text>
         <Text style={styles.description}>{currentEvent.description}</Text>
       </ScrollView>
 
-      {/* Bottom Sticky Action Bar */}
       <View style={[styles.bottomBar, isDesktop && styles.desktopBottomBar]}>
         <View style={styles.bottomBarLeft}>
           <Text style={styles.bottomSeatsLeft}>

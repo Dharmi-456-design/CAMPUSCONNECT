@@ -40,7 +40,6 @@ export const useAuthStore = create((set, get) => ({
         const user = JSON.parse(userRaw);
         set({ user, token, isAuthenticated: true, isLoading: false });
 
-        // Refresh profile in background if network allows
         try {
           const res = await getMeApi();
           if (res?.data?.user) {
@@ -48,7 +47,7 @@ export const useAuthStore = create((set, get) => ({
             set({ user: res.data.user });
           }
         } catch (refreshErr) {
-          // Keep cached user data if offline
+
         }
       } else {
         set({ user: null, token: null, isAuthenticated: false, isLoading: false });

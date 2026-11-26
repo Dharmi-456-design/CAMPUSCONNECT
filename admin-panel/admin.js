@@ -3,7 +3,6 @@ const API_BASE_URL = 'http://localhost:5000/api';
 let adminToken = localStorage.getItem('adminToken') || '';
 let adminUser = JSON.parse(localStorage.getItem('adminUser') || 'null');
 
-// DOM Elements
 const loginSection = document.getElementById('loginSection');
 const dashboardSection = document.getElementById('dashboardSection');
 const loginForm = document.getElementById('loginForm');
@@ -12,7 +11,6 @@ const adminNameDisplay = document.getElementById('adminNameDisplay');
 const btnLogout = document.getElementById('btnLogout');
 const btnRefreshReports = document.getElementById('btnRefreshReports');
 
-// KPI elements
 const statTotalUsers = document.getElementById('statTotalUsers');
 const statTotalNotes = document.getElementById('statTotalNotes');
 const statTotalDoubts = document.getElementById('statTotalDoubts');
@@ -22,7 +20,6 @@ const reportsList = document.getElementById('reportsList');
 const topNotesList = document.getElementById('topNotesList');
 const popularSubjectsList = document.getElementById('popularSubjectsList');
 
-// Initialize view
 window.addEventListener('DOMContentLoaded', () => {
   if (adminToken && adminUser && adminUser.role === 'admin') {
     showDashboard();
@@ -46,7 +43,6 @@ function showDashboard() {
   loadReports();
 }
 
-// Login Handler
 loginForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   loginError.classList.add('hidden');
@@ -84,7 +80,6 @@ loginForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Logout Handler
 btnLogout.addEventListener('click', () => {
   localStorage.removeItem('adminToken');
   localStorage.removeItem('adminUser');
@@ -98,7 +93,6 @@ btnRefreshReports.addEventListener('click', () => {
   loadAnalytics();
 });
 
-// Load Aggregated Analytics
 async function loadAnalytics() {
   try {
     const res = await fetch(`${API_BASE_URL}/admin/analytics`, {
@@ -115,7 +109,6 @@ async function loadAnalytics() {
       statTotalListings.textContent = counts.totalListings || 0;
       statPendingReports.textContent = counts.pendingReports || 0;
 
-      // Render top notes
       if (topDownloadedNotes && topDownloadedNotes.length > 0) {
         topNotesList.innerHTML = topDownloadedNotes.map(n => `
           <div class="analytics-item">
@@ -127,7 +120,6 @@ async function loadAnalytics() {
         topNotesList.innerHTML = '<div class="analytics-item">No downloads recorded yet.</div>';
       }
 
-      // Render popular subjects
       if (popularSubjects && popularSubjects.length > 0) {
         popularSubjectsList.innerHTML = popularSubjects.map(s => `
           <div class="analytics-item">
@@ -144,7 +136,6 @@ async function loadAnalytics() {
   }
 }
 
-// Load Moderation Reports
 async function loadReports() {
   try {
     reportsList.innerHTML = '<div class="loading-spinner">Loading reports…</div>';
@@ -179,7 +170,6 @@ async function loadReports() {
   }
 }
 
-// Update Report Action
 async function updateReport(reportId, status) {
   try {
     const res = await fetch(`${API_BASE_URL}/admin/reports/${reportId}`, {

@@ -28,7 +28,6 @@ import EventCard from './EventCard';
 import EventDetailsScreen from './EventDetailsScreen';
 import AdminEventModal from './AdminEventModal';
 
-// Featured clubs matching reference screen (media_1794716870205_ba96cb1c.jpg)
 const FEATURED_CLUBS = [
   {
     name: 'Games study Society',
@@ -61,7 +60,6 @@ const FILTER_PILLS = [
   'Workshop',
 ];
 
-// Real starter campus events for instant 0ms render
 const STARTER_CAMPUS_EVENTS = [
   {
     _id: 'ev_1',
@@ -132,10 +130,8 @@ export default function EventsNoticesScreen({ onBack }) {
   const { isDark } = useTheme();
   const isAdmin = user?.role === 'admin' || user?.role === 'faculty';
 
-  // Active top tab: 'events' | 'my-events' | 'notices'
   const [activeTab, setActiveTab] = useState('events');
 
-  // Events state — initialized with real events for 0ms load speed
   const [events, setEvents] = useState(STARTER_CAMPUS_EVENTS);
   const [myEvents, setMyEvents] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -146,12 +142,10 @@ export default function EventsNoticesScreen({ onBack }) {
   const [adminModalVisible, setAdminModalVisible] = useState(false);
   const [editingEvent, setEditingEvent] = useState(null);
 
-  // Notices state
   const [notices, setNotices] = useState([]);
   const [selectedNotice, setSelectedNotice] = useState(null);
   const [noticeModalVisible, setNoticeModalVisible] = useState(false);
 
-  // Notice creation modal state
   const [newNoticeTitle, setNewNoticeTitle] = useState('');
   const [newNoticeContent, setNewNoticeContent] = useState('');
   const [newNoticeCategory, setNewNoticeCategory] = useState('Academic');
@@ -159,7 +153,6 @@ export default function EventsNoticesScreen({ onBack }) {
   const [createNoticeVisible, setCreateNoticeVisible] = useState(false);
   const [noticeSaving, setNoticeSaving] = useState(false);
 
-  // Fetch all events
   const fetchEvents = useCallback(async (search = '', filter = 'All') => {
     try {
       const params = {};
@@ -176,21 +169,19 @@ export default function EventsNoticesScreen({ onBack }) {
         setEvents(res.data.events);
       }
     } catch (e) {
-      // Fallback
+
     }
   }, []);
 
-  // Fetch my registered events
   const fetchMyEvents = useCallback(async () => {
     try {
       const res = await getMyRegistrationsApi();
       setMyEvents(res.data?.events || []);
     } catch (e) {
-      // Fallback
+
     }
   }, []);
 
-  // Fetch college notices
   const fetchNotices = useCallback(async (search = '') => {
     try {
       const params = {};
@@ -198,12 +189,12 @@ export default function EventsNoticesScreen({ onBack }) {
       const res = await getNoticesApi(params);
       setNotices(res.data?.notices || []);
     } catch (e) {
-      // Fallback
+
     }
   }, []);
 
   const loadData = useCallback(async () => {
-    // Only show full-screen spinner if we have no events to display
+
     if (events.length === 0) {
       setLoading(true);
     }
@@ -225,7 +216,6 @@ export default function EventsNoticesScreen({ onBack }) {
     loadData();
   };
 
-  // Instant 1-tap registration handler
   const handleRegisterEvent = async (ev) => {
     try {
       await registerForEventApi(ev._id);
@@ -243,7 +233,6 @@ export default function EventsNoticesScreen({ onBack }) {
     }
   };
 
-  // Cancel registration handler
   const handleCancelRegistration = (ev) => {
     const doCancel = async () => {
       try {
@@ -267,7 +256,6 @@ export default function EventsNoticesScreen({ onBack }) {
     }
   };
 
-  // Create notice handler for admins
   const handleCreateNotice = async () => {
     if (!newNoticeTitle.trim() || !newNoticeContent.trim()) {
       if (Platform.OS === 'web') window.alert('Title and content are required');
@@ -296,7 +284,6 @@ export default function EventsNoticesScreen({ onBack }) {
     }
   };
 
-  // If viewing single event details
   if (selectedEvent) {
     return (
       <EventDetailsScreen
@@ -322,7 +309,7 @@ export default function EventsNoticesScreen({ onBack }) {
 
   return (
     <View style={[styles.root, { backgroundColor: isDark ? '#0B0F19' : '#FFFFFF' }]}>
-      {/* Main Content Render */}
+
       {loading ? (
         <View style={styles.centerContainer}>
           <ActivityIndicator size="large" color="#16A36A" />
@@ -344,7 +331,7 @@ export default function EventsNoticesScreen({ onBack }) {
             />
           }
         >
-      {/* Top Header matching reference (media_1794716870205_ba96cb1c.jpg) */}
+
       <View style={[styles.header, { backgroundColor: isDark ? '#121927' : '#FFFFFF', borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         {onBack ? (
           <TouchableOpacity style={styles.headerIconBtn} onPress={onBack}>
@@ -384,7 +371,6 @@ export default function EventsNoticesScreen({ onBack }) {
         </View>
       </View>
 
-      {/* Mode Switcher Tabs */}
       <View style={[styles.segmentBar, { backgroundColor: isDark ? '#121927' : '#FFFFFF', borderBottomColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
         <TouchableOpacity
           style={[styles.segmentBtn, { backgroundColor: isDark ? '#1E293B' : '#F8FAFC' }, activeTab === 'events' && styles.segmentBtnActive]}
@@ -432,7 +418,6 @@ export default function EventsNoticesScreen({ onBack }) {
         </TouchableOpacity>
       </View>
 
-      {/* Search Bar matching reference rounded grey pill */}
       <View style={[styles.searchContainer, { backgroundColor: isDark ? '#0B0F19' : '#FFFFFF' }]}>
         <View style={[styles.searchBox, { backgroundColor: isDark ? '#1E293B' : '#F1F5F9' }]}>
           <Icon name="search" size={16} color="#94A3B8" style={{ marginRight: 8 }} />
@@ -454,11 +439,9 @@ export default function EventsNoticesScreen({ onBack }) {
         </View>
       </View>
 
-
-          {/* TAB 1: ALL CAMPUS EVENTS */}
           {activeTab === 'events' ? (
             <>
-              {/* Featured Societies Circles matching reference screen */}
+
               <View style={styles.clubsSection}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.clubsScroll}>
                   {FEATURED_CLUBS.map((club, idx) => (
@@ -481,7 +464,6 @@ export default function EventsNoticesScreen({ onBack }) {
                 </ScrollView>
               </View>
 
-              {/* Filter Pills matching reference screen */}
               <View style={styles.filtersSection}>
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filtersScroll}>
                   {FILTER_PILLS.map((pill) => {
@@ -505,7 +487,6 @@ export default function EventsNoticesScreen({ onBack }) {
                 </ScrollView>
               </View>
 
-              {/* Event Cards List */}
               {events.length === 0 ? (
                 <View style={[styles.emptyCard, { backgroundColor: isDark ? '#121927' : '#FFFFFF', borderColor: isDark ? '#1E293B' : '#E2E8F0' }]}>
                   <Icon name="calendar" size={36} color="#CBD5E1" />
@@ -528,7 +509,6 @@ export default function EventsNoticesScreen({ onBack }) {
             </>
           ) : null}
 
-          {/* TAB 2: MY REGISTERED EVENTS */}
           {activeTab === 'my-events' ? (
             <>
               <View style={styles.myEventsHeader}>
@@ -565,7 +545,6 @@ export default function EventsNoticesScreen({ onBack }) {
             </>
           ) : null}
 
-          {/* TAB 3: COLLEGE NOTICE BOARD */}
           {activeTab === 'notices' ? (
             <>
               <View style={styles.noticeBoardHeader}>
@@ -658,7 +637,6 @@ export default function EventsNoticesScreen({ onBack }) {
         </ScrollView>
       )}
 
-      {/* Admin Event Modal */}
       <AdminEventModal
         visible={adminModalVisible}
         onClose={() => {
@@ -672,7 +650,6 @@ export default function EventsNoticesScreen({ onBack }) {
         }}
       />
 
-      {/* Notice Details Modal */}
       <Modal
         visible={noticeModalVisible && Boolean(selectedNotice)}
         transparent
@@ -726,7 +703,6 @@ export default function EventsNoticesScreen({ onBack }) {
         </View>
       </Modal>
 
-      {/* Post Notice Modal (Admin Only) */}
       <Modal
         visible={createNoticeVisible}
         transparent
@@ -824,7 +800,7 @@ const styles = StyleSheet.create({
   brandTitle: {
     fontSize: 22,
     fontWeight: '900',
-    color: '#E11D48', // red/coral accent matching "highfive" logo
+    color: '#E11D48',
     letterSpacing: -0.5,
   },
   liveDot: {

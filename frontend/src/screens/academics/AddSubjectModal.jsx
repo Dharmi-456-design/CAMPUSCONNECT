@@ -15,14 +15,14 @@ import Icon from '../../components/common/Icon';
 import { createSubjectApi, updateSubjectApi } from '../../api/subjects.api';
 
 const COLOR_PALETTE = [
-  '#F59E0B', // Amber / Orange
-  '#EF4444', // Red
-  '#EAB308', // Yellow
-  '#84CC16', // Lime Green
-  '#10B981', // Emerald
-  '#3B82F6', // Blue
-  '#8B5CF6', // Purple
-  '#EC4899', // Pink
+  '#F59E0B',
+  '#EF4444',
+  '#EAB308',
+  '#84CC16',
+  '#10B981',
+  '#3B82F6',
+  '#8B5CF6',
+  '#EC4899',
 ];
 
 export default function AddSubjectModal({
@@ -46,7 +46,6 @@ export default function AddSubjectModal({
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
-  // Reset form when modal opens with new/null subject
   React.useEffect(() => {
     if (visible) {
       if (initialSubject) {
@@ -131,7 +130,7 @@ export default function AddSubjectModal({
     >
       <View style={styles.overlay}>
         <View style={styles.modalCard}>
-          {/* Header */}
+
           <View style={styles.headerRow}>
             <View>
               <Text style={styles.modalTitle}>
@@ -158,7 +157,7 @@ export default function AddSubjectModal({
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"
           >
-            {/* Category Toggle */}
+
             <Text style={styles.label}>SECTION</Text>
             <View style={styles.toggleRow}>
               <TouchableOpacity
@@ -195,7 +194,6 @@ export default function AddSubjectModal({
               </TouchableOpacity>
             </View>
 
-            {/* Subject Code & Name */}
             <Text style={styles.label}>SUBJECT CODE *</Text>
             <TextInput
               style={styles.input}
@@ -215,7 +213,6 @@ export default function AddSubjectModal({
               onChangeText={setName}
             />
 
-            {/* Credits & Grade */}
             <View style={styles.twoCol}>
               <View style={{ flex: 1, marginRight: 8 }}>
                 <Text style={styles.label}>CREDITS</Text>
@@ -240,7 +237,6 @@ export default function AddSubjectModal({
               </View>
             </View>
 
-            {/* Department & Instructor */}
             <View style={styles.twoCol}>
               <View style={{ flex: 1, marginRight: 8 }}>
                 <Text style={styles.label}>DEPARTMENT</Text>
@@ -264,7 +260,6 @@ export default function AddSubjectModal({
               </View>
             </View>
 
-            {/* Color Badge Palette */}
             <Text style={styles.label}>THEME COLOR BADGE</Text>
             <View style={styles.colorRow}>
               {COLOR_PALETTE.map((c) => (
@@ -285,7 +280,6 @@ export default function AddSubjectModal({
               ))}
             </View>
 
-            {/* Description */}
             <Text style={styles.label}>DESCRIPTION / SYLLABUS NOTES</Text>
             <TextInput
               style={[styles.input, styles.textArea]}
@@ -298,7 +292,6 @@ export default function AddSubjectModal({
             />
           </ScrollView>
 
-          {/* Footer Actions */}
           <View style={styles.footerRow}>
             <TouchableOpacity
               style={styles.cancelBtn}

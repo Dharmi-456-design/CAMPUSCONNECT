@@ -39,14 +39,14 @@ export default function LostFoundCard({ item, onPress, isDark: propIsDark, theme
       activeOpacity={0.85}
       onPress={onPress}
     >
-      {/* Thumbnail Matching Image 3 */}
+
       <View style={styles.imageWrapper}>
         <Image
           source={{ uri: item.imageUrl || defaultImg }}
           style={styles.image}
           resizeMode="cover"
         />
-        {/* Type pill badge */}
+
         <View
           style={[
             styles.typeBadge,
@@ -63,7 +63,6 @@ export default function LostFoundCard({ item, onPress, isDark: propIsDark, theme
         )}
       </View>
 
-      {/* Meta Content */}
       <View style={styles.cardInfo}>
         <Text
           style={[

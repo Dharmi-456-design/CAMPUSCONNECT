@@ -1,24 +1,8 @@
-
-
-// Utility to convert React Native shadow props to web-compatible boxShadow
-// Use this for cross-platform shadow support in SDK 57 (react-native-web 0.21+)
-
 import { Platform } from 'react-native';
 
-/**
- * Creates a cross-platform shadow style.
- * On native (iOS/Android): uses shadowColor, shadowOffset, shadowOpacity, shadowRadius, elevation
- * On web: uses boxShadow (the new API for react-native-web 0.21+)
- *
- * @param {string} color - CSS/hex color string e.g. '#16A36A' or '#000'
- * @param {{ width: number, height: number }} offset - shadow offset
- * @param {number} opacity - shadow opacity 0-1
- * @param {number} radius - shadow blur radius
- * @param {number} elevation - Android elevation
- */
 export function makeShadow(color, offset = { width: 0, height: 2 }, opacity = 0.2, radius = 4, elevation = 2) {
   if (Platform.OS === 'web') {
-    // Parse hex color to rgba
+
     const rgba = hexToRgba(color, opacity);
     return {
       boxShadow: `${offset.width}px ${offset.height}px ${radius * 2}px ${rgba}`,

@@ -21,7 +21,6 @@ const {
   rateNoteSchema
 } = require('../validators/note.validator');
 
-// All note routes require authenticated student
 router.use(protect);
 
 router
@@ -29,7 +28,6 @@ router
   .get(getNotes)
   .post(upload.single('file'), validate(createNoteSchema), createNote);
 
-// Quick JSON upload endpoint
 router.post('/quick-upload', quickUploadNote);
 
 router

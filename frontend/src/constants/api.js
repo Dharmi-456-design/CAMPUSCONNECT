@@ -1,8 +1,6 @@
 export const API_BASE_URL = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:5000/api';
 export const SOCKET_URL = process.env.EXPO_PUBLIC_SOCKET_URL || 'http://localhost:5000';
 
-// Configurable External Constants (as per Master Prompt)
-// Initially null / empty until real public link is provided
 export const APK_DOWNLOAD_URL = process.env.EXPO_PUBLIC_APK_DOWNLOAD_URL || null;
 export const GITHUB_REPOSITORY_URL = 'https://github.com/Dharmi-456-design/CAMPUSCONNECT.git';
 export const APP_VERSION = '1.0.0';

@@ -7,7 +7,6 @@ const ApiResponse = require('../utils/apiResponse');
 const asyncHandler = require('../utils/asyncHandler');
 const { uploadToCloudinary } = require('../middleware/upload.middleware');
 
-// Default initial notes matching the reference screenshot (media_1794714942597_29fca6f3.png)
 const DEFAULT_STARTER_NOTES = [
   {
     title: 'Yessir',
@@ -77,9 +76,6 @@ const DEFAULT_STARTER_NOTES = [
   }
 ];
 
-// @desc    Create a new private note
-// @route   POST /api/v1/notes
-// @access  Private
 const createNote = asyncHandler(async (req, res) => {
   const {
     title,
@@ -98,7 +94,6 @@ const createNote = asyncHandler(async (req, res) => {
     fileType = 'text'
   } = req.body;
 
-  // Handle uploaded file via multipart/form-data if provided
   let uploadedFileUrl = fileUrl;
   let detectedFileType = fileType;
   if (req.file) {
@@ -107,11 +102,10 @@ const createNote = asyncHandler(async (req, res) => {
       uploadedFileUrl = uploadResult.secure_url;
       detectedFileType = req.file.mimetype.includes('pdf') ? 'pdf' : 'image';
     } catch (err) {
-      // Fallback: proceed without Cloudinary
+
     }
   }
 
-  // Parse tags
   const parsedTags = Array.isArray(tags)
     ? tags.map((t) => String(t).trim()).filter(Boolean)
     : typeof tags === 'string'
@@ -121,7 +115,6 @@ const createNote = asyncHandler(async (req, res) => {
   let resolvedSubjectId = null;
   let resolvedSubjectName = subjectName ? subjectName.trim() : 'General';
 
-  // If a subject ID or code was provided, verify subject ownership
   if (subject) {
     if (mongoose.Types.ObjectId.isValid(subject)) {
       const subjectDoc = await Subject.findOne({ _id: subject, user: req.user._id });
@@ -130,7 +123,7 @@ const createNote = asyncHandler(async (req, res) => {
         resolvedSubjectName = subjectDoc.name;
       }
     } else {
-      // If code was passed instead of ObjectId
+
       const subjectDoc = await Subject.findOne({
         user: req.user._id,
         $or: [{ code: subject.toUpperCase() }, { name: subject }]
@@ -168,9 +161,6 @@ const createNote = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note created successfully', { note }, 201);
 });
 
-// @desc    Get all private notes for authenticated user with search, filter, and pagination
-// @route   GET /api/v1/notes
-// @access  Private
 const getNotes = asyncHandler(async (req, res) => {
   const {
     search,
@@ -183,7 +173,6 @@ const getNotes = asyncHandler(async (req, res) => {
     limit = 20
   } = req.query;
 
-  // Strict User Ownership: a student only accesses their own private notes
   const filter = { user: req.user._id };
 
   if (subject) {
@@ -225,7 +214,6 @@ const getNotes = asyncHandler(async (req, res) => {
 
   let total = await Note.countDocuments(filter);
 
-  // Auto-seed starter notes if brand new student account has 0 notes
   if (total === 0 && !search && !subject && !category && !tag) {
     const starterDocs = DEFAULT_STARTER_NOTES.map((n) => ({
       ...n,
@@ -264,9 +252,6 @@ const getNotes = asyncHandler(async (req, res) => {
   );
 });
 
-// @desc    Get single note by ID (user ownership verified)
-// @route   GET /api/v1/notes/:id
-// @access  Private
 const getNoteById = asyncHandler(async (req, res) => {
   const note = await Note.findById(req.params.id).populate('subject', 'name code color credits');
 
@@ -274,7 +259,6 @@ const getNoteById = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Note not found', [], 404);
   }
 
-  // Strict ownership check: ensure student only accesses their own note
   if (note.user && note.user.toString() !== req.user._id.toString()) {
     return ApiResponse.error(res, 'Access denied: You can only view your own private notes', [], 403);
   }
@@ -282,9 +266,6 @@ const getNoteById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note details retrieved successfully', { note }, 200);
 });
 
-// @desc    Update note (user ownership verified)
-// @route   PUT /api/v1/notes/:id
-// @access  Private
 const updateNote = asyncHandler(async (req, res) => {
   const note = await Note.findById(req.params.id);
 
@@ -292,7 +273,6 @@ const updateNote = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Note not found', [], 404);
   }
 
-  // Strict ownership check
   if (note.user && note.user.toString() !== req.user._id.toString()) {
     return ApiResponse.error(res, 'Access denied: You can only modify your own private notes', [], 403);
   }
@@ -358,9 +338,6 @@ const updateNote = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note updated successfully', { note: populatedNote }, 200);
 });
 
-// @desc    Delete note (user ownership verified)
-// @route   DELETE /api/v1/notes/:id
-// @access  Private
 const deleteNote = asyncHandler(async (req, res) => {
   const note = await Note.findById(req.params.id);
 
@@ -368,7 +345,6 @@ const deleteNote = asyncHandler(async (req, res) => {
     return ApiResponse.error(res, 'Note not found', [], 404);
   }
 
-  // Strict ownership check
   if (note.user && note.user.toString() !== req.user._id.toString()) {
     return ApiResponse.error(res, 'Access denied: You can only delete your own private notes', [], 403);
   }
@@ -378,9 +354,6 @@ const deleteNote = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note deleted successfully', { deletedId: note._id }, 200);
 });
 
-// @desc    Quick JSON-based note upload (fileUrl as string)
-// @route   POST /api/notes/quick-upload
-// @access  Private
 const quickUploadNote = asyncHandler(async (req, res) => {
   const { title, description, subject, branch, semester, tags, fileUrl, fileType } = req.body;
 
@@ -414,9 +387,6 @@ const quickUploadNote = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note uploaded successfully', { note }, 201);
 });
 
-// @desc    Admin approve or reject note
-// @route   PATCH /api/notes/:id/approve
-// @access  Private/Admin
 const approveNote = asyncHandler(async (req, res) => {
   const { status } = req.body;
   if (!['approved', 'rejected'].includes(status)) {
@@ -431,9 +401,6 @@ const approveNote = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, `Note ${status} successfully`, { note }, 200);
 });
 
-// @desc    Toggle bookmark for a note
-// @route   POST /api/notes/:id/bookmark
-// @access  Private
 const toggleBookmark = asyncHandler(async (req, res) => {
   const noteId = req.params.id;
   const existingBookmark = await Bookmark.findOne({ user: req.user._id, note: noteId });
@@ -447,9 +414,6 @@ const toggleBookmark = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Note bookmarked', { isBookmarked: true }, 200);
 });
 
-// @desc    Rate a note
-// @route   POST /api/notes/:id/rate
-// @access  Private
 const rateNote = asyncHandler(async (req, res) => {
   const { score } = req.body;
   const noteId = req.params.id;

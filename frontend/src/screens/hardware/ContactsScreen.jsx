@@ -66,7 +66,7 @@ export default function ContactsScreen({ onBack, onSelectContact }) {
 
   return (
     <View style={[styles.root, { backgroundColor: C.bg }]}>
-      {/* Top Header */}
+
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         {onBack ? (
           <TouchableOpacity onPress={onBack} style={styles.backBtn} activeOpacity={0.8}>
@@ -85,7 +85,7 @@ export default function ContactsScreen({ onBack, onSelectContact }) {
       </View>
 
       <View style={styles.content}>
-        {/* Search */}
+
         <View style={[styles.searchBox, { backgroundColor: C.bgInput, borderColor: C.border }]}>
           <Icon name="search" size={16} color={C.textDim} style={{ marginRight: 8 }} />
           <TextInput
@@ -97,7 +97,6 @@ export default function ContactsScreen({ onBack, onSelectContact }) {
           />
         </View>
 
-        {/* Contacts List */}
         <FlatList
           data={filteredContacts}
           keyExtractor={(item) => item.id}
@@ -126,7 +125,6 @@ export default function ContactsScreen({ onBack, onSelectContact }) {
         />
       </View>
 
-      {/* Add Modal */}
       <Modal visible={modalVisible} animationType="slide" transparent>
         <View style={[styles.modalBg, { backgroundColor: 'rgba(0,0,0,0.55)' }]}>
           <View style={[styles.modalCard, { backgroundColor: C.bgCard, borderColor: C.border }]}>

@@ -26,7 +26,6 @@ export default function PostDetailsModal({
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  // New comment
   const [commentText, setCommentText] = useState('');
   const [submittingComment, setSubmittingComment] = useState(false);
 
@@ -103,7 +102,7 @@ export default function PostDetailsModal({
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={styles.sheetContainer}>
-          {/* Top Bar */}
+
           <View style={styles.topBar}>
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <Icon name="x" size={20} color="#0F172A" />
@@ -127,7 +126,7 @@ export default function PostDetailsModal({
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.scrollBody}
             >
-              {/* Author Row */}
+
               <View style={styles.authorRow}>
                 <View style={[styles.avatar, { backgroundColor: '#16A36A' }]}>
                   <Text style={styles.avatarText}>
@@ -148,7 +147,6 @@ export default function PostDetailsModal({
                 </View>
               </View>
 
-              {/* Subject & Category Pills */}
               <View style={styles.badgesRow}>
                 {postData.subject ? (
                   <View style={styles.subjectBadge}>
@@ -167,13 +165,11 @@ export default function PostDetailsModal({
                 )}
               </View>
 
-              {/* Title & Body */}
               <Text style={styles.postTitle}>{postData.title}</Text>
               <Text style={styles.postContent}>{postData.content}</Text>
 
               <View style={styles.divider} />
 
-              {/* Comments Section */}
               <View style={styles.commentsHeader}>
                 <Icon name="message-square" size={16} color="#0F172A" />
                 <Text style={styles.commentsTitle}>
@@ -224,7 +220,6 @@ export default function PostDetailsModal({
             </View>
           )}
 
-          {/* Bottom Add Comment Bar */}
           <View style={styles.commentInputBar}>
             <TextInput
               style={styles.commentInput}

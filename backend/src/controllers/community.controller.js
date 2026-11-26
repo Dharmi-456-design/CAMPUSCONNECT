@@ -3,7 +3,6 @@ const Comment = require('../models/Comment');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiResponse = require('../utils/apiResponse');
 
-// Seed sample starter community posts if empty
 const seedStarterCommunityData = async (userId) => {
   const count = await CommunityPost.countDocuments();
   if (count > 0) return;
@@ -91,7 +90,7 @@ const seedStarterCommunityData = async (userId) => {
 
   try {
     const created = await CommunityPost.insertMany(starterPosts);
-    // Add sample comments to first post
+
     if (created && created[0]) {
       await Comment.create([
         {
@@ -110,15 +109,10 @@ const seedStarterCommunityData = async (userId) => {
       ]);
     }
   } catch (err) {
-    // ignore
+
   }
 };
 
-/**
- * @desc    Create new community post
- * @route   POST /api/v1/community/posts
- * @access  Private
- */
 const createPost = asyncHandler(async (req, res) => {
   const { title, content, category, subject, helpType, tags, imageUrl } = req.body;
 
@@ -141,11 +135,6 @@ const createPost = asyncHandler(async (req, res) => {
   return ApiResponse.created(res, 'Post created successfully', populated);
 });
 
-/**
- * @desc    Get all community posts with search, category, subject filter, and pagination
- * @route   GET /api/v1/community/posts
- * @access  Private / Public
- */
 const getPosts = asyncHandler(async (req, res) => {
   if (req.user) {
     await seedStarterCommunityData(req.user._id);
@@ -200,11 +189,6 @@ const getPosts = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @desc    Get single community post by ID with comments
- * @route   GET /api/v1/community/posts/:id
- * @access  Private / Public
- */
 const getPostById = asyncHandler(async (req, res) => {
   const post = await CommunityPost.findById(req.params.id).populate(
     'author',
@@ -225,11 +209,6 @@ const getPostById = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @desc    Update community post (Author only)
- * @route   PUT /api/v1/community/posts/:id
- * @access  Private
- */
 const updatePost = asyncHandler(async (req, res) => {
   const post = await CommunityPost.findById(req.params.id);
 
@@ -252,11 +231,6 @@ const updatePost = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Post updated successfully', updated);
 });
 
-/**
- * @desc    Delete community post (Author only)
- * @route   DELETE /api/v1/community/posts/:id
- * @access  Private
- */
 const deletePost = asyncHandler(async (req, res) => {
   const post = await CommunityPost.findById(req.params.id);
 
@@ -271,18 +245,12 @@ const deletePost = asyncHandler(async (req, res) => {
     return ApiResponse.forbidden(res, 'You are not authorized to delete this post');
   }
 
-  // Delete all linked comments
   await Comment.deleteMany({ post: post._id });
   await CommunityPost.findByIdAndDelete(req.params.id);
 
   return ApiResponse.success(res, 'Post and associated comments deleted successfully', null);
 });
 
-/**
- * @desc    Add comment to community post
- * @route   POST /api/v1/community/posts/:id/comments
- * @access  Private
- */
 const addComment = asyncHandler(async (req, res) => {
   const post = await CommunityPost.findById(req.params.id);
 
@@ -298,7 +266,6 @@ const addComment = asyncHandler(async (req, res) => {
     content: content.trim(),
   });
 
-  // Increment comment count on post
   await CommunityPost.findByIdAndUpdate(post._id, {
     $inc: { commentCount: 1 },
   });
@@ -311,11 +278,6 @@ const addComment = asyncHandler(async (req, res) => {
   return ApiResponse.created(res, 'Comment posted successfully', populated);
 });
 
-/**
- * @desc    Get comments for a community post
- * @route   GET /api/v1/community/posts/:id/comments
- * @access  Private / Public
- */
 const getComments = asyncHandler(async (req, res) => {
   const post = await CommunityPost.findById(req.params.id);
 

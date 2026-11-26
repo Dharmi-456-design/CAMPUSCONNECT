@@ -2,7 +2,6 @@ const LostFoundItem = require('../models/LostFoundItem');
 const asyncHandler = require('../utils/asyncHandler');
 const ApiResponse = require('../utils/apiResponse');
 
-// Helper to sanitize contact info based on user's privacy choices
 const applyPrivacyFilter = (item, currentUserId, currentUserRole) => {
   const doc = item.toObject ? item.toObject() : { ...item };
   if (doc.contactInfo) {
@@ -25,7 +24,6 @@ const applyPrivacyFilter = (item, currentUserId, currentUserRole) => {
   return doc;
 };
 
-// Seed sample starter items when database is empty
 const seedStarterLostFoundItems = async (userId) => {
   const count = await LostFoundItem.countDocuments();
   if (count > 0) return;
@@ -105,15 +103,10 @@ const seedStarterLostFoundItems = async (userId) => {
   try {
     await LostFoundItem.insertMany(starterItems);
   } catch (err) {
-    // ignore
+
   }
 };
 
-/**
- * @desc    Create a new lost or found item
- * @route   POST /api/v1/lost-found
- * @access  Private
- */
 const createLostFoundItem = asyncHandler(async (req, res) => {
   const {
     type,
@@ -149,16 +142,10 @@ const createLostFoundItem = asyncHandler(async (req, res) => {
   return ApiResponse.created(res, 'Lost & Found item reported successfully', item);
 });
 
-/**
- * @desc    Get all lost and found items with search, filter, and pagination
- * @route   GET /api/v1/lost-found
- * @access  Public / Protected
- */
 const getLostFoundItems = asyncHandler(async (req, res) => {
   const currentUserId = req.user ? req.user._id : null;
   const currentUserRole = req.user ? req.user.role : null;
 
-  // Auto-seed if empty
   if (currentUserId) {
     await seedStarterLostFoundItems(currentUserId);
   }
@@ -215,11 +202,6 @@ const getLostFoundItems = asyncHandler(async (req, res) => {
   });
 });
 
-/**
- * @desc    Get single lost & found item by ID
- * @route   GET /api/v1/lost-found/:id
- * @access  Public / Protected
- */
 const getLostFoundItemById = asyncHandler(async (req, res) => {
   const currentUserId = req.user ? req.user._id : null;
   const currentUserRole = req.user ? req.user.role : null;
@@ -237,11 +219,6 @@ const getLostFoundItemById = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Item retrieved successfully', sanitized);
 });
 
-/**
- * @desc    Update lost & found item (Owner only)
- * @route   PUT /api/v1/lost-found/:id
- * @access  Private
- */
 const updateLostFoundItem = asyncHandler(async (req, res) => {
   const item = await LostFoundItem.findById(req.params.id);
 
@@ -272,11 +249,6 @@ const updateLostFoundItem = asyncHandler(async (req, res) => {
   return ApiResponse.success(res, 'Item updated successfully', updatedItem);
 });
 
-/**
- * @desc    Delete lost & found item (Owner only)
- * @route   DELETE /api/v1/lost-found/:id
- * @access  Private
- */
 const deleteLostFoundItem = asyncHandler(async (req, res) => {
   const item = await LostFoundItem.findById(req.params.id);
 
