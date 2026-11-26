@@ -173,7 +173,6 @@ export default function HomeScreen({ onNavigateTab }) {
           </View>
         </View>
 
-        {/* 6 Circular Class Checkmark Pills */}
         <View style={styles.classPillsRow}>
           {[1, 2, 3, 4, 5, 6].map((num) => {
             const isDone = completedClasses.includes(num);
@@ -198,9 +197,6 @@ export default function HomeScreen({ onNavigateTab }) {
         </View>
       </View>
 
-      {/* ======================================================== */}
-      {/* 4. SEGMENTED FILTER PILLS (Upcoming / Syllabus / Routine) */}
-      {/* ======================================================== */}
       <View style={styles.segmentContainer}>
         <TouchableOpacity
           style={[
@@ -254,9 +250,6 @@ export default function HomeScreen({ onNavigateTab }) {
         </TouchableOpacity>
       </View>
 
-      {/* ======================================================== */}
-      {/* 5. ACTIVE CLASS CARD (Screenshot 4)                      */}
-      {/* ======================================================== */}
       {activeSegment !== 'syllabus' && (
         <View style={styles.activeClassCard}>
           <View style={styles.classTimeRow}>
@@ -281,9 +274,6 @@ export default function HomeScreen({ onNavigateTab }) {
         </View>
       )}
 
-      {/* ======================================================== */}
-      {/* 6. ALMA ATA 8-SERVICE GRID (Screenshot 2)                */}
-      {/* ======================================================== */}
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
           Layanan Akademik
@@ -311,9 +301,6 @@ export default function HomeScreen({ onNavigateTab }) {
         ))}
       </View>
 
-      {/* ======================================================== */}
-      {/* 7. AKBOR CONNECTED SYLLABUS OVERVIEW (Screenshot 4)      */}
-      {/* ======================================================== */}
       <View style={styles.sectionHeader}>
         <View style={styles.syllabusOverviewBadge}>
           <Text style={styles.syllabusOverviewText}>Syllabus overview</Text>
@@ -331,7 +318,7 @@ export default function HomeScreen({ onNavigateTab }) {
 
           return (
             <View key={item.id} style={styles.syllabusRow}>
-              {/* Vertical Timeline Indicator */}
+
               <View style={styles.timelineCol}>
                 <View
                   style={[
@@ -350,7 +337,6 @@ export default function HomeScreen({ onNavigateTab }) {
                 )}
               </View>
 
-              {/* Chapter Information */}
               <TouchableOpacity
                 style={styles.chapterContent}
                 onPress={() => onNavigateTab?.('academics')}
@@ -371,9 +357,6 @@ export default function HomeScreen({ onNavigateTab }) {
         })}
       </View>
 
-      {/* ======================================================== */}
-      {/* 8. ALMA ATA BERITA TERBARU / RECENT NOTICES (Screenshot 2)*/}
-      {/* ======================================================== */}
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
           Berita Terbaru
@@ -408,7 +391,6 @@ export default function HomeScreen({ onNavigateTab }) {
         ))}
       </View>
 
-      {/* MODAL POPUPS FOR QUICK ACTIONS */}
       {modalType && (
         <Modal visible={true} transparent={true} animationType="fade">
           <View style={styles.modalOverlay}>
@@ -492,7 +474,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
 
-  /* 1. Top Greeting */
   topGreetingBar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -563,7 +544,6 @@ const styles = StyleSheet.create({
     right: 9,
   },
 
-  /* 2. Alma Ata Card */
   almaAtaCard: {
     borderRadius: 18,
     borderWidth: 1,
@@ -625,7 +605,6 @@ const styles = StyleSheet.create({
     height: 28,
   },
 
-  /* 3. Akbor Dark Banner */
   darkBanner: {
     backgroundColor: '#172B4D',
     borderRadius: 18,
@@ -683,7 +662,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 
-  /* 4. Segment Pills */
   segmentContainer: {
     flexDirection: 'row',
     gap: 8,
@@ -710,7 +688,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 
-  /* 5. Active Class Card */
   activeClassCard: {
     backgroundColor: '#172B4D',
     borderRadius: 16,
@@ -761,7 +738,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
   },
 
-  /* Section Header */
   sectionHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -780,7 +756,6 @@ const styles = StyleSheet.create({
     color: '#16A36A',
   },
 
-  /* 6. Service Grid */
   serviceGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -806,7 +781,6 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
 
-  /* 7. Syllabus Overview */
   syllabusOverviewBadge: {
     backgroundColor: '#DCFCE7',
     paddingHorizontal: 12,
@@ -873,7 +847,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 
-  /* 8. Recent Notices */
   noticesList: {
     gap: 12,
     marginBottom: 20,
@@ -913,7 +886,6 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
   },
 
-  /* Modal */
   modalOverlay: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.5)',

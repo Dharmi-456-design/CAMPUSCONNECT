@@ -345,12 +345,9 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
             </View>
           )}
 
-          {/* =================================================== */}
-          {/* SCREEN 3: SIGNUP SCREEN (Screenshot 3 Right)        */}
-          {/* =================================================== */}
           {mode === 'signup' && (
             <View style={styles.contentColumn}>
-              {/* Back Arrow */}
+
               <TouchableOpacity
                 style={styles.backButton}
                 onPress={() => switchMode('welcome')}
@@ -369,7 +366,7 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
               ) : null}
 
               <View style={styles.formContainer}>
-                {/* Name Input */}
+
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Name</Text>
                   <TextInput
@@ -381,7 +378,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   />
                 </View>
 
-                {/* Username / Roll Number */}
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Username / Roll No</Text>
                   <TextInput
@@ -393,7 +389,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   />
                 </View>
 
-                {/* Email Input */}
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Email</Text>
                   <TextInput
@@ -407,7 +402,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   />
                 </View>
 
-                {/* Password Input */}
                 <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Password</Text>
                   <View style={styles.passwordRow}>
@@ -432,7 +426,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   </View>
                 </View>
 
-                {/* Green Signup Button */}
                 <TouchableOpacity
                   style={styles.greenBtn}
                   onPress={handleSignup}
@@ -446,7 +439,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   )}
                 </TouchableOpacity>
 
-                {/* Demo Login */}
                 <TouchableOpacity
                   style={styles.demoLinkBtn}
                   onPress={handleQuickDemo}
@@ -455,7 +447,6 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
                   <Text style={styles.demoLinkText}>⚡ Quick Demo Sign In</Text>
                 </TouchableOpacity>
 
-                {/* Switch to Login */}
                 <View style={styles.switchModeRow}>
                   <Text style={styles.switchModeText}>Already have an account? </Text>
                   <TouchableOpacity onPress={() => switchMode('login')}>
