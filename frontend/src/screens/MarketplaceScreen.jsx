@@ -101,7 +101,7 @@ const INITIAL_ITEMS = [
   },
 ];
 
-export default function MarketplaceScreen() {
+const MarketplaceScreen = () => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
   const { width } = useWindowDimensions();
@@ -476,7 +476,7 @@ export default function MarketplaceScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { padding: 18, paddingBottom: 40 },
 
@@ -853,3 +853,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+
+export default MarketplaceScreen;

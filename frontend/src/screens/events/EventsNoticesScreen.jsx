@@ -123,7 +123,7 @@ const STARTER_CAMPUS_EVENTS = [
   },
 ];
 
-export default function EventsNoticesScreen({ onBack }) {
+const EventsNoticesScreen = ({ onBack }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { user } = useAuthStore();
@@ -772,7 +772,7 @@ export default function EventsNoticesScreen({ onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: {
     flex: 1,
   },
@@ -1259,3 +1259,6 @@ const styles = StyleSheet.create({
     color: '#FFFFFF',
   },
 });
+
+
+export default EventsNoticesScreen;

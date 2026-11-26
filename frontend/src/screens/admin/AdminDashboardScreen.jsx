@@ -8,7 +8,7 @@ import Loader from '../../components/Loader';
 import Icon from '../../components/common/Icon';
 import { getAdminAnalyticsApi, getAdminReportsApi, updateReportStatusApi } from '../../api/admin.api';
 
-export default function AdminDashboardScreen() {
+const AdminDashboardScreen = () => {
   const { theme: C } = useTheme();
 
   const [analytics, setAnalytics] = useState(null);
@@ -133,7 +133,7 @@ export default function AdminDashboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
     paddingHorizontal: 16,
@@ -157,3 +157,6 @@ const styles = StyleSheet.create({
   actionRow: { flexDirection: 'row' },
   cleanQueueText: { textAlign: 'center', fontWeight: '600', fontSize: 14 }
 });
+
+
+export default AdminDashboardScreen;

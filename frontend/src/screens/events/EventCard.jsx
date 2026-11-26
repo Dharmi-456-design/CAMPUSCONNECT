@@ -173,7 +173,7 @@ export default function EventCard({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   card: {
     borderRadius: 22,
     marginBottom: 20,

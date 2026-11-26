@@ -11,7 +11,7 @@ import {
 import { useTheme } from '../../context/ThemeContext';
 import Icon from '../../components/common/Icon';
 
-export default function SettingsScreen({ onNavigateTab, onBack }) {
+const SettingsScreen = ({ onNavigateTab, onBack }) => {
   const { theme, isDark, toggleTheme } = useTheme();
 
   return (
@@ -267,7 +267,7 @@ export default function SettingsScreen({ onNavigateTab, onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -397,3 +397,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
+
+
+export default SettingsScreen;

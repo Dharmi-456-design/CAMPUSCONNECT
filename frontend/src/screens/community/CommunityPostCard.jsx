@@ -158,7 +158,7 @@ export default function CommunityPostCard({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   card: {
     borderRadius: 16,
     borderWidth: 1,

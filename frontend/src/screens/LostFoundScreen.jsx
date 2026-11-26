@@ -76,7 +76,7 @@ const STARTER_ITEMS = [
   },
 ];
 
-export default function LostFoundScreen({ onBack }) {
+const LostFoundScreen = ({ onBack }) => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
 
@@ -394,7 +394,7 @@ export default function LostFoundScreen({ onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -607,3 +607,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
+
+
+export default LostFoundScreen;

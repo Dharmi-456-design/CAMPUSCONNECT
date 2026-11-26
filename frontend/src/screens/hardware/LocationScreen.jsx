@@ -14,7 +14,7 @@ import GlassCard from '../../components/GlassCard';
 import Badge from '../../components/Badge';
 import Button from '../../components/Button';
 
-export default function LocationScreen({ onBack, onSelectLocation }) {
+const LocationScreen = ({ onBack, onSelectLocation }) => {
   const { theme: C } = useTheme();
 
   const [coords, setCoords] = useState({
@@ -167,7 +167,7 @@ export default function LocationScreen({ onBack, onSelectLocation }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
     flexDirection: 'row',
@@ -209,3 +209,6 @@ const styles = StyleSheet.create({
   lmName: { fontSize: 14, fontWeight: '600', marginBottom: 2 },
   lmCategory: { fontSize: 12 }
 });
+
+
+export default LocationScreen;

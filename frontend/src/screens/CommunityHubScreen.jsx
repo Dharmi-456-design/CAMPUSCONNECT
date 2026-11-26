@@ -11,7 +11,7 @@ import Icon from '../components/common/Icon';
 import CommunityFeedScreen from './community/CommunityFeedScreen';
 import LostFoundScreen from './LostFoundScreen';
 
-export default function CommunityHubScreen({ initialTab = 'community', onNavigateTab }) {
+const CommunityHubScreen = ({ initialTab = 'community', onNavigateTab }) => {
   const { theme, isDark } = useTheme();
   const [activeModule, setActiveModule] = useState(initialTab);
 
@@ -99,7 +99,7 @@ export default function CommunityHubScreen({ initialTab = 'community', onNavigat
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -141,3 +141,6 @@ const styles = StyleSheet.create({
     flex: 1,
   },
 });
+
+
+export default CommunityHubScreen;

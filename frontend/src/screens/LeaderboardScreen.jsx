@@ -78,7 +78,7 @@ const MONTHLY_REWARDS = [
   { rank: '🥉 Rank 4 - 10', prize: '200 Bonus Campus Credits + CampusOne Official Merch Badge' },
 ];
 
-export default function LeaderboardScreen() {
+const LeaderboardScreen = () => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
   const { width } = useWindowDimensions();
@@ -282,7 +282,7 @@ export default function LeaderboardScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollInner: { padding: 22, paddingBottom: 40 },
 
@@ -412,3 +412,6 @@ const styles = StyleSheet.create({
   rewardRank: { fontSize: 12.5, fontWeight: '800', marginBottom: 2 },
   rewardPrize: { fontSize: 11.5, lineHeight: 16 },
 });
+
+
+export default LeaderboardScreen;

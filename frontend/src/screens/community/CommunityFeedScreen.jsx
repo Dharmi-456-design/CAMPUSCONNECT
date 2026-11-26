@@ -102,7 +102,7 @@ const STARTER_POSTS = [
   },
 ];
 
-export default function CommunityFeedScreen({ onNavigateTab }) {
+const CommunityFeedScreen = ({ onNavigateTab }) => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
 
@@ -393,7 +393,7 @@ export default function CommunityFeedScreen({ onNavigateTab }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -557,3 +557,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
 });
+
+
+export default CommunityFeedScreen;

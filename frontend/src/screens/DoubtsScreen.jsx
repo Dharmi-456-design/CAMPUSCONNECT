@@ -91,7 +91,7 @@ const POPULAR_SUBJECTS = [
   { name: 'Physical Pharmaceutics', count: '06 Questions' },
 ];
 
-export default function DoubtsScreen() {
+const DoubtsScreen = () => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
   const { width } = useWindowDimensions();
@@ -461,7 +461,7 @@ export default function DoubtsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   scroll: { flex: 1 },
   content: { padding: 22, paddingBottom: 40 },
 
@@ -567,3 +567,6 @@ const styles = StyleSheet.create({
   confirmBtn: { flex: 2, backgroundColor: '#06B6D4', paddingVertical: 10, borderRadius: 9, alignItems: 'center' },
   confirmBtnText: { color: '#FFF', fontSize: 13, fontWeight: '700' },
 });
+
+
+export default DoubtsScreen;

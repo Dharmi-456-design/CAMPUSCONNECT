@@ -362,7 +362,7 @@ export default function NotesScreen({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: {
     flex: 1,
   },

@@ -13,7 +13,7 @@ import Icon from '../../components/common/Icon';
 
 const GITHUB_REPO_URL = 'https://github.com/Dharmi-456-design/CAMPUSCONNECT';
 
-export default function AboutScreen({ onNavigateTab, onBack }) {
+const AboutScreen = ({ onNavigateTab, onBack }) => {
   const { theme, isDark } = useTheme();
 
   const handleOpenGitHub = () => {
@@ -181,7 +181,7 @@ export default function AboutScreen({ onNavigateTab, onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -325,3 +325,6 @@ const styles = StyleSheet.create({
     color: '#94A3B8',
   },
 });
+
+
+export default AboutScreen;

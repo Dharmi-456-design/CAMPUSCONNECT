@@ -3,7 +3,7 @@ import { StyleSheet, Text, View, FlatList, TextInput, TouchableOpacity } from "r
 import { useAuthStore } from "../store/authStore";
 import { useTheme } from "../context/ThemeContext";
 
-export default function ChatScreen() {
+const ChatScreen = () => {
     const user = useAuthStore((state) => state.user);
     const { theme, isDark } = useTheme();
 
@@ -86,7 +86,7 @@ export default function ChatScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
@@ -143,3 +143,6 @@ const styles = StyleSheet.create({
         fontSize: 14,
     },
 });
+
+
+export default ChatScreen;

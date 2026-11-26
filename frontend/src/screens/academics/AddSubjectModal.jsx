@@ -325,7 +325,7 @@ export default function AddSubjectModal({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.55)',

@@ -18,7 +18,7 @@ import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../context/ThemeContext';
 import Icon from '../../components/common/Icon';
 
-function CampusOneLogo({ size = 56 }) {
+const CampusOneLogo = ({ size = 56 }) => {
   return (
     <View style={styles.logoContainer}>
       <Svg width={size} height={size} viewBox="0 0 64 64" fill="none">
@@ -51,9 +51,9 @@ function CampusOneLogo({ size = 56 }) {
       <Text style={styles.brandTagline}>STUDENT LIFE SUPER APP</Text>
     </View>
   );
-}
+};
 
-function CollaborationIllustration() {
+const CollaborationIllustration = () => {
   return (
     <View style={styles.illustrationWrapper}>
       <Svg width={240} height={170} viewBox="0 0 240 170" fill="none">
@@ -93,9 +93,9 @@ function CollaborationIllustration() {
       </Svg>
     </View>
   );
-}
+};
 
-export default function SplitAuthScreen({ initialMode = 'welcome' }) {
+const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
   const setAuth = useAuthStore((state) => state.setAuth);
   const { theme } = useTheme();
   const { width } = useWindowDimensions();
@@ -460,9 +460,9 @@ export default function SplitAuthScreen({ initialMode = 'welcome' }) {
       </ScrollView>
     </SafeAreaView>
   );
-}
+};
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
@@ -709,3 +709,6 @@ const styles = StyleSheet.create({
     color: '#16A36A',
   },
 });
+
+
+export default SplitAuthScreen;

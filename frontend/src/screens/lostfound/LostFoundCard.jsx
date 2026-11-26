@@ -9,7 +9,7 @@ import {
 import Icon from '../../components/common/Icon';
 import { useTheme } from '../../context/ThemeContext';
 
-export default function LostFoundCard({ item, onPress, isDark: propIsDark, theme: propTheme }) {
+const LostFoundCard = ({ item, onPress, isDark: propIsDark, theme: propTheme }) => {
   const { isDark: contextIsDark, theme: contextTheme } = useTheme();
   const isDark = propIsDark !== undefined ? propIsDark : contextIsDark;
   const theme = propTheme || contextTheme;
@@ -111,7 +111,7 @@ export default function LostFoundCard({ item, onPress, isDark: propIsDark, theme
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   gridCard: {
     flex: 1,
     margin: 6,
@@ -205,3 +205,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
 });
+
+
+export default LostFoundCard;

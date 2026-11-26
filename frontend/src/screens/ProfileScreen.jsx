@@ -15,7 +15,7 @@ import ManageAccountModal from './profile/ManageAccountModal';
 import ChangePasswordModal from './profile/ChangePasswordModal';
 import ProfileSettingsModal from './profile/ProfileSettingsModal';
 
-export default function ProfileScreen({ onNavigateTab }) {
+const ProfileScreen = ({ onNavigateTab }) => {
   const { theme, isDark, toggleTheme } = useTheme();
   const { user, setAuth, updateUser, logout } = useAuthStore();
 
@@ -353,7 +353,7 @@ export default function ProfileScreen({ onNavigateTab }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -611,3 +611,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+
+export default ProfileScreen;

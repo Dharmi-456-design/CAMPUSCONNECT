@@ -10,7 +10,7 @@ import {
 import { useTheme } from "../../context/ThemeContext";
 import Icon from "../../components/common/Icon";
 
-export default function CameraScreen({ onBack, onSavePhoto }) {
+const CameraScreen = ({ onBack, onSavePhoto }) => {
   const { theme: C, isDark } = useTheme();
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -192,7 +192,7 @@ export default function CameraScreen({ onBack, onSavePhoto }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: { flex: 1 },
   header: {
     flexDirection: "row",
@@ -308,3 +308,6 @@ const styles = StyleSheet.create({
   },
   btnText: { color: "#FFF", fontSize: 14, fontWeight: "700" },
 });
+
+
+export default CameraScreen;

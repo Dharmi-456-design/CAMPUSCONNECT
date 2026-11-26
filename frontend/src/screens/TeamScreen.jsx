@@ -64,7 +64,7 @@ const DEFAULT_POSTS = [
   },
 ];
 
-export default function TeamScreen() {
+const TeamScreen = () => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
 
@@ -564,7 +564,7 @@ export default function TeamScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   scroll: { flex: 1 },
   scrollInner: { padding: 22, paddingBottom: 40 },
 
@@ -809,3 +809,6 @@ const styles = StyleSheet.create({
   },
   confirmApplyText: { color: '#0c0f10', fontSize: 13, fontWeight: '700' },
 });
+
+
+export default TeamScreen;

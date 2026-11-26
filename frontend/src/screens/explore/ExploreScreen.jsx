@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View, ScrollView, TextInput, TouchableOpacity } from "react-native";
 import { useTheme } from "../../context/ThemeContext";
 
-export default function ExploreScreen({ onNavigateTab }) {
+const ExploreScreen = ({ onNavigateTab }) => {
     const { theme, isDark } = useTheme();
     const [searchTerm, setSearchTerm] = useState("");
 
@@ -59,7 +59,7 @@ export default function ExploreScreen({ onNavigateTab }) {
     );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
@@ -110,3 +110,6 @@ const styles = StyleSheet.create({
         fontWeight: "bold",
     },
 });
+
+
+export default ExploreScreen;

@@ -12,7 +12,7 @@ import SubjectDetailsScreen from './academics/SubjectDetailsScreen';
 import Icon from '../components/common/Icon';
 import { useTheme } from '../context/ThemeContext';
 
-export default function AcademicsScreen({ onNavigateTab }) {
+const AcademicsScreen = ({ onNavigateTab }) => {
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
   const { isDark } = useTheme();
@@ -200,7 +200,7 @@ export default function AcademicsScreen({ onNavigateTab }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#F8FAFC',
@@ -346,3 +346,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
 });
+
+
+export default AcademicsScreen;

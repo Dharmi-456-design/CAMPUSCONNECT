@@ -15,7 +15,7 @@ import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
 import Icon from '../components/common/Icon';
 
-export default function HomeScreen({ onNavigateTab }) {
+const HomeScreen = ({ onNavigateTab }) => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
   const { width } = useWindowDimensions();
@@ -458,7 +458,7 @@ export default function HomeScreen({ onNavigateTab }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -942,3 +942,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+
+export default HomeScreen;

@@ -524,7 +524,7 @@ export default function SubjectListScreen({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: '#F3F4F6',

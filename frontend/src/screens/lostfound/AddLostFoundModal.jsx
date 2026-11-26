@@ -26,7 +26,7 @@ const CATEGORIES = [
   'Other',
 ];
 
-export default function AddLostFoundModal({ visible, currentUser, onClose, onItemCreated }) {
+const AddLostFoundModal = ({ visible, currentUser, onClose, onItemCreated }) => {
   const [type, setType] = useState('FOUND');
   const [title, setTitle] = useState('');
   const [category, setCategory] = useState('Wallets & Bags');
@@ -288,7 +288,7 @@ export default function AddLostFoundModal({ visible, currentUser, onClose, onIte
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   overlay: {
     flex: 1,
     backgroundColor: 'rgba(15, 23, 42, 0.6)',
@@ -473,3 +473,6 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
 });
+
+
+export default AddLostFoundModal;

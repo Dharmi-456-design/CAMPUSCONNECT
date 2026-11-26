@@ -14,7 +14,7 @@ import { useTheme } from '../../context/ThemeContext';
 import Icon from '../../components/common/Icon';
 import APP_CONFIG from '../../constants/config';
 
-export default function ApkDownloadScreen({ onBack }) {
+const ApkDownloadScreen = ({ onBack }) => {
   const { theme, isDark } = useTheme();
   const [downloading, setDownloading] = useState(false);
 
@@ -231,7 +231,7 @@ export default function ApkDownloadScreen({ onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   container: {
     flex: 1,
   },
@@ -397,3 +397,6 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
 });
+
+
+export default ApkDownloadScreen;

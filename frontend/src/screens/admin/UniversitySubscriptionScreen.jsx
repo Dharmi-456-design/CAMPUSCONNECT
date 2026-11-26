@@ -15,7 +15,7 @@ import Button from '../../components/Button';
 import Input from '../../components/Input';
 import Icon from '../../components/common/Icon';
 
-export default function UniversitySubscriptionScreen({ onBack }) {
+const UniversitySubscriptionScreen = ({ onBack }) => {
   const { theme: C } = useTheme();
 
   const [selectedPlan, setSelectedPlan] = useState('pro');
@@ -219,7 +219,7 @@ export default function UniversitySubscriptionScreen({ onBack }) {
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
     flexDirection: 'row',
@@ -259,3 +259,6 @@ const styles = StyleSheet.create({
   modalTitle: { fontSize: 18, fontWeight: '700' },
   modalActions: { flexDirection: 'row', marginTop: 8, marginBottom: 20 }
 });
+
+
+export default UniversitySubscriptionScreen;

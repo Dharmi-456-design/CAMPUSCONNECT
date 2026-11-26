@@ -338,7 +338,7 @@ export default function NoteEditorScreen({
   );
 }
 
-const styles = StyleSheet.create({
+export const styles = StyleSheet.create({
   root: {
     flex: 1,
   },
