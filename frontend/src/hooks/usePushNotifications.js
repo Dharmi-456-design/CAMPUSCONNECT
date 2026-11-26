@@ -15,7 +15,7 @@ try {
   console.warn('[PushNotif] Handler configuration skipped:', e.message);
 }
 
-const usePushNotifications = (onNavigateTab) => {
+export const usePushNotifications = (onNavigateTab) => {
   const notificationListener = useRef();
   const responseListener = useRef();
 
@@ -77,7 +77,9 @@ const usePushNotifications = (onNavigateTab) => {
       }
     };
   }, [onNavigateTab]);
-}
+};
+
+export default usePushNotifications;
 
 async function registerForPushNotificationsAsync() {
   if (Platform.OS === 'web') return null;
