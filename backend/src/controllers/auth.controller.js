@@ -2,7 +2,7 @@ const bcrypt = require('bcryptjs');
 const {
   OAuth2Client
 } = require('google-auth-library');
-const User = require('../models/User');
+const { User } = require('../models');
 const generateToken = require('../utils/generateToken');
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID || '402286075226-a65ogtb4kjl5ee62v71l8cvnemfeqp7q.apps.googleusercontent.com');
 const register = async (req, res) => {

@@ -1,5 +1,5 @@
-const Subject = require('../models/Subject');
-const Note = require('../models/Note');
+const { Subject } = require('../models');
+const { Note } = require('../models');
 const DEFAULT_STARTER_SUBJECTS = [{
   code: 'BUS 138',
   name: 'Coding',

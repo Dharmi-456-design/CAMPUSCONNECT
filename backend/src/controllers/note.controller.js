@@ -1,8 +1,8 @@
 const mongoose = require('mongoose');
-const Note = require('../models/Note');
-const Subject = require('../models/Subject');
-const Bookmark = require('../models/Bookmark');
-const Rating = require('../models/Rating');
+const { Note } = require('../models');
+const { Subject } = require('../models');
+const { Bookmark } = require('../models');
+const { Rating } = require('../models');
 const {
   uploadToCloudinary
 } = require('../middleware/upload.middleware');

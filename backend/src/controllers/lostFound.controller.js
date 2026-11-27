@@ -1,4 +1,4 @@
-const LostFoundItem = require('../models/LostFoundItem');
+const { LostFoundItem } = require('../models');
 const applyPrivacyFilter = (item, currentUserId, currentUserRole) => {
   const doc = item.toObject ? item.toObject() : {
     ...item

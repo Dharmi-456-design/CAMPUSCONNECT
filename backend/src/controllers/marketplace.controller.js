@@ -1,5 +1,5 @@
-const MarketplaceListing = require('../models/MarketplaceListing');
-const Bookmark = require('../models/Bookmark');
+const { MarketplaceListing } = require('../models');
+const { Bookmark } = require('../models');
 const {
   uploadToCloudinary
 } = require('../middleware/upload.middleware');

@@ -1,6 +1,6 @@
 const mongoose = require('mongoose');
-const Event = require('../models/Event');
-const EventRegistration = require('../models/EventRegistration');
+const { Event } = require('../models');
+const { EventRegistration } = require('../models');
 const DEFAULT_CAMPUS_EVENTS = [{
   title: 'Onam Celebration',
   description: 'Roll Call in the university is a celebratory cultural event organized to welcome new students, featuring traditional flower rangoli (Pookkalam), cultural music, and feast.',

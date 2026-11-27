@@ -1,5 +1,5 @@
-const CommunityPost = require('../models/CommunityPost');
-const Comment = require('../models/Comment');
+const { CommunityPost } = require('../models');
+const { Comment } = require('../models');
 const seedStarterCommunityData = async userId => {
   const count = await CommunityPost.countDocuments();
   if (count > 0) return;

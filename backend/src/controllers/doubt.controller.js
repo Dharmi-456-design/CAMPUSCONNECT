@@ -1,5 +1,5 @@
-const Doubt = require('../models/Doubt');
-const Answer = require('../models/Answer');
+const { Doubt } = require('../models');
+const { Answer } = require('../models');
 const {
   uploadToCloudinary
 } = require('../middleware/upload.middleware');
@@ -153,9 +153,6 @@ const getDoubtById = async (req, res) => {
     });
   }
 };
-const {
-  sendNotification
-} = require('../sockets/notification.socket');
 const createAnswer = async (req, res) => {
   try {
     const doubt = await Doubt.findById(req.params.id);
@@ -172,15 +169,8 @@ const createAnswer = async (req, res) => {
     });
     const populatedAnswer = await Answer.findById(answer._id).populate('author', 'name college branch photoUrl');
     if (doubt.student.toString() !== req.user._id.toString()) {
-      const io = req.app.get('io');
-      await sendNotification(io, {
-        userId: doubt.student,
-        type: 'doubt_answer',
-        message: `${req.user.name} answered your doubt "${doubt.title}"`,
-        relatedId: doubt._id
-      });
       try {
-        const User = require('../models/User');
+        const { User } = require('../models');
         const {
           sendExpoPush
         } = require('../services/pushNotification.service');

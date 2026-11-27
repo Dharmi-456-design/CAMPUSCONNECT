@@ -1,5 +1,5 @@
-const Report = require('../models/Report');
-const Block = require('../models/Block');
+const { Report } = require('../models');
+const { Block } = require('../models');
 const createReport = async (req, res) => {
   try {
     const {

@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Notice = require('../models/Notice');
+const { Notice } = require('../models');
 const DEFAULT_CAMPUS_NOTICES = [{
   title: 'Swaminarayan University Convocation & Degree Award Ceremony 2026',
   content: 'Online registration for the Annual Convocation of Swaminarayan University, Kalol is now open. Eligible graduates must verify their academic credentials.',

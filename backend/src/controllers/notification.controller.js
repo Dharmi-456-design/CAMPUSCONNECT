@@ -1,4 +1,4 @@
-const Notification = require('../models/Notification');
+const { Notification } = require('../models');
 const getNotifications = async (req, res) => {
   try {
     const notifications = await Notification.find({

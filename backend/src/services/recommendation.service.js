@@ -1,7 +1,7 @@
-const Note = require('../models/Note');
-const TeamPost = require('../models/TeamPost');
-const Doubt = require('../models/Doubt');
-const MarketplaceListing = require('../models/MarketplaceListing');
+const { Note } = require('../models');
+const { TeamPost } = require('../models');
+const { Doubt } = require('../models');
+const { MarketplaceListing } = require('../models');
 
 const getRecommendationsForUser = async (user) => {
   const { branch, semester, skills = [], _id: userId } = user;

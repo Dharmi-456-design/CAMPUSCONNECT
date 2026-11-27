@@ -16,7 +16,7 @@ const sendExpoPush = async (pushTokens, title, body, data = {}) => {
 
 const sendBroadcastPush = async (title, body, data = {}, filter = {}) => {
   try {
-    const User = require('../models/User');
+    const { User } = require('../models');
 
     const query = { expoPushToken: { $ne: '', $exists: true }, ...filter };
     const users = await User.find(query).select('expoPushToken').lean();

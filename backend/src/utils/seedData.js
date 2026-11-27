@@ -3,20 +3,20 @@ require('dotenv').config({ path: path.join(__dirname, '../../.env') });
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-const User = require('../models/User');
-const Note = require('../models/Note');
-const Doubt = require('../models/Doubt');
-const Answer = require('../models/Answer');
-const TeamPost = require('../models/TeamPost');
-const TeamRequest = require('../models/TeamRequest');
-const MarketplaceListing = require('../models/MarketplaceListing');
-const Conversation = require('../models/Conversation');
-const Message = require('../models/Message');
-const Notification = require('../models/Notification');
-const Bookmark = require('../models/Bookmark');
-const Rating = require('../models/Rating');
-const Report = require('../models/Report');
-const EventNotice = require('../models/EventNotice');
+const { User } = require('../models');
+const { Note } = require('../models');
+const { Doubt } = require('../models');
+const { Answer } = require('../models');
+const { TeamPost } = require('../models');
+const { TeamRequest } = require('../models');
+const { MarketplaceListing } = require('../models');
+const { Conversation } = require('../models');
+const { Message } = require('../models');
+const { Notification } = require('../models');
+const { Bookmark } = require('../models');
+const { Rating } = require('../models');
+const { Report } = require('../models');
+const { EventNotice } = require('../models');
 
 const seedData = async () => {
   try {

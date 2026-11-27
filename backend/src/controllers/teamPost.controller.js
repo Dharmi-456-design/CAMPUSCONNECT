@@ -1,5 +1,5 @@
-const TeamPost = require('../models/TeamPost');
-const TeamRequest = require('../models/TeamRequest');
+const { TeamPost } = require('../models');
+const { TeamRequest } = require('../models');
 const createTeamPost = async (req, res) => {
   try {
     const {
@@ -173,7 +173,7 @@ const createTeamRequest = async (req, res) => {
       requester: req.user._id,
       message: req.body.message || `Hi, I would love to join your team for "${post.title}"!`
     });
-    const Notification = require('../models/Notification');
+    const { Notification } = require('../models');
     await Notification.create({
       user: post.owner,
       type: 'team_request',
@@ -181,20 +181,8 @@ const createTeamRequest = async (req, res) => {
       relatedId: post._id,
       isRead: false
     });
-    const {
-      sendNotification
-    } = require('../sockets/notification.socket');
-    const io = req.app.get('io');
-    if (io) {
-      await sendNotification(io, {
-        userId: post.owner,
-        type: 'team_request',
-        message: `🚀 ${req.user.name} applied to join your team "${post.title}"!`,
-        relatedId: post._id
-      });
-    }
     try {
-      const User = require('../models/User');
+      const { User } = require('../models');
       const {
         sendExpoPush
       } = require('../services/pushNotification.service');
@@ -257,7 +245,7 @@ const respondToTeamRequest = async (req, res) => {
       }
       await post.save();
     }
-    const Notification = require('../models/Notification');
+    const { Notification } = require('../models');
     await Notification.create({
       user: teamRequest.requester,
       type: 'team_request',
@@ -265,20 +253,8 @@ const respondToTeamRequest = async (req, res) => {
       relatedId: post._id,
       isRead: false
     });
-    const {
-      sendNotification
-    } = require('../sockets/notification.socket');
-    const io = req.app.get('io');
-    if (io) {
-      await sendNotification(io, {
-        userId: teamRequest.requester,
-        type: 'team_request',
-        message: status === 'accepted' ? `🎉 SUCCESS! Your request to join "${post.title}" was ACCEPTED!` : `Your join request for "${post.title}" was declined.`,
-        relatedId: post._id
-      });
-    }
     try {
-      const User = require('../models/User');
+      const { User } = require('../models');
       const {
         sendExpoPush
       } = require('../services/pushNotification.service');

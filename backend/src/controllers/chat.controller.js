@@ -1,6 +1,6 @@
-const Conversation = require('../models/Conversation');
-const Message = require('../models/Message');
-const Block = require('../models/Block');
+const { Conversation } = require('../models');
+const { Message } = require('../models');
+const { Block } = require('../models');
 const getConversations = async (req, res) => {
   try {
     let conversations = await Conversation.find({

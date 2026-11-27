@@ -1,8 +1,8 @@
-const Report = require('../models/Report');
-const User = require('../models/User');
-const Note = require('../models/Note');
-const Doubt = require('../models/Doubt');
-const MarketplaceListing = require('../models/MarketplaceListing');
+const { Report } = require('../models');
+const { User } = require('../models');
+const { Note } = require('../models');
+const { Doubt } = require('../models');
+const { MarketplaceListing } = require('../models');
 const getAdminReports = async (req, res) => {
   try {
     const {
