@@ -9,7 +9,7 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { createEventApi, updateEventApi } from '../../api/campusApi';
 
 const EVENT_CATEGORIES = [

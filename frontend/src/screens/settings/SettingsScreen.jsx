@@ -9,7 +9,7 @@ import {
   Alert,
 } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 
 const SettingsScreen = ({ onNavigateTab, onBack }) => {
   const { theme, isDark, toggleTheme } = useTheme();

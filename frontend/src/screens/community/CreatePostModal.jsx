@@ -11,7 +11,7 @@ import {
   ActivityIndicator,
   useWindowDimensions,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { createPostApi } from '../../api/campusApi';
 
 const AVAILABLE_SUBJECTS = [

@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import { getTeamPostsApi, createTeamRequestApi, createTeamPostApi } from '../api/campusApi';
 
 const FACULTIES = [

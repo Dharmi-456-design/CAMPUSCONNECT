@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 
 const STATS = [
   { label: 'Total Questions', value: '38+', sub: 'Campus doubts asked', icon: 'help-circle', color: '#22D3EE', bg: 'rgba(6,182,212,0.15)', glow: 'rgba(6,182,212,0.12)' },

@@ -10,7 +10,7 @@ import {
   RefreshControl,
   useWindowDimensions,
 } from 'react-native';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import { useTheme } from '../context/ThemeContext';
 import { getNotesApi } from '../api/campusApi';
 import NoteEditorScreen from './notes/NoteEditorScreen';

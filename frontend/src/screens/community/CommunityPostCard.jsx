@@ -5,7 +5,7 @@ import {
   Text,
   TouchableOpacity,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { useTheme } from '../../context/ThemeContext';
 
 const CommunityPostCard = ({

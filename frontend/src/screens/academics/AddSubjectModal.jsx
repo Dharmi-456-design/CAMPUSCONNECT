@@ -11,7 +11,7 @@ import {
   Alert,
   Platform,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { createSubjectApi, updateSubjectApi } from '../../api/campusApi';
 
 const COLOR_PALETTE = [

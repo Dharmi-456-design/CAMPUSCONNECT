@@ -7,7 +7,7 @@ import {
   SafeAreaView,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import CommunityFeedScreen from './community/CommunityFeedScreen';
 import LostFoundScreen from './LostFoundScreen';
 

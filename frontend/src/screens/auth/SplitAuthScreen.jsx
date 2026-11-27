@@ -16,7 +16,7 @@ import Svg, { Path, Circle, Rect } from 'react-native-svg';
 import { loginApi, registerApi } from '../../api/campusApi';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../context/ThemeContext';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 
 const CampusOneLogo = ({ size = 56 }) => {
   return (

@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import LostFoundCard from './lostfound/LostFoundCard';
 import LostFoundDetailsModal from './lostfound/LostFoundDetailsModal';
 import AddLostFoundModal from './lostfound/AddLostFoundModal';

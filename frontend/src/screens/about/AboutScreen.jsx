@@ -9,7 +9,7 @@ import {
   Platform,
 } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 
 const GITHUB_REPO_URL = 'https://github.com/Dharmi-456-design/CAMPUSCONNECT';
 

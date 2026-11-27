@@ -12,7 +12,7 @@ import {
   KeyboardAvoidingView,
   Platform,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { getPostByIdApi, addCommentApi, deletePostApi } from '../../api/campusApi';
 
 const PostDetailsModal = ({

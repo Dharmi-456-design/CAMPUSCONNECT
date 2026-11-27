@@ -9,7 +9,7 @@ import {
   Alert,
   ActivityIndicator,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { changePasswordApi } from '../../api/campusApi';
 
 const ChangePasswordModal = ({

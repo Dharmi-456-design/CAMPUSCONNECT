@@ -1,21 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View, Text, ScrollView, RefreshControl, Alert } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import GlassCard from '../../components/GlassCard';
-import Badge from '../../components/Badge';
-import Button from '../../components/Button';
-import Loader from '../../components/Loader';
-import Icon from '../../components/common/Icon';
+import { GlassCard, Badge, Button, Loader, Icon } from '../../components';
 import { getAdminAnalyticsApi, getAdminReportsApi, updateReportStatusApi } from '../../api/campusApi';
-
 const AdminDashboardScreen = () => {
   const { theme: C } = useTheme();
-
   const [analytics, setAnalytics] = useState(null);
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-
   const fetchAdminData = async () => {
     try {
       setLoading(true);
@@ -23,7 +16,6 @@ const AdminDashboardScreen = () => {
         getAdminAnalyticsApi(),
         getAdminReportsApi({ status: 'pending' })
       ]);
-
       if (analyticsRes.success) setAnalytics(analyticsRes.data);
       if (reportsRes.success) setReports(reportsRes.data.reports || []);
     } catch (err) {
@@ -33,11 +25,9 @@ const AdminDashboardScreen = () => {
       setRefreshing(false);
     }
   };
-
   useEffect(() => {
     fetchAdminData();
   }, []);
-
   const handleResolveReport = async (reportId, status) => {
     try {
       const res = await updateReportStatusApi(reportId, status);
@@ -49,18 +39,15 @@ const AdminDashboardScreen = () => {
       Alert.alert('Error', err.message);
     }
   };
-
   if (loading && !refreshing) {
     return <Loader message="Fetching admin analytics & reports..." />;
   }
-
   const kpis = [
     { label: 'Total Users', value: analytics?.counts?.totalUsers || 0, color: C.primary, icon: 'users' },
     { label: 'Notes Uploaded', value: analytics?.counts?.totalNotes || 0, color: C.amber, icon: 'book-open' },
     { label: 'Doubts Asked', value: analytics?.counts?.totalDoubts || 0, color: C.cyan, icon: 'help-circle' },
     { label: 'Marketplace Items', value: analytics?.counts?.totalListings || 0, color: C.emerald, icon: 'shopping-bag' }
   ];
-
   return (
     <ScrollView
       style={[styles.root, { backgroundColor: C.bg }]}
@@ -68,14 +55,11 @@ const AdminDashboardScreen = () => {
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={fetchAdminData} tintColor={C.primary} />}
       showsVerticalScrollIndicator={false}
     >
-
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         <Text style={[styles.title, { color: C.textPrimary }]}>🛡️ Admin Moderation Center</Text>
         <Text style={[styles.subtitle, { color: C.textMuted }]}>Platform telemetry & content moderation</Text>
       </View>
-
       <View style={styles.body}>
-
         <View style={styles.kpiGrid}>
           {kpis.map((kpi, idx) => (
             <GlassCard key={idx} topAccent={kpi.color} style={styles.kpiCard}>
@@ -87,11 +71,9 @@ const AdminDashboardScreen = () => {
             </GlassCard>
           ))}
         </View>
-
         <Text style={[styles.sectionTitle, { color: C.textPrimary }]}>
           🚨 Pending Moderation Reports ({reports.length})
         </Text>
-
         {reports.length > 0 ? (
           reports.map((report) => (
             <GlassCard key={report._id} topAccent={C.rose} style={styles.reportCard}>
@@ -132,7 +114,6 @@ const AdminDashboardScreen = () => {
     </ScrollView>
   );
 }
-
 export const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
@@ -157,6 +138,4 @@ export const styles = StyleSheet.create({
   actionRow: { flexDirection: 'row' },
   cleanQueueText: { textAlign: 'center', fontWeight: '600', fontSize: 14 }
 });
-
-
 export default AdminDashboardScreen;

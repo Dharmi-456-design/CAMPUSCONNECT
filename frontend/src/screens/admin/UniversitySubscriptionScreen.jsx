@@ -9,15 +9,9 @@ import {
   Alert
 } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
-import GlassCard from '../../components/GlassCard';
-import Badge from '../../components/Badge';
-import Button from '../../components/Button';
-import Input from '../../components/Input';
-import Icon from '../../components/common/Icon';
-
+import { GlassCard, Badge, Button, Input, Icon } from '../../components';
 const UniversitySubscriptionScreen = ({ onBack }) => {
   const { theme: C } = useTheme();
-
   const [selectedPlan, setSelectedPlan] = useState('pro');
   const [modalVisible, setModalVisible] = useState(false);
   const [collegeName, setCollegeName] = useState('');
@@ -25,7 +19,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
   const [officialEmail, setOfficialEmail] = useState('');
   const [contactNumber, setContactNumber] = useState('');
   const [submitting, setSubmitting] = useState(false);
-
   const pricingPlans = [
     {
       id: 'starter',
@@ -77,14 +70,12 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
       popular: false
     }
   ];
-
   const clientUniversities = [
     { name: 'Swaminarayan University, Kalol', status: 'Active (Flagship Campus)', students: '5,400+ Students', logo: '🏛️' },
     { name: 'Nirma University, Ahmedabad', status: 'Enterprise License', students: '8,200+ Students', logo: '🎓' },
     { name: 'Silver Oak University, Ahmedabad', status: 'Pro Plan', students: '6,100+ Students', logo: '⚡' },
     { name: 'Parul University, Vadodara', status: 'Enterprise License', students: '12,000+ Students', logo: '🏢' }
   ];
-
   const handleRequestLicense = () => {
     if (!collegeName.trim() || !officialEmail.trim() || !contactNumber.trim()) {
       Alert.alert('Required', 'Please fill in University Name, Official Email, and Contact Number.');
@@ -103,10 +94,8 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
       setContactNumber('');
     }, 800);
   };
-
   return (
     <View style={[styles.root, { backgroundColor: C.bg }]}>
-
       <View style={[styles.header, { backgroundColor: C.navBg, borderBottomColor: C.border }]}>
         {onBack ? (
           <TouchableOpacity onPress={onBack} style={styles.backBtn} activeOpacity={0.8}>
@@ -123,9 +112,7 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
           onPress={() => setModalVisible(true)}
         />
       </View>
-
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-
         <GlassCard topAccent={C.amber} style={styles.bannerCard}>
           <Text style={[styles.bannerTag, { color: C.amber }]}>🚀 MULTI-TENANT SAAS LICENSING</Text>
           <Text style={[styles.bannerTitle, { color: C.textPrimary }]}>
@@ -135,7 +122,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
             Colleges across Gujarat and India can subscribe to this platform to digitize course notes, campus circulars, hackathons, and student commerce.
           </Text>
         </GlassCard>
-
         <Text style={[styles.sectionHeading, { color: C.textPrimary }]}>📦 Licensing & Pricing Plans</Text>
         <View style={styles.plansGrid}>
           {pricingPlans.map((plan) => (
@@ -147,13 +133,11 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
               <View style={styles.planHeader}>
                 <Badge label={plan.badge} variant={plan.popular ? 'primary' : 'neutral'} />
               </View>
-
               <Text style={[styles.planName, { color: C.textPrimary }]}>{plan.name}</Text>
               <View style={styles.priceRow}>
                 <Text style={[styles.priceAmount, { color: C.textPrimary }]}>{plan.price}</Text>
                 <Text style={[styles.pricePeriod, { color: C.textMuted }]}>{plan.period}</Text>
               </View>
-
               <View style={styles.featureList}>
                 {plan.features.map((feat, idx) => (
                   <View key={idx} style={styles.featureRow}>
@@ -162,7 +146,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
                   </View>
                 ))}
               </View>
-
               <Button
                 title={plan.popular ? 'Select Pro Plan →' : 'Choose Plan'}
                 variant={plan.popular ? 'primary' : 'outline'}
@@ -175,7 +158,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
             </GlassCard>
           ))}
         </View>
-
         <Text style={[styles.sectionHeading, { color: C.textPrimary }]}>🏛️ Active CampusConnect Partner Campuses</Text>
         <View style={styles.clientGrid}>
           {clientUniversities.map((uni, idx) => (
@@ -192,7 +174,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
           ))}
         </View>
       </ScrollView>
-
       <Modal visible={modalVisible} animationType="slide" transparent>
         <View style={[styles.modalBg, { backgroundColor: 'rgba(0,0,0,0.55)' }]}>
           <View style={[styles.modalCard, { backgroundColor: C.bgCard, borderColor: C.border }]}>
@@ -218,7 +199,6 @@ const UniversitySubscriptionScreen = ({ onBack }) => {
     </View>
   );
 }
-
 export const styles = StyleSheet.create({
   root: { flex: 1 },
   header: {
@@ -259,6 +239,4 @@ export const styles = StyleSheet.create({
   modalTitle: { fontSize: 18, fontWeight: '700' },
   modalActions: { flexDirection: 'row', marginTop: 8, marginBottom: 20 }
 });
-
-
 export default UniversitySubscriptionScreen;

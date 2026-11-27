@@ -13,8 +13,8 @@ import {
 } from 'react-native';
 import { useAuthStore } from '../store/authStore';
 import { useTheme } from '../context/ThemeContext';
-import Loader from '../components/Loader';
-import Icon from '../components/common/Icon';
+import { Loader, Icon } from '../components';
+
 import usePushNotifications from '../hooks/usePushNotifications';
 import axiosClient from '../api/axiosClient';
 

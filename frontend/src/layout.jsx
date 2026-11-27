@@ -3,7 +3,7 @@ import { SafeAreaView, StatusBar, StyleSheet } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import AppNavigator from './navigation/AppNavigator';
-import SplashScreen from './components/SplashScreen';
+import { SplashScreen } from './components';
 
 const projectLogo = require('./assets/logo.png');
 

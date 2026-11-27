@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 
 const LEADERBOARD_TABS = ['Monthly Ranking', 'All-Time Legends', 'SSIT Computer Engg.'];
 

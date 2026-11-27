@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import ManageAccountModal from './profile/ManageAccountModal';
 import ChangePasswordModal from './profile/ChangePasswordModal';
 import ProfileSettingsModal from './profile/ProfileSettingsModal';

@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import SubjectListScreen from './academics/SubjectListScreen';
 import SubjectDetailsScreen from './academics/SubjectDetailsScreen';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 import { useTheme } from '../context/ThemeContext';
 
 const AcademicsScreen = ({ onNavigateTab }) => {

@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
-import Icon from '../components/common/Icon';
+import { Icon } from '../components';
 
 const STATS = [
   { label: 'Active Listings', value: '48+', sub: 'Verified peer items', icon: 'shopping-bag', color: '#16A36A', bg: 'rgba(201,168,76,0.15)' },

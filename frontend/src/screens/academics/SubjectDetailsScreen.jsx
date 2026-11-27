@@ -10,7 +10,7 @@ import {
   Platform,
   useWindowDimensions,
 } from 'react-native';
-import Icon from '../../components/common/Icon';
+import { Icon } from '../../components';
 import { useTheme } from '../../context/ThemeContext';
 import { getSubjectByIdApi, deleteSubjectApi } from '../../api/campusApi';
 import { getNotesApi } from '../../api/campusApi';
