@@ -36,7 +36,6 @@ import CommunityHubScreen from '../screens/CommunityHubScreen';
 import LostFoundScreen from '../screens/LostFoundScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
 import AboutScreen from '../screens/about/AboutScreen';
-import ApkDownloadScreen from '../screens/apk/ApkDownloadScreen';
 
 const SIDEBAR_ITEMS = [
   { key: 'home', label: 'Dashboard', icon: 'grid' },
@@ -237,8 +236,6 @@ const AppNavigator = () => {
         return <SettingsScreen onNavigateTab={setActiveTab} onBack={() => setActiveTab('profile')} />;
       case 'about':
         return <AboutScreen onNavigateTab={setActiveTab} onBack={() => setActiveTab('profile')} />;
-      case 'apk-download':
-        return <ApkDownloadScreen onBack={() => setActiveTab('profile')} />;
       case 'admin':
         return <AdminDashboardScreen />;
       default:
