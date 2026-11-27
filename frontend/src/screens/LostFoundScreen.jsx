@@ -16,7 +16,7 @@ import Icon from '../components/common/Icon';
 import LostFoundCard from './lostfound/LostFoundCard';
 import LostFoundDetailsModal from './lostfound/LostFoundDetailsModal';
 import AddLostFoundModal from './lostfound/AddLostFoundModal';
-import { getLostFoundItemsApi } from '../api/lostFound.api';
+import { getLostFoundItemsApi } from '../api/campusApi';
 
 const CATEGORIES = [
   'All',

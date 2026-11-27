@@ -14,7 +14,7 @@ import {
 } from 'react-native';
 import Icon from '../../components/common/Icon';
 import { useTheme } from '../../context/ThemeContext';
-import { getSubjectsApi, deleteSubjectApi } from '../../api/subjects.api';
+import { getSubjectsApi, deleteSubjectApi } from '../../api/campusApi';
 import AddSubjectModal from './AddSubjectModal';
 
 const DEFAULT_SWAMINARAYAN_SUBJECTS = [

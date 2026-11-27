@@ -13,7 +13,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Path, Circle, Rect } from 'react-native-svg';
-import { loginApi, registerApi } from '../../api/auth.api';
+import { loginApi, registerApi } from '../../api/campusApi';
 import { useAuthStore } from '../../store/authStore';
 import { useTheme } from '../../context/ThemeContext';
 import Icon from '../../components/common/Icon';

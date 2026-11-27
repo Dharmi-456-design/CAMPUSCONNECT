@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { saveStorageItem, removeStorageItem, getStorageItem } from '../utils/secureStorage';
-import { getMeApi } from '../api/auth.api';
+import { getMeApi } from '../api/campusApi';
 
 export const useAuthStore = create((set, get) => ({
   user: null,

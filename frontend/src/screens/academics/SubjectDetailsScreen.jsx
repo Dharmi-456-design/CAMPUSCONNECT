@@ -12,8 +12,8 @@ import {
 } from 'react-native';
 import Icon from '../../components/common/Icon';
 import { useTheme } from '../../context/ThemeContext';
-import { getSubjectByIdApi, deleteSubjectApi } from '../../api/subjects.api';
-import { getNotesApi } from '../../api/notes.api';
+import { getSubjectByIdApi, deleteSubjectApi } from '../../api/campusApi';
+import { getNotesApi } from '../../api/campusApi';
 import AddSubjectModal from './AddSubjectModal';
 
 const SubjectDetailsScreen = ({

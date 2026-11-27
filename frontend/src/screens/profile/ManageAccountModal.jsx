@@ -12,7 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { updateProfileApi } from '../../api/auth.api';
+import { updateProfileApi } from '../../api/campusApi';
 
 const ManageAccountModal = ({
   visible,

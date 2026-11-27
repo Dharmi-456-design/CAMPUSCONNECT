@@ -12,7 +12,7 @@ import {
   Platform,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { createSubjectApi, updateSubjectApi } from '../../api/subjects.api';
+import { createSubjectApi, updateSubjectApi } from '../../api/campusApi';
 
 const COLOR_PALETTE = [
   '#F59E0B',

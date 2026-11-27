@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import Icon from '../components/common/Icon';
 import { useTheme } from '../context/ThemeContext';
-import { getNotesApi } from '../api/notes.api';
+import { getNotesApi } from '../api/campusApi';
 import NoteEditorScreen from './notes/NoteEditorScreen';
 import NoteDetailsScreen from './notes/NoteDetailsScreen';
 

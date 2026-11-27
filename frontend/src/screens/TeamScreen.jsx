@@ -15,7 +15,7 @@ import {
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
 import Icon from '../components/common/Icon';
-import { getTeamPostsApi, createTeamRequestApi, createTeamPostApi } from '../api/team.api';
+import { getTeamPostsApi, createTeamRequestApi, createTeamPostApi } from '../api/campusApi';
 
 const FACULTIES = [
   'All Faculties',

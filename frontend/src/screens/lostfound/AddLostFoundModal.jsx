@@ -12,7 +12,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { createLostFoundItemApi } from '../../api/lostFound.api';
+import { createLostFoundItemApi } from '../../api/campusApi';
 
 const CATEGORIES = [
   'Wallets & Bags',

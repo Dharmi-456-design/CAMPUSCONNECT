@@ -6,7 +6,7 @@ import Badge from '../../components/Badge';
 import Button from '../../components/Button';
 import Loader from '../../components/Loader';
 import Icon from '../../components/common/Icon';
-import { getAdminAnalyticsApi, getAdminReportsApi, updateReportStatusApi } from '../../api/admin.api';
+import { getAdminAnalyticsApi, getAdminReportsApi, updateReportStatusApi } from '../../api/campusApi';
 
 const AdminDashboardScreen = () => {
   const { theme: C } = useTheme();

@@ -13,7 +13,7 @@ import {
   Platform,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { getPostByIdApi, addCommentApi, deletePostApi } from '../../api/community.api';
+import { getPostByIdApi, addCommentApi, deletePostApi } from '../../api/campusApi';
 
 const PostDetailsModal = ({
   visible,

@@ -12,7 +12,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { createPostApi } from '../../api/community.api';
+import { createPostApi } from '../../api/campusApi';
 
 const AVAILABLE_SUBJECTS = [
   'Mathematics',

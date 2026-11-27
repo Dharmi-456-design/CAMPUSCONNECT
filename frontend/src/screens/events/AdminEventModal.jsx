@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { createEventApi, updateEventApi } from '../../api/events.api';
+import { createEventApi, updateEventApi } from '../../api/campusApi';
 
 const EVENT_CATEGORIES = [
   'Technology',

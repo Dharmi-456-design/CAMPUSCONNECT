@@ -12,9 +12,9 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { createNoteApi, updateNoteApi } from '../../api/notes.api';
+import { createNoteApi, updateNoteApi } from '../../api/campusApi';
 import { useTheme } from '../../context/ThemeContext';
-import { getSubjectsApi } from '../../api/subjects.api';
+import { getSubjectsApi } from '../../api/campusApi';
 
 const NoteEditorScreen = ({
   initialNote = null,

@@ -11,7 +11,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { deleteNoteApi, toggleBookmarkApi } from '../../api/notes.api';
+import { deleteNoteApi, toggleBookmarkApi } from '../../api/campusApi';
 import { useTheme } from '../../context/ThemeContext';
 
 const NoteDetailsScreen = ({

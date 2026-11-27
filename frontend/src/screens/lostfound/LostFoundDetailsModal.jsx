@@ -11,7 +11,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { updateLostFoundItemApi, deleteLostFoundItemApi } from '../../api/lostFound.api';
+import { updateLostFoundItemApi, deleteLostFoundItemApi } from '../../api/campusApi';
 
 const LostFoundDetailsModal = ({
   visible,

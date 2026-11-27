@@ -16,7 +16,7 @@ import {
   registerForEventApi,
   cancelEventRegistrationApi,
   deleteEventApi,
-} from '../../api/events.api';
+} from '../../api/campusApi';
 import { useAuthStore } from '../../store/authStore';
 
 const EventDetailsScreen = ({

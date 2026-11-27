@@ -22,8 +22,8 @@ import {
   getMyRegistrationsApi,
   registerForEventApi,
   cancelEventRegistrationApi,
-} from '../../api/events.api';
-import { getNoticesApi, deleteNoticeApi, createNoticeApi } from '../../api/notices.api';
+} from '../../api/campusApi';
+import { getNoticesApi, deleteNoticeApi, createNoticeApi } from '../../api/campusApi';
 import EventCard from './EventCard';
 import EventDetailsScreen from './EventDetailsScreen';
 import AdminEventModal from './AdminEventModal';

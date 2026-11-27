@@ -16,7 +16,7 @@ import Icon from '../../components/common/Icon';
 import CommunityPostCard from './CommunityPostCard';
 import CreatePostModal from './CreatePostModal';
 import PostDetailsModal from './PostDetailsModal';
-import { getPostsApi } from '../../api/community.api';
+import { getPostsApi } from '../../api/campusApi';
 
 const CATEGORIES = [
   'All',

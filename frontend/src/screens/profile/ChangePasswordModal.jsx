@@ -10,7 +10,7 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import Icon from '../../components/common/Icon';
-import { changePasswordApi } from '../../api/auth.api';
+import { changePasswordApi } from '../../api/campusApi';
 
 const ChangePasswordModal = ({
   visible,
