@@ -180,21 +180,6 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
     }
   };
 
-  const handleQuickDemo = () => {
-    const demoUser = {
-      _id: 'demo-student-id-101',
-      name: 'Dharmi Patel',
-      email: 'dharmi.patel@campus.edu',
-      rollNumber: '17081010086',
-      branch: 'Computer Science & Engineering',
-      semester: 6,
-      gpa: 8.92,
-      sks: 24,
-      role: 'student',
-    };
-    setAuth(demoUser, 'demo_jwt_token_campusone_2026');
-  };
-
   return (
     <SafeAreaView style={[styles.container, isDesktop && styles.desktopContainer]}>
       <ScrollView
@@ -231,13 +216,6 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   <Text style={styles.greenBtnText}>Signup</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
-                  style={styles.demoLinkBtn}
-                  onPress={handleQuickDemo}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoLinkText}>⚡ Quick Demo Sign In</Text>
-                </TouchableOpacity>
               </View>
             </View>
           )}
@@ -325,14 +303,6 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   ) : (
                     <Text style={styles.greenBtnText}>Login</Text>
                   )}
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.demoLinkBtn}
-                  onPress={handleQuickDemo}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoLinkText}>⚡ Quick Demo Sign In</Text>
                 </TouchableOpacity>
 
                 <View style={styles.switchModeRow}>
@@ -437,14 +407,6 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   ) : (
                     <Text style={styles.greenBtnText}>Signup</Text>
                   )}
-                </TouchableOpacity>
-
-                <TouchableOpacity
-                  style={styles.demoLinkBtn}
-                  onPress={handleQuickDemo}
-                  activeOpacity={0.7}
-                >
-                  <Text style={styles.demoLinkText}>⚡ Quick Demo Sign In</Text>
                 </TouchableOpacity>
 
                 <View style={styles.switchModeRow}>
@@ -622,17 +584,6 @@ export const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: '700',
     textAlign: 'center',
-  },
-  demoLinkBtn: {
-    alignItems: 'center',
-    paddingVertical: 12,
-    marginTop: 8,
-    alignSelf: 'center',
-  },
-  demoLinkText: {
-    fontSize: 14,
-    fontWeight: '600',
-    color: '#16A36A',
   },
   formContainer: {
     width: '100%',
