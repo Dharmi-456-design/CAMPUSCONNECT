@@ -32,8 +32,6 @@ import LeaderboardScreen from '../screens/LeaderboardScreen';
 import AdminDashboardScreen from '../screens/admin/AdminDashboardScreen';
 import EventsNoticesScreen from '../screens/events/EventsNoticesScreen';
 import UniversitySubscriptionScreen from '../screens/admin/UniversitySubscriptionScreen';
-import CameraScreen from '../screens/hardware/CameraScreen';
-import LocationScreen from '../screens/hardware/LocationScreen';
 import CommunityHubScreen from '../screens/CommunityHubScreen';
 import LostFoundScreen from '../screens/LostFoundScreen';
 import SettingsScreen from '../screens/settings/SettingsScreen';
@@ -243,10 +241,6 @@ const AppNavigator = () => {
         return <ApkDownloadScreen onBack={() => setActiveTab('profile')} />;
       case 'admin':
         return <AdminDashboardScreen />;
-      case 'camera':
-        return <CameraScreen onBack={() => setActiveTab('explore')} />;
-      case 'location':
-        return <LocationScreen onBack={() => setActiveTab('explore')} />;
       default:
         return <HomeScreen onNavigateTab={setActiveTab} />;
     }
