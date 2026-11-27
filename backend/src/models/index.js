@@ -1,6 +1,5 @@
 const mongoose = require('mongoose');
 
-// --- Answer ---
 const answerSchema = new mongoose.Schema(
   {
     doubt: {
@@ -39,7 +38,6 @@ answerSchema.index({ doubt: 1, createdAt: 1 });
 
 const Answer = mongoose.model('Answer', answerSchema);
 
-// --- Block ---
 const blockSchema = new mongoose.Schema(
   {
     blocker: {
@@ -62,7 +60,6 @@ blockSchema.index({ blocker: 1, blocked: 1 }, { unique: true });
 
 const Block = mongoose.model('Block', blockSchema);
 
-// --- Bookmark ---
 const bookmarkSchema = new mongoose.Schema(
   {
     user: {
@@ -89,7 +86,6 @@ bookmarkSchema.index({ user: 1, targetType: 1, targetId: 1 }, { unique: true });
 
 const Bookmark = mongoose.model('Bookmark', bookmarkSchema);
 
-// --- Comment ---
 const CommentSchema = new mongoose.Schema(
   {
     post: {
@@ -126,7 +122,6 @@ CommentSchema.index({ post: 1, createdAt: 1 });
 
 const Comment = mongoose.model('Comment', CommentSchema);
 
-// --- CommunityPost ---
 const CommunityPostSchema = new mongoose.Schema(
   {
     title: {
@@ -207,7 +202,6 @@ CommunityPostSchema.index({ title: 'text', content: 'text', subject: 'text' });
 
 const CommunityPost = mongoose.model('CommunityPost', CommunityPostSchema);
 
-// --- Conversation ---
 const conversationSchema = new mongoose.Schema(
   {
     participants: [
@@ -232,7 +226,6 @@ conversationSchema.index({ participants: 1 });
 
 const Conversation = mongoose.model('Conversation', conversationSchema);
 
-// --- Doubt ---
 const doubtSchema = new mongoose.Schema(
   {
     title: {
@@ -275,7 +268,6 @@ doubtSchema.index({ subject: 1, status: 1 });
 
 const Doubt = mongoose.model('Doubt', doubtSchema);
 
-// --- Event ---
 const eventSchema = new mongoose.Schema(
   {
     title: {
@@ -348,7 +340,6 @@ eventSchema.index({ title: 'text', description: 'text', venue: 'text', organizer
 
 const Event = mongoose.model('Event', eventSchema);
 
-// --- EventNotice ---
 const eventNoticeSchema = new mongoose.Schema(
   {
     title: {
@@ -399,7 +390,6 @@ const eventNoticeSchema = new mongoose.Schema(
 
 const EventNotice = mongoose.model('EventNotice', eventNoticeSchema);
 
-// --- EventRegistration ---
 const eventRegistrationSchema = new mongoose.Schema(
   {
     event: {
@@ -433,7 +423,6 @@ eventRegistrationSchema.index({ event: 1, user: 1 }, { unique: true });
 
 const EventRegistration = mongoose.model('EventRegistration', eventRegistrationSchema);
 
-// --- LostFoundItem ---
 const LostFoundItemSchema = new mongoose.Schema(
   {
     type: {
@@ -512,7 +501,6 @@ LostFoundItemSchema.index({ title: 'text', description: 'text', location: 'text'
 
 const LostFoundItem = mongoose.model('LostFoundItem', LostFoundItemSchema);
 
-// --- MarketplaceListing ---
 const marketplaceListingSchema = new mongoose.Schema(
   {
     title: {
@@ -569,7 +557,6 @@ marketplaceListingSchema.index({ category: 1, status: 1, price: 1 });
 
 const MarketplaceListing = mongoose.model('MarketplaceListing', marketplaceListingSchema);
 
-// --- Message ---
 const messageSchema = new mongoose.Schema(
   {
     conversation: {
@@ -603,7 +590,6 @@ messageSchema.index({ conversation: 1, createdAt: 1 });
 
 const Message = mongoose.model('Message', messageSchema);
 
-// --- Note ---
 const noteSchema = new mongoose.Schema(
   {
     user: {
@@ -729,7 +715,6 @@ noteSchema.index({ user: 1, isPinned: -1, createdAt: -1 });
 
 const Note = mongoose.model('Note', noteSchema);
 
-// --- Notice ---
 const noticeSchema = new mongoose.Schema(
   {
     title: {
@@ -773,7 +758,6 @@ noticeSchema.index({ title: 'text', content: 'text', department: 'text' });
 
 const Notice = mongoose.model('Notice', noticeSchema);
 
-// --- Notification ---
 const notificationSchema = new mongoose.Schema(
   {
     user: {
@@ -807,7 +791,6 @@ notificationSchema.index({ user: 1, isRead: 1, createdAt: -1 });
 
 const Notification = mongoose.model('Notification', notificationSchema);
 
-// --- Rating ---
 const ratingSchema = new mongoose.Schema(
   {
     user: {
@@ -840,7 +823,6 @@ ratingSchema.index({ user: 1, targetType: 1, targetId: 1 }, { unique: true });
 
 const Rating = mongoose.model('Rating', ratingSchema);
 
-// --- Report ---
 const reportSchema = new mongoose.Schema(
   {
     reporter: {
@@ -877,7 +859,6 @@ reportSchema.index({ status: 1, createdAt: -1 });
 
 const Report = mongoose.model('Report', reportSchema);
 
-// --- Subject ---
 const subjectSchema = new mongoose.Schema(
   {
     user: {
@@ -953,7 +934,6 @@ subjectSchema.index({ name: 'text', code: 'text', instructor: 'text' });
 
 const Subject = mongoose.model('Subject', subjectSchema);
 
-// --- TeamPost ---
 const teamPostSchema = new mongoose.Schema(
   {
     title: {
@@ -1005,7 +985,6 @@ teamPostSchema.index({ department: 1, status: 1 });
 
 const TeamPost = mongoose.model('TeamPost', teamPostSchema);
 
-// --- TeamRequest ---
 const teamRequestSchema = new mongoose.Schema(
   {
     teamPost: {
@@ -1037,7 +1016,6 @@ teamRequestSchema.index({ teamPost: 1, requester: 1 }, { unique: true });
 
 const TeamRequest = mongoose.model('TeamRequest', teamRequestSchema);
 
-// --- User ---
 const bcrypt = require('bcryptjs');
 
 const userSchema = new mongoose.Schema(

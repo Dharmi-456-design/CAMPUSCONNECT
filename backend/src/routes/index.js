@@ -6,7 +6,6 @@ const { protect, optionalAuth, authorize } = require('../middleware/auth.middlew
 const { upload } = require('../middleware/upload.middleware');
 const { registerSchema, loginSchema, createPostSchema, updatePostSchema, createCommentSchema, createDoubtSchema, createAnswerSchema, createEventSchema, updateEventSchema, createLostFoundSchema, updateLostFoundSchema, createListingSchema, updateListingStatusSchema, createNoteSchema, updateNoteSchema, rateNoteSchema, createNoticeSchema, updateNoticeSchema, createReportSchema, blockUserSchema, createSubjectSchema, updateSubjectSchema, createTeamPostSchema, teamRequestStatusSchema, updateProfileSchema, changePasswordSchema } = require('../validators');
 
-
 const adminRouter = express.Router();
 const {
   getAdminReports,
@@ -26,7 +25,6 @@ router.use('/admin', adminRouter);
 const authRouter = express.Router();
 const { register, login, googleAuth } = require('../controllers/auth.controller');
 const { getMe } = require('../controllers/user.controller');
-
 
 authRouter.post('/register', validate(registerSchema), register);
 authRouter.post('/login', validate(loginSchema), login);
@@ -62,8 +60,6 @@ const {
   getComments,
 } = require('../controllers/community.controller');
 
-
-
 router
   .route('/posts')
   .post(protect, validate(createPostSchema), createPost)
@@ -90,8 +86,6 @@ const {
   upvoteAnswer,
   acceptAnswer
 } = require('../controllers/doubt.controller');
-
-
 
 const optionalUpload = (req, res, next) => {
   if (req.is('multipart/form-data')) {
@@ -125,10 +119,6 @@ const {
   getMyRegistrations
 } = require('../controllers/events.controller');
 
-
-
-
-
 router
   .route('/')
   .get(optionalAuth, getEvents)
@@ -148,7 +138,6 @@ router
   .delete(protect, authorize('admin', 'faculty'), deleteEvent);
 router.use('/events', eventsRouter);
 
-
 const lostFoundRouter = express.Router();
 const {
   createLostFoundItem,
@@ -157,7 +146,6 @@ const {
   updateLostFoundItem,
   deleteLostFoundItem,
 } = require('../controllers/lostFound.controller');
-
 
 router
   .route('/')
@@ -171,7 +159,6 @@ router
   .delete(protect, deleteLostFoundItem);
 router.use('/lost-found', lostFoundRouter);
 
-
 const marketplaceRouter = express.Router();
 const {
   createListing,
@@ -181,7 +168,6 @@ const {
   toggleFavoriteListing
 } = require('../controllers/marketplace.controller');
 
-
 marketplaceRouter.route('/')
   .get(getListings)
   .post(protect, upload.array('images', 5), validate(createListingSchema), createListing);
@@ -190,7 +176,6 @@ marketplaceRouter.get('/:id', getListingById);
 marketplaceRouter.patch('/:id/status', protect, validate(updateListingStatusSchema), updateListingStatus);
 marketplaceRouter.post('/:id/favorite', protect, toggleFavoriteListing);
 router.use('/marketplace', marketplaceRouter);
-
 
 const noteRouter = express.Router();
 const {
@@ -204,7 +189,6 @@ const {
   toggleBookmark,
   rateNote
 } = require('../controllers/note.controller');
-
 
 noteRouter.use(protect);
 
@@ -234,7 +218,6 @@ const {
   updateNotice,
   deleteNotice
 } = require('../controllers/notice.controller');
-
 
 router
   .route('/')
@@ -288,7 +271,6 @@ router.use('/recommendations', recommendationRouter);
 const reportRouter = express.Router();
 const { createReport, blockUser, unblockUser } = require('../controllers/report.controller');
 
-
 reportRouter.post('/reports', protect, validate(createReportSchema), createReport);
 reportRouter.post('/blocks', protect, validate(blockUserSchema), blockUser);
 reportRouter.delete('/blocks/:userId', protect, unblockUser);
@@ -302,7 +284,6 @@ const {
   updateSubject,
   deleteSubject
 } = require('../controllers/subject.controller');
-
 
 subjectRouter.use(protect);
 
@@ -327,7 +308,6 @@ const {
   respondToTeamRequest
 } = require('../controllers/teamPost.controller');
 
-
 teamPostRouter.route('/')
   .get(getTeamPosts)
   .post(protect, validate(createTeamPostSchema), createTeamPost);
@@ -339,7 +319,6 @@ router.use('/team-posts', teamPostRouter);
 
 const userRouter = express.Router();
 const { updateProfile, changePassword, savePushToken } = require('../controllers/user.controller');
-
 
 userRouter.get('/profile', protect, getMe);
 userRouter.get('/me', protect, getMe);

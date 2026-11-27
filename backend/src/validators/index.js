@@ -1,6 +1,5 @@
 const Joi = require('joi');
 
-
 const registerSchema = Joi.object({
   name: Joi.string().trim().required().messages({
     'string.empty': 'Name is required'
@@ -54,8 +53,6 @@ const changePasswordSchema = Joi.object({
     'string.empty': 'New password is required'
   })
 });
-
-
 
 const createPostSchema = Joi.object({
   title: Joi.string().trim().max(200).required().messages({
@@ -111,8 +108,6 @@ const createCommentSchema = Joi.object({
   }),
 });
 
-
-
 const createDoubtSchema = Joi.object({
   title: Joi.string().trim().required().messages({
     'string.empty': 'Doubt title is required'
@@ -131,8 +126,6 @@ const createAnswerSchema = Joi.object({
     'string.empty': 'Answer text is required'
   })
 }).unknown(true);
-
-
 
 const createEventSchema = Joi.object({
   title: Joi.string().trim().max(120).required().messages({
@@ -201,8 +194,6 @@ const updateEventSchema = Joi.object({
   imageUrl: Joi.string().trim().allow('').optional(),
   perks: Joi.array().items(Joi.string().trim()).optional()
 });
-
-
 
 const createLostFoundSchema = Joi.object({
   type: Joi.string()
@@ -287,8 +278,6 @@ const updateLostFoundSchema = Joi.object({
   }).optional(),
 });
 
-
-
 const createListingSchema = Joi.object({
   title: Joi.string().trim().required().messages({
     'string.empty': 'Title is required'
@@ -311,8 +300,6 @@ const updateListingStatusSchema = Joi.object({
     'any.only': 'Status must be available, reserved, or sold'
   })
 });
-
-
 
 const createNoteSchema = Joi.object({
   title: Joi.string().trim().max(200).required().messages({
@@ -365,8 +352,6 @@ const rateNoteSchema = Joi.object({
   })
 });
 
-
-
 const createNoticeSchema = Joi.object({
   title: Joi.string().trim().max(140).required().messages({
     'string.empty': 'Notice title is required',
@@ -394,8 +379,6 @@ const updateNoticeSchema = Joi.object({
   department: Joi.string().trim().allow('').optional()
 });
 
-
-
 const createReportSchema = Joi.object({
   targetType: Joi.string().valid('user', 'note', 'doubt', 'listing', 'teamPost').required().messages({
     'any.only': 'Target type must be user, note, doubt, listing, or teamPost'
@@ -413,8 +396,6 @@ const blockUserSchema = Joi.object({
     'string.empty': 'Blocked user ID is required'
   })
 });
-
-
 
 const createSubjectSchema = Joi.object({
   code: Joi.string().trim().uppercase().min(2).max(20).required().messages({
@@ -453,8 +434,6 @@ const updateSubjectSchema = Joi.object({
   category: Joi.string().valid('my_subjects', 'main_hub').optional(),
   description: Joi.string().trim().allow('').optional()
 });
-
-
 
 const createTeamPostSchema = Joi.object({
   title: Joi.string().trim().required().messages({
