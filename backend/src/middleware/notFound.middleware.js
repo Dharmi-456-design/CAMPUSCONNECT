@@ -1,7 +1,7 @@
-const ApiResponse = require('../utils/apiResponse');
-
 const notFoundHandler = (req, res, next) => {
-  return ApiResponse.error(res, `Route not found - ${req.originalUrl}`, [], 404);
+  return res.status(404).json({
+    success: false,
+    message: `Route not found - ${req.originalUrl}`
+  });
 };
-
 module.exports = notFoundHandler;

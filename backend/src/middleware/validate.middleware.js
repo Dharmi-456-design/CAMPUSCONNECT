@@ -1,14 +1,19 @@
-const ApiResponse = require('../utils/apiResponse');
-
 const validate = (schema, property = 'body') => {
   return (req, res, next) => {
-    const { error } = schema.validate(req[property], { abortEarly: false });
+    const {
+      error
+    } = schema.validate(req[property], {
+      abortEarly: false
+    });
     if (!error) {
       return next();
     }
-    const errors = error.details.map((detail) => detail.message);
-    return ApiResponse.error(res, 'Validation Error', errors, 400);
+    const errors = error.details.map(detail => detail.message);
+    return res.status(400).json({
+      success: false,
+      message: 'Validation Error',
+      errors: errors
+    });
   };
 };
-
 module.exports = validate;

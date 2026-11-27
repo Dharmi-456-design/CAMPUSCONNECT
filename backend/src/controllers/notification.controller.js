@@ -1,36 +1,83 @@
 const Notification = require('../models/Notification');
-const ApiResponse = require('../utils/apiResponse');
-const asyncHandler = require('../utils/asyncHandler');
-
-const getNotifications = asyncHandler(async (req, res) => {
-  const notifications = await Notification.find({ user: req.user._id })
-    .sort({ createdAt: -1 })
-    .limit(30);
-
-  const unreadCount = await Notification.countDocuments({ user: req.user._id, isRead: false });
-
-  return ApiResponse.success(res, 'Notifications retrieved', { notifications, unreadCount });
-});
-
-const markAsRead = asyncHandler(async (req, res) => {
-  const notification = await Notification.findOneAndUpdate(
-    { _id: req.params.id, user: req.user._id },
-    { isRead: true },
-    { new: true }
-  );
-
-  if (!notification) {
-    return ApiResponse.error(res, 'Notification not found', [], 404);
+const getNotifications = async (req, res) => {
+  try {
+    const notifications = await Notification.find({
+      user: req.user._id
+    }).sort({
+      createdAt: -1
+    }).limit(30);
+    const unreadCount = await Notification.countDocuments({
+      user: req.user._id,
+      isRead: false
+    });
+    return res.status(200).json({
+      success: true,
+      message: 'Notifications retrieved',
+      data: {
+        notifications,
+        unreadCount
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Server error"
+    });
   }
-
-  return ApiResponse.success(res, 'Notification marked as read', { notification });
-});
-
-const markAllAsRead = asyncHandler(async (req, res) => {
-  await Notification.updateMany({ user: req.user._id, isRead: false }, { isRead: true });
-  return ApiResponse.success(res, 'All notifications marked as read', {});
-});
-
+};
+const markAsRead = async (req, res) => {
+  try {
+    const notification = await Notification.findOneAndUpdate({
+      _id: req.params.id,
+      user: req.user._id
+    }, {
+      isRead: true
+    }, {
+      new: true
+    });
+    if (!notification) {
+      return res.status(404).json({
+        success: false,
+        message: 'Notification not found'
+      });
+    }
+    return res.status(200).json({
+      success: true,
+      message: 'Notification marked as read',
+      data: {
+        notification
+      }
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Server error"
+    });
+  }
+};
+const markAllAsRead = async (req, res) => {
+  try {
+    await Notification.updateMany({
+      user: req.user._id,
+      isRead: false
+    }, {
+      isRead: true
+    });
+    return res.status(200).json({
+      success: true,
+      message: 'All notifications marked as read',
+      data: {}
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({
+      success: false,
+      message: error.message || "Server error"
+    });
+  }
+};
 module.exports = {
   getNotifications,
   markAsRead,
