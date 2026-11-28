@@ -110,7 +110,8 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [semester, setSemester] = useState(3);
+  const [semester, setSemester] = useState(null);
+  const [college, setCollege] = useState('');
 
   const switchMode = (newMode) => {
     setAuthError('');
@@ -149,6 +150,16 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
       return;
     }
 
+    if (!college.trim()) {
+      setAuthError('Please enter your University / College name.');
+      return;
+    }
+
+    if (!semester) {
+      setAuthError('Please select your current Semester.');
+      return;
+    }
+
     if (password.length < 6) {
       setAuthError('Password must be at least 6 characters long.');
       return;
@@ -162,7 +173,8 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
         password,
         rollNumber: username.trim() || '17081010086',
         branch: 'Computer Science & Engineering',
-        semester: Number(semester) || 3,
+        semester: Number(semester),
+        college: college.trim(),
       };
 
       const res = await registerApi(payload);
@@ -370,6 +382,17 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                     onChangeText={setEmail}
                     keyboardType="email-address"
                     autoCapitalize="none"
+                  />
+                </View>
+
+                <View style={styles.inputWrapper}>
+                  <Text style={styles.inputLabel}>University / College Name</Text>
+                  <TextInput
+                    style={styles.input}
+                    placeholder="Swaminarayan University"
+                    placeholderTextColor="#94A3B8"
+                    value={college}
+                    onChangeText={setCollege}
                   />
                 </View>
 

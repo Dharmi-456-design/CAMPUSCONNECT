@@ -105,54 +105,37 @@ const HomeScreen = ({ onNavigateTab }) => {
       showsVerticalScrollIndicator={false}
     >
 
-      <View style={styles.topGreetingBar}>
-        <View style={styles.greetingLeft}>
-          <View style={styles.avatarCircle}>
-            {user?.photoUrl ? (
-              <Image source={{ uri: user.photoUrl }} style={styles.avatarImg} />
-            ) : (
-              <Text style={styles.avatarInitial}>{firstName.charAt(0)}</Text>
-            )}
-            <View style={styles.onlineBadge} />
-          </View>
-          <View style={styles.greetingTextCol}>
-            <Text style={[styles.greetingSub, { color: isDark ? '#94A3B8' : '#64748B' }]}>
-              Good Morning,
-            </Text>
-            <Text style={[styles.greetingName, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
-              {studentName}
-            </Text>
-          </View>
+      <View style={[styles.heroBanner, {
+        backgroundColor: isDark ? '#1E293B' : '#FFFFFF',
+        borderColor: isDark ? '#334155' : '#E2E8F0',
+        borderLeftColor: '#16A36A',
+      }]}>
+        <View style={styles.heroTop}>
+          <Text style={[styles.heroUniversity, { color: '#16A36A' }]}>
+            🎓 {user?.college || 'Swaminarayan University'} • {user?.branch || 'CSE'}
+          </Text>
+          <Text style={[styles.heroGreeting, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
+            Hello, {firstName}! 👋
+          </Text>
+          <Text style={[styles.heroSubtitle, { color: isDark ? '#94A3B8' : '#64748B' }]}>
+            Ready for today's scheduled lectures?
+          </Text>
         </View>
-      </View>
-
-      <View style={[styles.almaAtaCard, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
-        <View style={styles.studentIdRow}>
-          <View>
-            <Text style={[styles.studentCardName, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{studentName}</Text>
-            <Text style={[styles.studentCardId, { color: isDark ? '#94A3B8' : '#64748B' }]}>ID: {studentId}</Text>
+        <View style={styles.heroStatsRow}>
+          <View style={[styles.heroStatPill, { backgroundColor: isDark ? '#0F172A' : '#F8FAFC' }]}>
+            <Text style={styles.heroStatIcon}>🏆</Text>
+            <Text style={[styles.heroStatVal, { color: '#16A36A' }]}>{user?.gpa || '—'}</Text>
+            <Text style={[styles.heroStatLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>SGPA</Text>
           </View>
-          <View style={styles.activeStatusPill}>
-            <Text style={styles.activeStatusText}>Active</Text>
+          <View style={[styles.heroStatPill, { backgroundColor: isDark ? '#0F172A' : '#F8FAFC' }]}>
+            <Text style={styles.heroStatIcon}>✅</Text>
+            <Text style={[styles.heroStatVal, { color: '#16A36A' }]}>94%</Text>
+            <Text style={[styles.heroStatLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Attendance</Text>
           </View>
-        </View>
-
-        <View style={[styles.statsRow, { borderTopColor: isDark ? '#334155' : '#F1F5F9' }]}>
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Total Credits</Text>
-            <Text style={[styles.statVal, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{sks}</Text>
-          </View>
-          <View style={[styles.statDivider, { backgroundColor: isDark ? '#334155' : '#E2E8F0' }]} />
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>SGPA / Result</Text>
-            <Text style={[styles.statVal, { color: '#16A36A' }]}>{gpa}</Text>
-          </View>
-          <View style={[styles.statDivider, { backgroundColor: isDark ? '#334155' : '#E2E8F0' }]} />
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Semester</Text>
-            <TouchableOpacity onPress={() => setCurrentSem(currentSem >= 8 ? 1 : currentSem + 1)} hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}>
-              <Text style={[styles.statVal, { color: '#16A36A' }]}>{currentSem < 10 ? '0' + currentSem : currentSem} ?</Text>
-            </TouchableOpacity>
+          <View style={[styles.heroStatPill, { backgroundColor: isDark ? '#0F172A' : '#F8FAFC' }]}>
+            <Text style={styles.heroStatIcon}>📚</Text>
+            <Text style={[styles.heroStatVal, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{user?.sks || '—'}</Text>
+            <Text style={[styles.heroStatLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Credits</Text>
           </View>
         </View>
       </View>
@@ -469,57 +452,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
 
-  topGreetingBar: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 16,
-  },
-  greetingLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  avatarCircle: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: '#16A36A',
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-    marginRight: 12,
-  },
-  avatarImg: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-  },
-  avatarInitial: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '800',
-  },
-  onlineBadge: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#22C55E',
-    borderWidth: 2,
-    borderColor: '#FFFFFF',
-    position: 'absolute',
-    bottom: 0,
-    right: 0,
-  },
-  greetingTextCol: {},
-  greetingSub: {
-    fontSize: 12,
-    fontWeight: '500',
-  },
-  greetingName: {
-    fontSize: 18,
-    fontWeight: '800',
-    letterSpacing: -0.3,
-  },
+
   bellBtn: {
     width: 40,
     height: 40,
@@ -539,65 +472,58 @@ export const styles = StyleSheet.create({
     right: 9,
   },
 
-  almaAtaCard: {
-    borderRadius: 18,
+  heroBanner: {
+    borderRadius: 16,
     borderWidth: 1,
+    borderLeftWidth: 4,
     padding: 18,
     marginBottom: 16,
-    shadowColor: '#172B4D',
+    shadowColor: '#16A36A',
     shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.04,
-    shadowRadius: 10,
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
     elevation: 2,
   },
-  studentIdRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+  heroTop: {
     marginBottom: 14,
   },
-  studentCardName: {
-    fontSize: 16,
-    fontWeight: '700',
-  },
-  studentCardId: {
+  heroUniversity: {
     fontSize: 12,
-    marginTop: 2,
-  },
-  activeStatusPill: {
-    backgroundColor: '#DCFCE7',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-  },
-  activeStatusText: {
-    color: '#16A36A',
-    fontSize: 11,
     fontWeight: '700',
-  },
-  statsRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    borderTopWidth: 1,
-    paddingTop: 12,
-  },
-  statCol: {
-    flex: 1,
-    alignItems: 'center',
-  },
-  statLabel: {
-    fontSize: 11,
-    fontWeight: '500',
+    letterSpacing: 0.3,
     marginBottom: 4,
   },
-  statVal: {
-    fontSize: 18,
+  heroGreeting: {
+    fontSize: 20,
     fontWeight: '800',
+    marginBottom: 2,
   },
-  statDivider: {
-    width: 1,
-    height: 28,
+  heroSubtitle: {
+    fontSize: 13,
+    fontWeight: '400',
+  },
+  heroStatsRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  heroStatPill: {
+    flex: 1,
+    borderRadius: 10,
+    padding: 10,
+    alignItems: 'center',
+  },
+  heroStatIcon: {
+    fontSize: 16,
+    marginBottom: 4,
+  },
+  heroStatVal: {
+    fontSize: 16,
+    fontWeight: '800',
+    marginBottom: 2,
+  },
+  heroStatLabel: {
+    fontSize: 10,
+    fontWeight: '500',
   },
 
   darkBanner: {
