@@ -60,19 +60,16 @@ const {
   getComments,
 } = require('../controllers/community.controller');
 
-router
-  .route('/posts')
+communityRouter.route('/posts')
   .post(protect, validate(createPostSchema), createPost)
   .get(optionalAuth, getPosts);
 
-router
-  .route('/posts/:id')
+communityRouter.route('/posts/:id')
   .get(optionalAuth, getPostById)
   .put(protect, validate(updatePostSchema), updatePost)
   .delete(protect, deletePost);
 
-router
-  .route('/posts/:id/comments')
+communityRouter.route('/posts/:id/comments')
   .post(protect, validate(createCommentSchema), addComment)
   .get(optionalAuth, getComments);
 router.use('/community', communityRouter);
@@ -119,19 +116,19 @@ const {
   getMyRegistrations
 } = require('../controllers/events.controller');
 
-router
+eventsRouter
   .route('/')
   .get(optionalAuth, getEvents)
   .post(protect, authorize('admin', 'faculty'), validate(createEventSchema), createEvent);
 
 eventsRouter.get('/my-registrations', protect, getMyRegistrations);
 
-router
+eventsRouter
   .route('/:id/register')
   .post(protect, registerForEvent)
   .delete(protect, cancelEventRegistration);
 
-router
+eventsRouter
   .route('/:id')
   .get(optionalAuth, getEventById)
   .put(protect, authorize('admin', 'faculty'), validate(updateEventSchema), updateEvent)
@@ -147,13 +144,11 @@ const {
   deleteLostFoundItem,
 } = require('../controllers/lostFound.controller');
 
-router
-  .route('/')
+lostFoundRouter.route('/')
   .post(protect, validate(createLostFoundSchema), createLostFoundItem)
   .get(protect, getLostFoundItems);
 
-router
-  .route('/:id')
+lostFoundRouter.route('/:id')
   .get(protect, getLostFoundItemById)
   .put(protect, validate(updateLostFoundSchema), updateLostFoundItem)
   .delete(protect, deleteLostFoundItem);
@@ -192,15 +187,13 @@ const {
 
 noteRouter.use(protect);
 
-router
-  .route('/')
+noteRouter.route('/')
   .get(getNotes)
   .post(upload.single('file'), validate(createNoteSchema), createNote);
 
 noteRouter.post('/quick-upload', quickUploadNote);
 
-router
-  .route('/:id')
+noteRouter.route('/:id')
   .get(getNoteById)
   .put(validate(updateNoteSchema), updateNote)
   .delete(deleteNote);
@@ -219,13 +212,11 @@ const {
   deleteNotice
 } = require('../controllers/notice.controller');
 
-router
-  .route('/')
+noticeRouter.route('/')
   .get(getNotices)
   .post(protect, authorize('admin', 'faculty'), validate(createNoticeSchema), createNotice);
 
-router
-  .route('/:id')
+noticeRouter.route('/:id')
   .get(getNoticeById)
   .put(protect, authorize('admin', 'faculty'), validate(updateNoticeSchema), updateNotice)
   .delete(protect, authorize('admin', 'faculty'), deleteNotice);
@@ -274,7 +265,7 @@ const { createReport, blockUser, unblockUser } = require('../controllers/report.
 reportRouter.post('/reports', protect, validate(createReportSchema), createReport);
 reportRouter.post('/blocks', protect, validate(blockUserSchema), blockUser);
 reportRouter.delete('/blocks/:userId', protect, unblockUser);
-router.use(reportRouter);
+router.use('/reports', reportRouter);
 
 const subjectRouter = express.Router();
 const {
@@ -287,13 +278,11 @@ const {
 
 subjectRouter.use(protect);
 
-router
-  .route('/')
+subjectRouter.route('/')
   .post(validate(createSubjectSchema), createSubject)
   .get(getSubjects);
 
-router
-  .route('/:id')
+subjectRouter.route('/:id')
   .get(getSubjectById)
   .put(validate(updateSubjectSchema), updateSubject)
   .delete(deleteSubject);
