@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   StyleSheet,
   View,
@@ -10,16 +10,65 @@ import {
   Alert,
   Platform,
   useWindowDimensions,
+  FlatList,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
 import { Icon } from '../components';
+
+const bannerImg1 = require('../assets/banner1.jpg');
+
+const CAROUSEL_SLIDES = [
+  {
+    id: 'slide-1',
+    image: bannerImg1,
+    tag: 'CAMPUS LIFE',
+    title: 'Smart Digital Campus 2026',
+    subtitle: 'Collaborate, learn & build together with peers across departments',
+    badgeBg: '#16A36A',
+  },
+  {
+    id: 'slide-2',
+    image: { uri: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=1200&q=80' },
+    tag: 'UPCOMING EVENT',
+    title: 'Annual Tech Fest 2026',
+    subtitle: 'Registrations open for Hackathon, Robotics & CodeSprint',
+    badgeBg: '#2563EB',
+  },
+  {
+    id: 'slide-3',
+    image: { uri: 'https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?w=1200&q=80' },
+    tag: 'PLACEMENT CELL',
+    title: 'Placement Drives & Internships',
+    subtitle: 'Over 80+ top tech companies hiring for batch 2026',
+    badgeBg: '#7C3AED',
+  },
+];
 
 const HomeScreen = ({ onNavigateTab }) => {
   const { theme, isDark } = useTheme();
   const { user } = useAuthStore();
   const { width } = useWindowDimensions();
   const isDesktop = width >= 960;
+
+  const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const slideRef = useRef(null);
+  const carouselWidth = isDesktop ? 820 - 48 : width - 32;
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlideIndex((prev) => {
+        const nextIndex = (prev + 1) % CAROUSEL_SLIDES.length;
+        if (slideRef.current) {
+          try {
+            slideRef.current.scrollToIndex({ index: nextIndex, animated: true });
+          } catch (e) {}
+        }
+        return nextIndex;
+      });
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [carouselWidth]);
 
   const [activeSegment, setActiveSegment] = useState('upcoming');
 
@@ -125,67 +174,48 @@ const HomeScreen = ({ onNavigateTab }) => {
         </View>
       </View>
 
-      <View style={[styles.almaAtaCard, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
-        <View style={styles.studentIdRow}>
-          <View>
-            <Text style={[styles.studentCardName, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{studentName}</Text>
-            <Text style={[styles.studentCardId, { color: isDark ? '#94A3B8' : '#64748B' }]}>ID: {studentId}</Text>
-          </View>
-          <View style={styles.activeStatusPill}>
-            <Text style={styles.activeStatusText}>Active</Text>
-          </View>
-        </View>
+      <View style={[styles.carouselContainer, { width: carouselWidth }]}>
+        <FlatList
+          ref={slideRef}
+          data={CAROUSEL_SLIDES}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          keyExtractor={(item) => item.id}
+          onMomentumScrollEnd={(e) => {
+            const newIndex = Math.round(e.nativeEvent.contentOffset.x / carouselWidth);
+            if (newIndex >= 0 && newIndex < CAROUSEL_SLIDES.length) {
+              setCurrentSlideIndex(newIndex);
+            }
+          }}
+          renderItem={({ item }) => (
+            <View style={[styles.slideCard, { width: carouselWidth }]}>
+              <Image source={item.image} style={styles.slideImage} resizeMode="cover" />
+              <View style={styles.slideOverlay}>
+                <View style={[styles.slideBadge, { backgroundColor: item.badgeBg }]}>
+                  <Text style={styles.slideBadgeText}>{item.tag}</Text>
+                </View>
+                <Text style={styles.slideTitle} numberOfLines={1}>{item.title}</Text>
+                <Text style={styles.slideSubtitle} numberOfLines={2}>{item.subtitle}</Text>
+              </View>
+            </View>
+          )}
+        />
 
-        <View style={[styles.statsRow, { borderTopColor: isDark ? '#334155' : '#F1F5F9' }]}>
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Total Credits</Text>
-            <Text style={[styles.statVal, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{sks}</Text>
-          </View>
-          <View style={[styles.statDivider, { backgroundColor: isDark ? '#334155' : '#E2E8F0' }]} />
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>SGPA / Result</Text>
-            <Text style={[styles.statVal, { color: '#16A36A' }]}>{gpa}</Text>
-          </View>
-          <View style={[styles.statDivider, { backgroundColor: isDark ? '#334155' : '#E2E8F0' }]} />
-          <View style={styles.statCol}>
-            <Text style={[styles.statLabel, { color: isDark ? '#94A3B8' : '#64748B' }]}>Semester</Text>
-            <Text style={[styles.statVal, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>{semester}</Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={[styles.darkBanner, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
-        <View style={styles.darkBannerHeader}>
-          <View style={styles.bookIconBadge}>
-            <Icon name="book-open" size={20} color="#16A36A" />
-          </View>
-          <View style={styles.darkBannerTextCol}>
-            <Text style={[styles.darkBannerTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>You've got six classes</Text>
-            <Text style={[styles.darkBannerSub, { color: isDark ? '#94A3B8' : '#64748B' }]}>Ready to finish today!</Text>
-          </View>
-        </View>
-
-        <View style={styles.classPillsRow}>
-          {[1, 2, 3, 4, 5, 6].map((num) => {
-            const isDone = completedClasses.includes(num);
-            return (
-              <TouchableOpacity
-                key={num}
-                style={[
-                  styles.classCircle,
-                  isDone ? styles.classCircleDone : styles.classCirclePending,
-                ]}
-                onPress={() => toggleClass(num)}
-                activeOpacity={0.8}
-              >
-                {isDone ? (
-                  <Icon name="check" size={14} color="#FFFFFF" />
-                ) : (
-                  <Text style={styles.classCircleText}>{num}</Text>
-                )}
-              </TouchableOpacity>
-            );
-          })}
+        <View style={styles.dotsRow}>
+          {CAROUSEL_SLIDES.map((_, idx) => (
+            <TouchableOpacity
+              key={idx}
+              onPress={() => {
+                setCurrentSlideIndex(idx);
+                slideRef.current?.scrollToIndex({ index: idx, animated: true });
+              }}
+              style={[
+                styles.dot,
+                currentSlideIndex === idx ? styles.dotActive : styles.dotInactive,
+              ]}
+            />
+          ))}
         </View>
       </View>
 
@@ -464,6 +494,90 @@ export const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '100%',
     paddingHorizontal: 24,
+  },
+
+  carouselContainer: {
+    height: 195,
+    borderRadius: 20,
+    overflow: 'hidden',
+    marginBottom: 20,
+    position: 'relative',
+    alignSelf: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.12,
+    shadowRadius: 12,
+    elevation: 4,
+  },
+  slideCard: {
+    height: 195,
+    position: 'relative',
+    justifyContent: 'flex-end',
+  },
+  slideImage: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    width: '100%',
+    height: '100%',
+  },
+  slideOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    backgroundColor: 'rgba(15, 23, 42, 0.48)',
+    padding: 18,
+    justifyContent: 'flex-end',
+  },
+  slideBadge: {
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
+    alignSelf: 'flex-start',
+    marginBottom: 6,
+  },
+  slideBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 10,
+    fontWeight: '800',
+    letterSpacing: 0.5,
+  },
+  slideTitle: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: '800',
+    marginBottom: 4,
+    letterSpacing: -0.3,
+  },
+  slideSubtitle: {
+    color: 'rgba(255, 255, 255, 0.9)',
+    fontSize: 12,
+    fontWeight: '500',
+    lineHeight: 16,
+  },
+  dotsRow: {
+    position: 'absolute',
+    bottom: 12,
+    right: 16,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  dot: {
+    height: 6,
+    borderRadius: 3,
+  },
+  dotActive: {
+    width: 20,
+    backgroundColor: '#16A36A',
+  },
+  dotInactive: {
+    width: 6,
+    backgroundColor: 'rgba(255, 255, 255, 0.5)',
   },
 
   topGreetingBar: {
