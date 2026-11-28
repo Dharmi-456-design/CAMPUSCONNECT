@@ -110,6 +110,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [semester, setSemester] = useState(3);
 
   const switchMode = (newMode) => {
     setAuthError('');
@@ -161,7 +162,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
         password,
         rollNumber: username.trim() || '17081010086',
         branch: 'Computer Science & Engineering',
-        semester: 6,
+        semester: Number(semester) || 3,
       };
 
       const res = await registerApi(payload);
@@ -373,6 +374,32 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                 </View>
 
                 <View style={styles.inputWrapper}>
+                  <Text style={styles.inputLabel}>Select Semester</Text>
+                  <View style={styles.semSelectorRow}>
+                    {[1, 2, 3, 4, 5, 6, 7, 8].map((sem) => (
+                      <TouchableOpacity
+                        key={sem}
+                        style={[
+                          styles.semPill,
+                          semester === sem && styles.semPillActive,
+                        ]}
+                        onPress={() => setSemester(sem)}
+                        activeOpacity={0.75}
+                      >
+                        <Text
+                          style={[
+                            styles.semPillText,
+                            semester === sem && styles.semPillTextActive,
+                          ]}
+                        >
+                          Sem {sem}
+                        </Text>
+                      </TouchableOpacity>
+                    ))}
+                  </View>
+                </View>
+
+                <View style={styles.inputWrapper}>
                   <Text style={styles.inputLabel}>Password</Text>
                   <View style={styles.passwordRow}>
                     <TextInput
@@ -425,6 +452,34 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
 };
 
 export const styles = StyleSheet.create({
+  semSelectorRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 4,
+  },
+  semPill: {
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    backgroundColor: '#F8FAFC',
+  },
+  semPillActive: {
+    borderColor: '#16A36A',
+    backgroundColor: '#E8F5EE',
+  },
+  semPillText: {
+    fontSize: 12,
+    fontWeight: '600',
+    color: '#64748B',
+  },
+  semPillTextActive: {
+    color: '#16A36A',
+    fontWeight: '700',
+  },
+
   container: {
     flex: 1,
     backgroundColor: '#FFFFFF',
