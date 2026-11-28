@@ -123,14 +123,6 @@ const HomeScreen = ({ onNavigateTab }) => {
             </Text>
           </View>
         </View>
-
-        <TouchableOpacity
-          style={[styles.bellBtn, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}
-          onPress={() => onNavigateTab?.('events')}
-        >
-          <Icon name="bell" size={18} color={isDark ? '#F8FAFC' : '#172B4D'} />
-          <View style={styles.notifDot} />
-        </TouchableOpacity>
       </View>
 
       <View style={[styles.almaAtaCard, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
@@ -162,14 +154,14 @@ const HomeScreen = ({ onNavigateTab }) => {
         </View>
       </View>
 
-      <View style={styles.darkBanner}>
+      <View style={[styles.darkBanner, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
         <View style={styles.darkBannerHeader}>
           <View style={styles.bookIconBadge}>
             <Icon name="book-open" size={20} color="#16A36A" />
           </View>
           <View style={styles.darkBannerTextCol}>
-            <Text style={styles.darkBannerTitle}>You've got six classes</Text>
-            <Text style={styles.darkBannerSub}>Ready to finish today!</Text>
+            <Text style={[styles.darkBannerTitle, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>You've got six classes</Text>
+            <Text style={[styles.darkBannerSub, { color: isDark ? '#94A3B8' : '#64748B' }]}>Ready to finish today!</Text>
           </View>
         </View>
 
@@ -187,7 +179,7 @@ const HomeScreen = ({ onNavigateTab }) => {
                 activeOpacity={0.8}
               >
                 {isDone ? (
-                  <Icon name="check" size={14} color="#0B0F19" />
+                  <Icon name="check" size={14} color="#FFFFFF" />
                 ) : (
                   <Text style={styles.classCircleText}>{num}</Text>
                 )}
@@ -251,14 +243,14 @@ const HomeScreen = ({ onNavigateTab }) => {
       </View>
 
       {activeSegment !== 'syllabus' && (
-        <View style={styles.activeClassCard}>
+        <View style={[styles.activeClassCard, { backgroundColor: isDark ? '#1E293B' : '#FFFFFF', borderColor: isDark ? '#334155' : '#E2E8F0' }]}>
           <View style={styles.classTimeRow}>
             <View style={styles.greenTimeBadge}>
               <Icon name="clock" size={14} color="#16A36A" />
             </View>
             <View style={{ marginLeft: 10 }}>
-              <Text style={styles.classRoomText}>Class 10 - C</Text>
-              <Text style={styles.classTimeText}>10:00 AM - 10:45 AM</Text>
+              <Text style={[styles.classRoomText, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>Class 10 - C</Text>
+              <Text style={[styles.classTimeText, { color: isDark ? '#94A3B8' : '#64748B' }]}>10:00 AM - 10:45 AM</Text>
             </View>
           </View>
 
@@ -267,8 +259,8 @@ const HomeScreen = ({ onNavigateTab }) => {
               <Icon name="book" size={14} color="#16A36A" />
             </View>
             <View style={{ marginLeft: 10 }}>
-              <Text style={styles.classSubjectText}>Higher Math</Text>
-              <Text style={styles.classChapterText}>Chapter 7: Infinite series</Text>
+              <Text style={[styles.classSubjectText, { color: isDark ? '#F8FAFC' : '#0F172A' }]}>Higher Math</Text>
+              <Text style={[styles.classChapterText, { color: isDark ? '#94A3B8' : '#64748B' }]}>Chapter 7: Infinite series</Text>
             </View>
           </View>
         </View>
@@ -276,10 +268,10 @@ const HomeScreen = ({ onNavigateTab }) => {
 
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
-          Layanan Akademik
+          Academic Services
         </Text>
         <TouchableOpacity onPress={() => onNavigateTab?.('explore')}>
-          <Text style={styles.sectionLink}>Lihat Semua</Text>
+          <Text style={styles.sectionLink}>View All</Text>
         </TouchableOpacity>
       </View>
 
@@ -359,10 +351,10 @@ const HomeScreen = ({ onNavigateTab }) => {
 
       <View style={styles.sectionHeader}>
         <Text style={[styles.sectionTitle, { color: isDark ? '#F8FAFC' : '#172B4D' }]}>
-          Berita Terbaru
+          Latest Campus Updates
         </Text>
         <TouchableOpacity onPress={() => onNavigateTab?.('events')}>
-          <Text style={styles.sectionLink}>Lihat Semua</Text>
+          <Text style={styles.sectionLink}>View All</Text>
         </TouchableOpacity>
       </View>
 
@@ -606,7 +598,9 @@ export const styles = StyleSheet.create({
   },
 
   darkBanner: {
-    backgroundColor: '#172B4D',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 18,
     marginBottom: 16,
@@ -627,12 +621,12 @@ export const styles = StyleSheet.create({
   },
   darkBannerTextCol: {},
   darkBannerTitle: {
-    color: '#FFFFFF',
+    color: '#0F172A',
     fontSize: 15,
     fontWeight: '700',
   },
   darkBannerSub: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 12,
     marginTop: 2,
   },
@@ -652,12 +646,14 @@ export const styles = StyleSheet.create({
     backgroundColor: '#16A36A',
   },
   classCirclePending: {
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
+    backgroundColor: '#F1F5F9',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.2)',
   },
   classCircleText: {
-    color: '#FFFFFF',
+    color: '#475569',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -668,10 +664,7 @@ export const styles = StyleSheet.create({
     marginBottom: 14,
   },
   segmentPill: {
-    paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: '#F1F5F9',
   },
   segmentPillActive: {
     backgroundColor: '#E8F5EE',
@@ -689,7 +682,9 @@ export const styles = StyleSheet.create({
   },
 
   activeClassCard: {
-    backgroundColor: '#172B4D',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
     borderRadius: 16,
     padding: 16,
     marginBottom: 20,
@@ -708,12 +703,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   classRoomText: {
-    color: '#FFFFFF',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   classTimeText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
   classTopicRow: {
@@ -729,12 +724,12 @@ export const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   classSubjectText: {
-    color: '#FFFFFF',
+    color: '#0F172A',
     fontSize: 13,
     fontWeight: '700',
   },
   classChapterText: {
-    color: '#94A3B8',
+    color: '#64748B',
     fontSize: 11,
   },
 
