@@ -37,9 +37,16 @@
           "sounds": []
         }
       ],
+      "expo-updates",
       "expo-secure-store",
       "expo-status-bar"
     ],
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/6469d2b2-94fe-48e4-bb53-a630d5980b88"
+    },
     "extra": {
       "eas": {
         "projectId": "6469d2b2-94fe-48e4-bb53-a630d5980b88"

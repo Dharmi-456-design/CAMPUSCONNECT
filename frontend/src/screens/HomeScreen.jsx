@@ -505,9 +505,11 @@ export const styles = StyleSheet.create({
   heroStatsRow: {
     flexDirection: 'row',
     gap: 8,
+    flexWrap: 'wrap',
   },
   heroStatPill: {
     flex: 1,
+    minWidth: 80,
     borderRadius: 10,
     padding: 10,
     alignItems: 'center',
@@ -591,9 +593,15 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 8,
     marginBottom: 14,
+    flexWrap: 'wrap',
   },
   segmentPill: {
     backgroundColor: '#F1F5F9',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 20,
+    flex: 1,
+    alignItems: 'center',
   },
   segmentPillActive: {
     backgroundColor: '#E8F5EE',
@@ -687,9 +695,10 @@ export const styles = StyleSheet.create({
     marginBottom: 20,
   },
   serviceItem: {
-    width: '23%',
+    width: '22%',
     alignItems: 'center',
-    marginBottom: 14,
+    marginBottom: 16,
+    minWidth: 70,
   },
   serviceIconCircle: {
     width: 52,
@@ -700,9 +709,10 @@ export const styles = StyleSheet.create({
     marginBottom: 6,
   },
   serviceLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '600',
     textAlign: 'center',
+    lineHeight: 14,
   },
 
   syllabusOverviewBadge: {

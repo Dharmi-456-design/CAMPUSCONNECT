@@ -28,7 +28,7 @@ const axiosClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 15000,
+  timeout: 30000,
 });
 
 axiosClient.interceptors.request.use(
@@ -45,6 +45,12 @@ axiosClient.interceptors.request.use(
 axiosClient.interceptors.response.use(
   (response) => response,
   (error) => {
+    if (error.code === 'ECONNABORTED' || error.message?.includes('timeout')) {
+      return Promise.reject(new Error('Request timed out. Server is waking up, please try again.'));
+    }
+    if (!error.response) {
+      return Promise.reject(new Error('Network error. Please check your internet connection.'));
+    }
     const customMessage = error.response?.data?.message || error.message;
     return Promise.reject(new Error(customMessage));
   }

@@ -7,6 +7,7 @@ import {
   Alert,
   TouchableOpacity,
   Platform,
+  useWindowDimensions,
 } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { useAuthStore } from '../store/authStore';
@@ -18,6 +19,8 @@ import ProfileSettingsModal from './profile/ProfileSettingsModal';
 const ProfileScreen = ({ onNavigateTab }) => {
   const { theme, isDark, toggleTheme } = useTheme();
   const { user, setAuth, updateUser, logout } = useAuthStore();
+  const { width } = useWindowDimensions();
+  const isNarrow = width < 400;
 
   const [manageAccountVisible, setManageAccountVisible] = useState(false);
   const [changePwdVisible, setChangePwdVisible] = useState(false);
@@ -464,6 +467,7 @@ export const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 6,
     marginTop: 8,
+    flexWrap: 'wrap',
   },
   pillDept: {
     backgroundColor: '#F1F5F9',
