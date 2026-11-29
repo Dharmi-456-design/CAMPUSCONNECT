@@ -4,6 +4,7 @@ const {
 } = require('google-auth-library');
 const { User } = require('../models');
 const generateToken = require('../utils/generateToken');
+const env = require('../config/env');
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID || '402286075226-a65ogtb4kjl5ee62v71l8cvnemfeqp7q.apps.googleusercontent.com');
 const register = async (req, res) => {
   try {
@@ -15,8 +16,7 @@ const register = async (req, res) => {
       college,
       branch,
       semester,
-      year,
-      role
+      year
     } = req.body;
     const normalizedEmail = email.trim().toLowerCase();
     const existingUser = await User.findOne({
@@ -38,7 +38,7 @@ const register = async (req, res) => {
       branch: branch ? branch.trim() : 'Computer Science & Engineering',
       semester: Number(semester) || 3,
       year: Number(year) || 2,
-      role: role || 'student',
+      role: 'student',
       gpa: 3.67,
       sks: 89,
       isVerified: true
@@ -56,7 +56,7 @@ const register = async (req, res) => {
     console.error(error);
     return res.status(500).json({
       success: false,
-      message: error.message || "Server error"
+      message: env.NODE_ENV === 'production' ? 'Server error' : (error.message || 'Server error')
     });
   }
 };

@@ -26,10 +26,14 @@ const errorHandler = (err, req, res, next) => {
     message = 'Token has expired';
   }
   console.error(`[Error] ${req.method} ${req.originalUrl}:`, err);
+  const safeMessage =
+    statusCode >= 500 && process.env.NODE_ENV === 'production'
+      ? 'Internal server error'
+      : message;
   return res.status(statusCode).json({
     success: false,
-    message: message,
-    errors: errors.length ? errors : [message]
+    message: safeMessage,
+    errors: errors.length ? errors : [safeMessage]
   });
 };
 module.exports = errorHandler;

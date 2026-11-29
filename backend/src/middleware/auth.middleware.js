@@ -12,7 +12,7 @@ const protect = async (req, res, next) => {
       message: 'Not authorized, no token provided'
     });
   }
-  if (token.startsWith('demo_jwt_token')) {
+  if (token.startsWith('demo_jwt_token') && env.NODE_ENV !== 'production') {
     let demoUser = await User.findOne({
       email: 'dharmi.patel@campus.edu'
     });
@@ -76,7 +76,7 @@ const optionalAuth = async (req, res, next) => {
     token = req.headers.authorization.split(' ')[1];
   }
   if (token) {
-    if (token.startsWith('demo_jwt_token')) {
+    if (token.startsWith('demo_jwt_token') && env.NODE_ENV !== 'production') {
       let demoUser = await User.findOne({
         email: 'dharmi.patel@campus.edu'
       });
