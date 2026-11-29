@@ -2,15 +2,23 @@ import axios from 'axios';
 import { Platform } from 'react-native';
 import { getStorageItem } from '../utils/secureStorage';
 
-const PROD_API_URL = 'https://campusconnect-backend.onrender.com/api';
+const PROD_API_URL = 'https://campusconnect-api-6fb4.onrender.com/api';
+
+const isLocalUrl = (url) =>
+  !url ||
+  url.includes('localhost') ||
+  url.includes('127.0.0.1') ||
+  url.includes('10.') ||
+  url.includes('192.168.');
 
 const getBaseUrl = () => {
+  const envUrl = process.env.EXPO_PUBLIC_API_URL;
   if (typeof __DEV__ !== 'undefined' && !__DEV__) {
-    return process.env.EXPO_PUBLIC_API_URL || PROD_API_URL;
+    return !isLocalUrl(envUrl) ? envUrl : PROD_API_URL;
   }
 
-  if (process.env.EXPO_PUBLIC_API_URL && !process.env.EXPO_PUBLIC_API_URL.includes('localhost')) {
-    return process.env.EXPO_PUBLIC_API_URL;
+  if (envUrl && !envUrl.includes('localhost')) {
+    return envUrl;
   }
 
   if (Platform.OS === 'web' && typeof window !== 'undefined') {
@@ -20,7 +28,7 @@ const getBaseUrl = () => {
     }
   }
 
-  return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:5000/api';
+  return envUrl || 'http://localhost:5000/api';
 };
 
 const axiosClient = axios.create({
