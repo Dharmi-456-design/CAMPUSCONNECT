@@ -5,22 +5,22 @@ import { getStorageItem } from '../utils/secureStorage';
 const PROD_API_URL = 'https://campusconnect-backend.onrender.com/api';
 
 const getBaseUrl = () => {
-
-  if (Platform.OS === 'web' && typeof window !== 'undefined') {
-    const host = window.location?.hostname || 'localhost';
-
-    if (host === 'localhost' || host === '127.0.0.1') {
-      return 'http://localhost:5000/api';
-    }
-
-    return `http://${host}:5000/api`;
-  }
-
   if (typeof __DEV__ !== 'undefined' && !__DEV__) {
     return process.env.EXPO_PUBLIC_API_URL || PROD_API_URL;
   }
 
-  return process.env.EXPO_PUBLIC_API_URL || 'http://10.14.10.192:5000/api';
+  if (process.env.EXPO_PUBLIC_API_URL && !process.env.EXPO_PUBLIC_API_URL.includes('localhost')) {
+    return process.env.EXPO_PUBLIC_API_URL;
+  }
+
+  if (Platform.OS === 'web' && typeof window !== 'undefined') {
+    const host = window.location?.hostname;
+    if (host === 'localhost' || host === '127.0.0.1') {
+      return 'http://localhost:5000/api';
+    }
+  }
+
+  return process.env.EXPO_PUBLIC_API_URL || 'http://localhost:5000/api';
 };
 
 const axiosClient = axios.create({
@@ -28,7 +28,7 @@ const axiosClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 8000,
+  timeout: 15000,
 });
 
 axiosClient.interceptors.request.use(
