@@ -354,7 +354,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   <Text style={styles.inputLabel}>Name</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="Dharmi Patel"
+                    placeholder="Enter your name"
                     placeholderTextColor="#94A3B8"
                     value={name}
                     onChangeText={setName}
@@ -365,7 +365,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   <Text style={styles.inputLabel}>Username / Roll No</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="17081010086"
+                    placeholder="Enter your roll number"
                     placeholderTextColor="#94A3B8"
                     value={username}
                     onChangeText={setUsername}
@@ -376,7 +376,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   <Text style={styles.inputLabel}>Email</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="student@campus.edu"
+                    placeholder="Enter your email"
                     placeholderTextColor="#94A3B8"
                     value={email}
                     onChangeText={setEmail}
@@ -389,7 +389,7 @@ const SplitAuthScreen = ({ initialMode = 'welcome' }) => {
                   <Text style={styles.inputLabel}>University / College Name</Text>
                   <TextInput
                     style={styles.input}
-                    placeholder="Swaminarayan University"
+                    placeholder="Enter your university name"
                     placeholderTextColor="#94A3B8"
                     value={college}
                     onChangeText={setCollege}

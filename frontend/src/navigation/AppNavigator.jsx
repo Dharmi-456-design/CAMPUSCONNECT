@@ -10,6 +10,7 @@ import {
   Modal,
   useWindowDimensions,
   Platform,
+  StatusBar,
 } from 'react-native';
 import { useAuthStore } from '../store/authStore';
 import { useTheme } from '../context/ThemeContext';
@@ -853,7 +854,7 @@ export const styles = StyleSheet.create({
   },
   topHeaderMobile: {
     paddingHorizontal: 16,
-    paddingTop: 12,
+    paddingTop: Platform.OS === 'android' ? Math.max(StatusBar.currentHeight || 0, 30) + 10 : 16,
     paddingBottom: 10,
     borderBottomWidth: 1,
     zIndex: 5,
